@@ -22,3 +22,28 @@ Synthetic data, so the gaps test my reasoning, not real suppliers. I made most p
 - **The right number can hide the wrong reason.** The worst 20 vendors cause 38% of exceptions but send 36% of invoices, so most of that is volume. Check the rate as well as the count.
 - **A perfect score can mean the test was too easy.** The same duplicate rule went from 100% right to 32% right once orders could be billed in equal parts. Show a data sample to the people who do the work before showing results.
 - **The rarer the problem, the more false alarms per catch.** The same rule fell from 32% right to 9% right with no change to its logic. Ask how common the problem was in the test data, because a rate that is too high flatters the tool.
+
+## Day 3
+
+Synthetic data again, so these numbers test my reasoning, not a real AP team.
+
+**Three things I learned**
+
+- **A late receipt is not always late posting.** A later receipt covered 91% of quantity-received holds, but same-day posting could remove at most 52%. The rest were invoices that beat the goods, or had no later receipt to cover them. Compare the dock date with the posting date before asking Receiving to change.
+- **Judge a control by holds removed and dollars let through, together.** A 5% price tolerance removes 78 holds but lets $40,402 through. Keeping 2% and passing anything up to $50 over the PO price removes 69 and lets $1,729 through.
+- **Check that the benefit is real work saved.** The model finds holds nobody chases, so the $40,500 a year of "staff time freed" was never there. Without it, payback is 2.9 years at best, and 20 years if only half the discounts are recovered.
+
+**The prediction I got wrong**
+
+I said raising the price tolerance from 2% to 5% would remove 40% of price holds. It removed **16%** (78 of 475). I had not asked how the price differences were spread: here they run evenly from 3% to 15%, so few sit under 5%. Real ones may bunch up lower, so check the spread first.
+
+**Exception rate (5,000 invoices)**
+
+| Hold reason | Invoices | Share of all invoices | Share of holds |
+|---|---|---|---|
+| Price | 475 | 9.5% | 53% |
+| Quantity received | 386 | 7.7% | 43% |
+| Quantity ordered | 42 | 0.8% | 5% |
+| **Total on hold** | **903** | **18.1%** | **100%** |
+
+The true exception rate is 18.0% (900 invoices). The match caught 899, missed one duplicate, and held 4 good invoices because of duplicates. Shares are rounded.
