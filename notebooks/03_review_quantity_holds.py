@@ -15,14 +15,14 @@ TARGET = 0.95       # Phase I target: 95% of "can wait" holds really clear
 MIN_GROUP = 15      # ignore groups too small to mean anything
 
 # ---------- 1. Which fields may we use? ----------
-print("KNOWN ON HOLD DAY : vendor, category, PO, first receipt, invoice, hold reason, hold date")
+print("KNOWN ON HOLD DAY : vendor, category, PO, invoice, hold reason, hold date, billed and received so far")
 print("KNOWN ONLY LATER  : release_date, release_reason, action_recorded, late_receipts.csv\n")
 
 holds = pd.read_csv(DATA / "hold_history.csv", parse_dates=["hold_date", "release_date"])
 holds = holds[holds["hold_reason"] == "QTY RECEIVED"]
 df = (holds
-      .merge(pd.read_csv(DATA / "invoices.csv"), on="invoice_id", how="left")
-      .merge(pd.read_csv(DATA / "goods_receipts.csv", parse_dates=["receipt_date"]),
+      .merge(pd.read_csv(DATA / "invoices.csv", dtype={"invoice_number": str}), on="invoice_id", how="left")
+      .merge(pd.read_csv(DATA / "purchase_orders.csv", parse_dates=["po_date"]).drop(columns="vendor_id"),
              on="po_number", how="left")
       .merge(pd.read_csv(DATA / "vendors.csv"), on="vendor_id", how="left")
       .sort_values(["hold_date", "hold_id"]).reset_index(drop=True))
@@ -32,7 +32,7 @@ print(f"Quantity holds: {len(df)}")
 print(f"Missing values: {df.isna().sum().sum()}")
 print(f"Repeated holds: {df['hold_id'].duplicated().sum()}")
 print(f"Released before held: {(df['release_date'] < df['hold_date']).sum()}")
-print(f"First receipt dated after hold: {(df['receipt_date'] > df['hold_date']).sum()}")
+print(f"Held before the PO date: {(df['hold_date'] < df['po_date']).sum()}")
 print(f"Release reason 'Other': {(df['release_reason'] == 'Other').mean():.1%}\n")
 
 # ---------- 3. The outcome, as Oracle shows it ----------
@@ -42,13 +42,15 @@ df["cleared"] = quick & (df["action_recorded"] == "No")
 print(f"Looks self-clearing within 3 days: {df['cleared'].sum()} of {len(df)} ({df['cleared'].mean():.1%})\n")
 
 # ---------- 4. Clues known on the hold day ----------
-short_pct = 1 - df["received_quantity"] / df["invoice_quantity"]
-df["shortage"] = pd.cut(short_pct, [0, 0.25, 1], right=False, labels=["under 25%", "25% or more"]).astype(str)
-df["amount"] = pd.cut(df["invoice_amount"], [0, 10000, 30000, float("inf")],
-                      labels=["under $10k", "$10k-30k", "over $30k"]).astype(str)
-df["receipt_age"] = pd.cut((df["hold_date"] - df["receipt_date"]).dt.days, [-1, 3, 7, 100],
-                           labels=["0-3 days", "4-7 days", "8+ days"]).astype(str)
-clues = ["shortage", "vendor_size", "category", "amount", "receipt_age"]
+# How much of this invoice is not covered by goods received so far?
+short_pct = (df["billed_to_date"] - df["received_to_date"]) / df["invoice_quantity"]
+df["shortage"] = pd.cut(short_pct, [0, 0.25, 1, float("inf")], right=False,
+                        labels=["under 25%", "25% to 99%", "nothing received"]).astype(str)
+df["amount"] = pd.cut(df["invoice_amount"], [0, 1000, 10000, float("inf")],
+                      labels=["under $1k", "$1k-10k", "over $10k"]).astype(str)
+df["po_age"] = pd.cut((df["hold_date"] - df["po_date"]).dt.days, [-1, 14, 28, 1000],
+                      labels=["0-14 days", "15-28 days", "29+ days"]).astype(str)
+clues = ["shortage", "vendor_size", "category", "amount", "po_age"]
 
 # Split by time: learn from the earlier half, test on the later half
 half = len(df) // 2
@@ -82,8 +84,6 @@ print(f"Cheating rule (released within 3 days): {later.loc[peek, 'cleared'].mean
 
 # ---------- 7. Only now open the answer key ----------
 truth = df.merge(pd.read_csv(DATA / "hold_answer_key.csv"), on="hold_id")
-small = truth["shortage"] == "under 25%"
 print("ANSWER KEY CHECK")
 print(f"  Truly self-clearing: {truth['cleared_without_help_3d'].sum()} (Oracle suggested {truth['cleared'].sum()})")
-print(f"  Shortage under 25%: {truth.loc[small, 'cleared_without_help_3d'].mean():.1%} truly cleared")
-print(f"  Shortage 25% or more: {truth.loc[~small, 'cleared_without_help_3d'].mean():.1%} truly cleared")
+print(truth.groupby("shortage")["cleared_without_help_3d"].agg(["size", "mean"]).round(3).to_string())

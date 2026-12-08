@@ -14,45 +14,63 @@ import pandas as pd
 
 # ---------- Assumptions you can change (these are choices, not facts) ----------
 SEED = 42
-SELF_CLEAR_SMALL_SHORT = 0.80   # quantity short by under 25%: receipt usually follows
+PRICE_TOLERANCE = 0.02
+SELF_CLEAR_EARLY = 0.80         # invoice beat the goods: they are usually on the way
+SELF_CLEAR_SMALL_SHORT = 0.80   # quantity short by under 25%: the rest usually follows
 SELF_CLEAR_BIG_SHORT = 0.50     # quantity short by 25% or more
 SELF_CLEAR_PRICE = 0.10         # buyer corrects the PO price without being asked
-SELF_CLEAR_DUPLICATE = 0.00     # someone always has to cancel a duplicate
 CHASE_NOT_RECORDED = 0.70       # chased by phone or email, with nothing logged
 REASON_OTHER = 0.40             # release reason entered as "Other"
+# Duplicates, and genuine invoices held because of one, never clear by themselves
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 rng = np.random.default_rng(SEED)
 
-# ---------- 1. Every exception goes on hold on its invoice date ----------
-holds = (pd.read_csv(DATA / "invoices.csv", parse_dates=["invoice_date"])
-         .merge(pd.read_csv(DATA / "answer_key.csv"), on="invoice_id")
-         .merge(pd.read_csv(DATA / "goods_receipts.csv"), on="po_number"))
-holds = holds[holds["true_cause"] != "clean"].reset_index(drop=True)
+# ---------- 1. Run the match to see which invoices go on hold ----------
+invoices = (pd.read_csv(DATA / "invoices.csv", parse_dates=["invoice_date"], dtype={"invoice_number": str})
+            .merge(pd.read_csv(DATA / "answer_key.csv"), on="invoice_id")
+            .merge(pd.read_csv(DATA / "purchase_orders.csv").drop(columns="vendor_id"), on="po_number")
+            .sort_values("invoice_id"))
+receipts = pd.read_csv(DATA / "goods_receipts.csv", parse_dates=["receipt_date"])
+
+# Compare the total billed on the PO so far with the total received so far
+invoices["billed_to_date"] = invoices.groupby("po_number")["invoice_quantity"].cumsum()
+both = invoices[["invoice_id", "po_number", "invoice_date"]].merge(receipts, on="po_number")
+in_time = both[both["receipt_date"] <= both["invoice_date"]]
+invoices["received_to_date"] = (invoices["invoice_id"].map(
+    in_time.groupby("invoice_id")["received_quantity"].sum()).fillna(0).astype(int))
+
+price_hold = invoices["invoice_unit_price"] > (invoices["po_unit_price"] * (1 + PRICE_TOLERANCE)).round(6)
+received_hold = invoices["billed_to_date"] > invoices["received_to_date"]
+ordered_hold = invoices["billed_to_date"] > invoices["po_quantity"]
+invoices["hold_reason"] = np.select([price_hold, ordered_hold, received_hold],
+                                    ["PRICE", "QTY ORDERED", "QTY RECEIVED"], default="")
+missed = invoices[(invoices["hold_reason"] == "") & (invoices["true_cause"] != "clean")]
+holds = invoices[invoices["hold_reason"] != ""].reset_index(drop=True)
 n = len(holds)
 cause = holds["true_cause"]
 holds["hold_id"] = [f"H{i:04d}" for i in range(1, n + 1)]
 holds["hold_date"] = holds["invoice_date"]
-# A duplicate bills more than was ordered in total, so it gets its own hold reason
-holds["hold_reason"] = cause.map({"price_variance": "PRICE",
-                                  "quantity_short": "QTY RECEIVED",
-                                  "duplicate": "QTY ORDERED"})
 
 # ---------- 2. The truth: did it clear by itself, or did someone chase it? ----------
-missing_quantity = holds["invoice_quantity"] - holds["received_quantity"]
-small_short = missing_quantity / holds["invoice_quantity"] < 0.25
+# Quantity still missing on the PO (only the last delivery on an order can be short)
+total_received = holds["po_number"].map(receipts.groupby("po_number")["received_quantity"].sum()).fillna(0)
+missing_quantity = (holds["po_quantity"] - total_received).astype(int)
+missing_share = missing_quantity / holds["invoice_quantity"]
+is_short = cause == "quantity_short"
 chance = np.select(
-    [(cause == "quantity_short") & small_short, cause == "quantity_short", cause == "price_variance"],
-    [SELF_CLEAR_SMALL_SHORT, SELF_CLEAR_BIG_SHORT, SELF_CLEAR_PRICE],
-    default=SELF_CLEAR_DUPLICATE)
+    [is_short & (missing_share == 1), is_short & (missing_share < 0.25), is_short, cause == "price_variance"],
+    [SELF_CLEAR_EARLY, SELF_CLEAR_SMALL_SHORT, SELF_CLEAR_BIG_SHORT, SELF_CLEAR_PRICE],
+    default=0)
 holds["was_chased"] = rng.random(n) >= chance
 
 # ---------- 3. How it was resolved ----------
 # Normal fix: late receipt or PO price update. Some chased holds end in a supplier credit.
 normal_fix = cause.map({"price_variance": "PO price updated",
                         "quantity_short": "Receipt posted",
-                        "duplicate": "Invoice cancelled"})
-credit_chance = cause.map({"price_variance": 0.4, "quantity_short": 0.3, "duplicate": 0.0})
+                        "duplicate": "Invoice cancelled",
+                        "clean": "Duplicate found"})   # genuine invoice, held because of a duplicate
+credit_chance = cause.map({"price_variance": 0.4, "quantity_short": 0.3}).fillna(0)
 got_credit = holds["was_chased"] & (rng.random(n) < credit_chance)
 true_fix = normal_fix.mask(got_credit, "Supplier credit")
 
@@ -81,8 +99,8 @@ late_receipts = pd.DataFrame({
     "received_quantity": missing_quantity[late.index],
 })
 late_receipts.to_csv(DATA / "late_receipts.csv", index=False)
-holds[["hold_id", "invoice_id", "hold_reason", "hold_date", "release_date",
-       "release_reason", "action_recorded"]].to_csv(DATA / "hold_history.csv", index=False)
+holds[["hold_id", "invoice_id", "hold_reason", "hold_date", "billed_to_date", "received_to_date",
+       "release_date", "release_reason", "action_recorded"]].to_csv(DATA / "hold_history.csv", index=False)
 holds[["hold_id", "was_chased", "cleared_without_help_3d"]
       ].to_csv(DATA / "hold_answer_key.csv", index=False)
 
@@ -92,6 +110,10 @@ looks_easy = no_action[no_action["days_on_hold"] <= 3]   # what a model would le
 review = no_action.sample(30, random_state=SEED)         # the 30-hold review
 other = holds["release_reason"] == "Other"
 
+print(f"Invoices on hold: {n}")
+print(holds.groupby(["hold_reason", "true_cause"]).size().to_string())
+print(f"Exceptions the match missed: {len(missed)} ({', '.join(missed['true_cause'].unique())}), "
+      f"worth ${missed['invoice_amount'].sum():,.0f}\n")
 print("Truly cleared within 3 days without help, by cause:")
 print(holds.groupby("true_cause")["cleared_without_help_3d"].agg(["sum", "count", "mean"]).round(3))
 print(f"All holds: {holds['cleared_without_help_3d'].mean():.1%}")

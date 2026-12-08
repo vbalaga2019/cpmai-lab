@@ -1,5 +1,5 @@
 vendor_id,vendor_name,vendor_size,category
-V001,Falcon Materials (Fictional),Small,MRO
+V001,Falcon Company (Fictional),Small,MRO
 V002,Cedar Industrial (Fictional),Small,Office Supplies
 V003,Falcon Group (Fictional),Small,Packaging
 V004,Birch Distribution (Fictional),Large,MRO
@@ -14,7 +14,7 @@ V012,Cedar Works (Fictional),Medium,Raw Materials
 V013,Cedar Products (Fictional),Small,IT
 V014,Falcon Trading (Fictional),Large,Raw Materials
 V015,Iris Industrial (Fictional),Small,MRO
-V016,Juniper Materials (Fictional),Small,IT
+V016,Juniper Company (Fictional),Small,IT
 V017,Falcon Industrial (Fictional),Small,Office Supplies
 V018,Granite Industrial (Fictional),Medium,Office Supplies
 V019,Alder Products (Fictional),Small,Raw Materials
@@ -25,7 +25,7 @@ V023,Cedar Distribution (Fictional),Medium,Office Supplies
 V024,Iris Supply (Fictional),Small,Office Supplies
 V025,Alder Solutions (Fictional),Small,MRO
 V026,Falcon Solutions (Fictional),Small,Office Supplies
-V027,Harbor Materials (Fictional),Medium,Raw Materials
+V027,Harbor Company (Fictional),Medium,Raw Materials
 V028,Cedar Group (Fictional),Small,IT
 V029,Harbor Group (Fictional),Small,IT
 V030,Harbor Distribution (Fictional),Small,MRO
@@ -34,14 +34,14 @@ V032,Alder Supply (Fictional),Large,Packaging
 V033,Iris Group (Fictional),Medium,MRO
 V034,Ember Group (Fictional),Small,Packaging
 V035,Birch Supply (Fictional),Large,IT
-V036,Cedar Materials (Fictional),Medium,MRO
+V036,Cedar Company (Fictional),Medium,MRO
 V037,Harbor Supply (Fictional),Medium,Office Supplies
 V038,Ember Works (Fictional),Small,Raw Materials
 V039,Birch Solutions (Fictional),Small,Packaging
-V040,Delta Materials (Fictional),Small,Packaging
+V040,Delta Company (Fictional),Small,Packaging
 V041,Juniper Industrial (Fictional),Large,MRO
 V042,Ember Supply (Fictional),Small,MRO
-V043,Iris Materials (Fictional),Small,Raw Materials
+V043,Iris Company (Fictional),Small,Raw Materials
 V044,Alder Works (Fictional),Small,Office Supplies
 V045,Granite Distribution (Fictional),Medium,Office Supplies
 V046,Alder Industrial (Fictional),Small,MRO
@@ -59,12 +59,12 @@ V057,Delta Trading (Fictional),Small,Packaging
 V058,Harbor Works (Fictional),Small,Office Supplies
 V059,Cedar Partners (Fictional),Small,Raw Materials
 V060,Juniper Group (Fictional),Small,Raw Materials
-V061,Granite Materials (Fictional),Medium,MRO
+V061,Granite Company (Fictional),Medium,MRO
 V062,Birch Works (Fictional),Small,MRO
 V063,Ember Distribution (Fictional),Large,Office Supplies
 V064,Falcon Works (Fictional),Medium,Packaging
 V065,Granite Supply (Fictional),Small,MRO
-V066,Alder Materials (Fictional),Medium,Office Supplies
+V066,Alder Company (Fictional),Medium,Office Supplies
 V067,Granite Trading (Fictional),Small,IT
 V068,Delta Industrial (Fictional),Large,IT
 V069,Harbor Trading (Fictional),Small,IT
@@ -79,14 +79,14 @@ V077,Harbor Products (Fictional),Small,Raw Materials
 V078,Iris Distribution (Fictional),Small,Packaging
 V079,Juniper Distribution (Fictional),Medium,Office Supplies
 V080,Falcon Products (Fictional),Small,Raw Materials
-V081,Ember Materials (Fictional),Small,MRO
+V081,Ember Company (Fictional),Small,MRO
 V082,Alder Group (Fictional),Large,IT
 V083,Juniper Supply (Fictional),Large,Office Supplies
 V084,Birch Industrial (Fictional),Small,Packaging
 V085,Iris Works (Fictional),Medium,Packaging
 V086,Ember Industrial (Fictional),Small,IT
 V087,Cedar Trading (Fictional),Medium,IT
-V088,Birch Materials (Fictional),Small,Raw Materials
+V088,Birch Company (Fictional),Small,Raw Materials
 V089,Delta Works (Fictional),Medium,Office Supplies
 V090,Granite Products (Fictional),Medium,Office Supplies
 V091,Ember Solutions (Fictional),Medium,Raw Materials
