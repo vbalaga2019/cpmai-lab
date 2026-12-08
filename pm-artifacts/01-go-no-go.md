@@ -99,7 +99,7 @@ Five challenges to using AI here, each with the best honest reply. Two are answe
 
 | Risk | Response | Owner |
 |---|---|---|
-| Challenge 1: working urgent holds sooner may not recover any discounts | Review 30 lost discounts and count how many were lost because the hold waited in the queue | Finance Controller |
+| Challenge 1: working urgent holds sooner may not recover any discounts | First count the discounts lost each month. **Pass mark: at least 90.** Below about 38, the model costs more to run than it recovers. Both assume 1 in 3 is lost to queue order and $100 each **[Estimate]**. Then review 30 lost discounts to check the 1 in 3, and reset the pass mark if it differs | Finance Controller |
 | Challenge 4: hold-day data may never be good enough to reach 95% | Use the dock check to see which arrival facts exist, ask the top suppliers about shipping notices, then retest | Receiving Manager |
 | Challenge 5: simple rules may do as well as a model | Run due-date order, a duplicate check and a three-day escalation first. Any model must beat that result on the same holds | AP Manager |
 | The decision rests on synthetic data, and real holds may behave differently | Repeat the 30-hold review on real holds before treating this as final | AP Manager |
