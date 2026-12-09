@@ -1,0 +1,34 @@
+# Baseline cost assumptions for invoice exceptions (fictional company).
+# Change a number, save, then rerun the report.
+# Write numbers without commas or $ signs.
+
+# Given by the program manager
+annual_invoices = 60000
+
+# Minutes an AP clerk spends on one exception that someone works.
+# Estimate, same as the go/no-go. Try 10 to 30. Confirm with: AP Manager
+minutes_per_exception = 15
+
+# Loaded hourly cost in dollars: pay plus benefits and overhead.
+# Estimate, same as the go/no-go. Try 35 to 60. Confirm with: Finance Controller
+loaded_hourly_cost = 45
+
+# Calendar days an exception adds before the invoice can be paid.
+# Average in the 903 synthetic holds (median 5). Try 3 to 10. Confirm with: AP Manager
+days_added_per_exception = 6.5
+
+# Share of exceptions that someone actually works. The rest clear without help.
+# Estimate, same as the go/no-go (650 of 1,000). Use 1.0 if a clerk reviews every one.
+# Confirm with: AP Manager
+share_worked = 0.65
+
+# Low and high cases for the range in the report
+[low]
+minutes_per_exception = 10
+loaded_hourly_cost = 35
+days_added_per_exception = 3
+
+[high]
+minutes_per_exception = 30
+loaded_hourly_cost = 60
+days_added_per_exception = 10
