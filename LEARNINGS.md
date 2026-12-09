@@ -65,3 +65,17 @@ No new data today. The dollar figures use the estimates in the go/no-go.
 | Change in discounts recovered if precision rises from 95% to 99% | Barely any, because it finds the same 300 holds | Almost none | None |
 | Of 10 lost discounts, how many the free sort saves and the model adds | Sort saves most, model adds 1 | The model's 1 is an estimate. The sort's share is unknown | **Assumed the sort saves most, and missed the discounts neither can save** |
 | Share of held invoices that must lose a discount to reach 300 | 30%, not realistic | 30%. Whether it is realistic needs the Oracle report | None on the math |
+
+**AI iterations compared with ERP sprints**
+
+The 88% retest and the shipping notice case are made-up scenarios, not results.
+
+- **An ERP sprint asks "Can we build it?" An AI iteration asks "Does the data support it?"** So an iteration can end with a finding instead of a feature, like a mock data conversion. The finding counts only if it changes a decision.
+- **"Nearly there" is not a reason to fund another iteration.** First find out why it missed: too few holds tested, bad labels, missing facts, a weak model or chance. Only a weak model is fixed by more modeling.
+- **Each time the scope shrinks, rerun the business case.** The benefit falls but the $15,000 running cost mostly stays. Below about 42% of holds, the model costs more than it recovers, if discounts fall in line with holds.
+- **When the missing fact turns up, a prediction can become a rule.** With a shipping notice, try a simple rule first. A model must beat it by enough to cover its cost.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Retest reaches 88% against 95%: what to tell the sponsor? | Don't fund yet, find out why it missed | Agreed, as a small, capped review. Also ask whether reaching 95% would pay | None |
+| Most misses had not shipped, and few suppliers send notices: fix, narrow or stop? | Narrow to suppliers that send notices | Narrow, but try a rule before a model | **Did not check whether enough value was left, or whether AI was still needed** |
