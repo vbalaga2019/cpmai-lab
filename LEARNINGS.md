@@ -22,6 +22,9 @@ Synthetic data, so the gaps test my reasoning, not real suppliers. I made most p
 - **The right number can hide the wrong reason.** The worst 20 vendors cause 38% of exceptions but send 36% of invoices, so most of that is volume. Check the rate as well as the count.
 - **A perfect score can mean the test was too easy.** The same duplicate rule went from 100% right to 32% right once orders could be billed in equal parts. Show a data sample to the people who do the work before showing results.
 - **The rarer the problem, the more false alarms per catch.** The same rule fell from 32% right to 9% right with no change to its logic. Ask how common the problem was in the test data, because a rate that is too high flatters the tool.
+- **Use only facts known on the day of the decision.** A rule that peeked at the release date scored 99%, but AP would not have that date on the hold day. If a score looks too good, ask when each field gets filled in.
+- **"Most likely to clear" does not mean "safe to leave".** Short-quantity holds were the most likely to clear without help, yet only 55% did so within three days. Leaving them all alone would be wrong almost half the time.
+- **Use a duplicate flag to start a review, not to reject an invoice.** Duplicates were the only cause the running match missed, so they need their own check. But with only 40 duplicates in the data, about 9 in 10 flags were false alarms.
 
 ## Day 3
 
@@ -79,3 +82,9 @@ The 88% retest and the shipping notice case are made-up scenarios, not results.
 |---|---|---|---|
 | Retest reaches 88% against 95%: what to tell the sponsor? | Don't fund yet, find out why it missed | Agreed, as a small, capped review. Also ask whether reaching 95% would pay | None |
 | Most misses had not shipped, and few suppliers send notices: fix, narrow or stop? | Narrow to suppliers that send notices | Narrow, but try a rule before a model | **Did not check whether enough value was left, or whether AI was still needed** |
+
+**Success and kill criteria for an AI pilot**
+
+- **Agree both before the pilot starts.** Success criteria earn the next round of funding. Kill criteria stop the pilot, even if people like it. Success needs every measure to pass; one kill result is enough to stop.
+- **Include a money measure, not just model scores.** For invoice triage, success is 30 or more extra discounts a month beyond the free sort. Under 13 is a kill, because it does not cover the $15,000 running cost (estimates, at $100 a discount).
+- **Plan for the gray zone and for control breaches.** A result in between gets one extension, with a named cause, a budget and an end date. Any hold released by the model halts the pilot that day.
