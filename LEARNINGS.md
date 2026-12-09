@@ -47,3 +47,21 @@ I said raising the price tolerance from 2% to 5% would remove 40% of price holds
 | **Total on hold** | **903** | **18.1%** | **100%** |
 
 The true exception rate is 18.0% (900 invoices). The match caught 899, missed one duplicate, and held 4 good invoices because of duplicates. Shares are rounded.
+
+## Day 4
+
+No new data today. The dollar figures use the estimates in the go/no-go.
+
+**Three things I learned**
+
+- **Model metrics say whether the prediction is right. KPIs say whether the company is better off.** Going from 95% to 99% precision while finding the same 300 holds cuts wrong "can wait" calls from 16 to 3 a month, but adds almost no discount cash. Ask which KPI moves, and by how much.
+- **Judge AI against the best cheap alternative, not today's process.** Sort the queue by discount date first, then make the model earn its budget on what is still being lost.
+- **Check the ceiling before setting a target.** The 300 pass mark needs 30% of held invoices to lose a discount. If only 20% offer one, the model nets at most $9,000 a year and payback is 6.7 years. One payment terms report could settle it.
+
+**My predictions**
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Change in discounts recovered if precision rises from 95% to 99% | Barely any, because it finds the same 300 holds | Almost none | None |
+| Of 10 lost discounts, how many the free sort saves and the model adds | Sort saves most, model adds 1 | The model's 1 is an estimate. The sort's share is unknown | **Assumed the sort saves most, and missed the discounts neither can save** |
+| Share of held invoices that must lose a discount to reach 300 | 30%, not realistic | 30%. Whether it is realistic needs the Oracle report | None on the math |

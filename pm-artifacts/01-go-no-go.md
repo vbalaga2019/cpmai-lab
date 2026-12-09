@@ -71,6 +71,7 @@ A smaller scope did not rescue it. For quantity holds alone, the logging was mor
 
 | Action | Why | Owner | Due |
 |---|---|---|---|
+| **First:** payment terms check. From Oracle, report how many held invoices a month have early-payment discount terms, and the average discount | Shows whether the 300 pass mark in Open risks can be reached at all. It needs 30% of about 1,000 holds a month to lose a discount **[Estimate]**, and many suppliers may not offer one **[Judgment]** | Finance Controller | Week 1 |
 | Dock check: for 30 late receipts, compare the packing slip or dock log date with the posting date | Shows whether goods sat unposted or had not arrived. Oracle's posting date alone cannot tell us **[Judgment]** | Receiving Manager | Week 2 |
 | Post receipts on the day goods arrive, if the dock check shows late posting | Could remove at most 22% of all holds (201 of 903), and possibly far fewer **[Practice data]** | Receiving Manager | Week 4 |
 | Correct PO prices at source. Keep the 2% tolerance and test passing anything up to $50 over the PO price, with Finance approval | Price holds are 53% of the total. The $50 limit would remove 15% of them (69 of 475) and let $1,729 through unreviewed. A 5% tolerance would remove 16% but let $40,402 through **[Practice data]** | Procurement Manager | Week 6 |
@@ -99,7 +100,7 @@ Five challenges to using AI here, each with the best honest reply. Two are answe
 
 | Risk | Response | Owner |
 |---|---|---|
-| Challenge 1: working urgent holds sooner may not recover any discounts | First count the discounts lost each month today, with holds worked oldest first. **Pass mark: at least 300.** Below 125, the model costs more to run than it recovers. Both credit the model only with what a free sort by discount date would not save: 1 in 10 lost discounts, at $100 each **[Estimate]**. Then review 30 lost discounts to check the 1 in 10, and reset the pass mark if it differs | Finance Controller |
+| Challenge 1: working urgent holds sooner may not recover any discounts | First run the payment terms check. If fewer than 300 held invoices a month have discount terms, at about $100 each, the pass mark cannot be reached: stop there. If the average discount differs, reset the pass mark first (at $300 it would be 100). Otherwise, count the discounts lost each month today, with holds worked oldest first. **Pass mark: at least 300.** Below 125, the model costs more to run than it recovers. Both credit the model only with what a free sort by discount date would not save: 1 in 10 lost discounts, at $100 each **[Estimate]**. Then review 30 lost discounts to check the 1 in 10, and reset the pass mark if it differs | Finance Controller |
 | Challenge 4: hold-day data may never be good enough to reach 95% | Use the dock check to see which arrival facts exist, ask the top suppliers about shipping notices, then retest | Receiving Manager |
 | Challenge 5: simple rules may do as well as a model | Run due-date order, a duplicate check and a three-day escalation first. Any model must beat that result on the same holds | AP Manager |
 | The decision rests on synthetic data, and real holds may behave differently | Repeat the 30-hold review on real holds before treating this as final | AP Manager |
