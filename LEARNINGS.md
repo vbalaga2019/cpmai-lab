@@ -17,6 +17,8 @@ Synthetic data, so the gaps test my reasoning, not real suppliers. I made most p
 | Use release date and reason to predict? | No, only known after release | Cheating rule scored 96% | Cheating rule scored 99% | None |
 | Real duplicates in every 10 flagged by "same PO, quantity and price" | 5 | 10 | 3 | **Too hopeful by 2 in 10** |
 | Share of those flags that are right with only 40 duplicates | 10% | Not tested | 9% (version 3) | 1 point |
+| Cost of manual review per invoice today | About $10 (15 minutes at $40 an hour) | Not tested | $11.25 per chased hold at the go/no-go rate of $45 an hour, or about $88,000 a year for 650 a month (estimate, not from the data) | **$1.25 low on the rate, and it applies only to holds someone chases, not every invoice** |
+| Vendor size with the most exceptions | Small, because their invoicing is messier | Not tested | Small: 353 of 903 holds, and 23% of their invoices held against 15% for large vendors (version 3) | **Right size, mostly wrong reason: the gap is mainly billing for more than was received (13% against 4%)** |
 
 - **My biggest gap: my first two answers did not fit together.** If duplicates slip past the match, the match cannot catch nearly all exceptions. Ask what a control compares: one invoice, or everything billed against the PO.
 - **The right number can hide the wrong reason.** The worst 20 vendors cause 38% of exceptions but send 36% of invoices, so most of that is volume. Check the rate as well as the count.
