@@ -45,6 +45,28 @@ Synthetic data, so the gaps test my reasoning, not real suppliers. I made most p
 
 Rules: price more than 2% off the PO; more billed than received so far; same vendor and amount within 60 days that pushes billing above the PO quantity.
 
+**Baseline numbers** (60,000 invoices a year, `notebooks/02_baseline.py`, version 3 data, estimated costs)
+
+| Measure | Value |
+|---|---|
+| Exception rate | 18.1% |
+| Exceptions per month | 903 |
+| Manual review cost a year | $79,238 (range $41,086 to $211,302) |
+| Average delay | 6.5 days |
+| Small vendors | 23.1% exception rate, 39% of review cost, 6.1 days delay |
+| Large vendors | 15.0% exception rate, 29% of review cost, 7.1 days delay |
+| "No AI" bar | 899 of 900 caught, 4 of 4,100 good invoices wrongly flagged |
+
+**Sponsor challenge: 10 hard questions**
+
+**Grade: incomplete.** I asked for the model answer to all 10, so none was graded. Next time, answer in my own words first and ask for a hint, not the answer.
+
+- **Say "no" first when the gap is real.** Nobody has counted lost discounts or agreed the action dates. Admitting it in one sentence builds more trust than talking around it.
+- **Tell the sponsor what they got, in money.** The data work cost about $10,000 and stopped a $50,000 build that would have failed.
+- **Separate logic from data.** "The model saves no staff time" holds whatever the numbers are; the exception rate does not. Never ask for spending on synthetic numbers.
+- **Know the return conditions in one sentence:** at least 300 held invoices a month with discount terms, a discount-date sort that still loses enough for a model to recover 30 a month, and 95% on real hold-day data.
+- The questions exposed seven gaps, now in Open risks in `pm-artifacts/01-go-no-go.md`.
+
 ## Day 3
 
 Synthetic data again, so these numbers test my reasoning, not a real AP team.
@@ -107,25 +129,3 @@ The 88% retest and the shipping notice case are made-up scenarios, not results.
 - **Agree both before the pilot starts.** Success criteria earn the next round of funding. Kill criteria stop the pilot, even if people like it. Success needs every measure to pass; one kill result is enough to stop.
 - **Include a money measure, not just model scores.** For invoice triage, success is 30 or more extra discounts a month beyond the free sort. Under 13 is a kill, because it does not cover the $15,000 running cost (estimates, at $100 a discount).
 - **Plan for the gray zone and for control breaches.** A result in between gets one extension, with a named cause, a budget and an end date. Any hold released by the model halts the pilot that day.
-
-**Baseline numbers** (60,000 invoices a year, `notebooks/02_baseline.py`, version 3 data, estimated costs)
-
-| Measure | Value |
-|---|---|
-| Exception rate | 18.1% |
-| Exceptions per month | 903 |
-| Manual review cost a year | $79,238 (range $41,086 to $211,302) |
-| Average delay | 6.5 days |
-| Small vendors | 23.1% exception rate, 39% of review cost, 6.1 days delay |
-| Large vendors | 15.0% exception rate, 29% of review cost, 7.1 days delay |
-| "No AI" bar | 899 of 900 caught, 4 of 4,100 good invoices wrongly flagged |
-
-**Sponsor challenge: 10 hard questions**
-
-**Grade: incomplete.** I asked for the model answer to all 10, so none was graded. Next time, answer in my own words first and ask for a hint, not the answer.
-
-- **Say "no" first when the gap is real.** Nobody has counted lost discounts or agreed the action dates. Admitting it in one sentence builds more trust than talking around it.
-- **Tell the sponsor what they got, in money.** The data work cost about $10,000 and stopped a $50,000 build that would have failed.
-- **Separate logic from data.** "The model saves no staff time" holds whatever the numbers are; the exception rate does not. Never ask for spending on synthetic numbers.
-- **Know the return conditions in one sentence:** at least 300 held invoices a month with discount terms, a discount-date sort that still loses enough for a model to recover 30 a month, and 95% on real hold-day data.
-- The questions exposed seven gaps, now in Open risks in `pm-artifacts/01-go-no-go.md`.
