@@ -11,6 +11,7 @@ import pandas as pd
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 PRICE_TOLERANCE = 0.02     # flag if the price differs from the PO by more than 2%
+DUPLICATE_WINDOW_DAYS = 60 # flag the same vendor and amount seen within this many days
 
 # ---------- 1. Data: each invoice next to its PO ----------
 inv = (pd.read_csv(DATA / "invoices.csv", parse_dates=["invoice_date"])
@@ -33,9 +34,14 @@ inv["received_to_date"] = (inv["invoice_id"].map(received.groupby("invoice_id")[
                            .fillna(0))
 inv["quantity_rule"] = inv["billed_to_date"] > inv["received_to_date"]
 
-# ---------- 4. Rule 3: same vendor, amount and date seen before ----------
-# The first one is treated as the original; later copies are flagged.
-inv["duplicate_rule"] = inv.duplicated(["vendor_id", "invoice_amount", "invoice_date"])
+# ---------- 4. Rule 3: same vendor and amount in the last 60 days, AND over-billed ----------
+# Copies arrive weeks later, so the date cannot be part of the match.
+# Split deliveries also repeat the amount, but they never add up to more than
+# was ordered. A copy bills the same goods twice, so it pushes billing over the PO.
+last_seen = inv.groupby(["vendor_id", "invoice_amount"])["invoice_date"].shift()
+same_amount_recently = (inv["invoice_date"] - last_seen).dt.days <= DUPLICATE_WINDOW_DAYS
+over_billed = inv["billed_to_date"] > inv["po_quantity"]
+inv["duplicate_rule"] = same_amount_recently & over_billed
 
 rules = ["price_rule", "quantity_rule", "duplicate_rule"]
 inv["flagged"] = inv[rules].any(axis=1)

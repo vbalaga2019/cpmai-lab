@@ -34,8 +34,16 @@ Synthetic data, so the gaps test my reasoning, not real suppliers. I made most p
 - **Use a duplicate flag to start a review, not to reject an invoice.** Duplicates were the only cause the running match missed, so they need their own check. But with only 40 duplicates in the data, about 9 in 10 flags were false alarms.
 - **Pin down the most uncertain number first.** Staff cost moves by the same percentage as any one assumption, and minutes per exception are guessed while pay rates are known. Timing 30 exceptions at 25 minutes instead of 15 would add $52,826 a year. Range: $41,086 to $211,302.
 - **Check the mix before blaming the group.** Within each hold reason, vendor size barely changes the delay. Small vendors drive the workload, so fix receiving there. Large vendors drive the delay, so fix PO prices there.
-- **Free rules set the bar, and here they clear it almost alone.** Price, running quantity and duplicate rules caught 899 of 900 exceptions and held 40 of 4,100 good invoices (version 3). That is too easy a test: the data holds only these three causes, and every invoice has a PO and receipt. AI would have to earn its place on what rules miss: invoices with no PO, wrong POs, small steady overcharges, disguised duplicates, receipts posted just to release a hold, and fraud.
+- **Free rules set the bar, and here they clear it almost alone.** Price, running quantity and duplicate rules caught 899 of 900 exceptions and held 40 of 4,100 good invoices with the first duplicate rule (version 3). That is too easy a test: the data holds only these three causes, and every invoice has a PO and receipt. AI would have to earn its place on what rules miss: invoices with no PO, wrong POs, small steady overcharges, disguised duplicates, receipts posted just to release a hold, and fraud.
 - **A rule can work for the wrong reason.** "Same vendor, amount and date" caught none of the 40 duplicates, because copies arrive weeks later, and held 36 good split deliveries. The quantity rule caught 39 duplicates by luck. Test each rule on its own, not just the total.
+
+**The "no AI" bar that AI must beat** (`notebooks/03_rules_benchmark.py`, version 3 data)
+
+| Caught | Wrongly flagged |
+|---|---|
+| **899 of 900** real exceptions | **4 of 4,100** good invoices |
+
+Rules: price more than 2% off the PO; more billed than received so far; same vendor and amount within 60 days that pushes billing above the PO quantity.
 
 ## Day 3
 
