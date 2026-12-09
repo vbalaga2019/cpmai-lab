@@ -22,6 +22,8 @@ Synthetic data, so the gaps test my reasoning, not real suppliers. I made most p
 | Baseline staff cost a year for 60,000 invoices | About $80,000 | Not tested | $79,238: 7,043 exceptions worked at 15 minutes and $45 an hour (version 3 rate, estimated costs) | None |
 | Which raises the cost more: 15 to 20 minutes, or $45 to $55 an hour? | The minutes | Not tested | Minutes add 33%, pay adds 22% | None |
 | Baseline if exceptions take 25 minutes | About $132,000, because 25 is 10 more minutes | Not tested | $132,064, up 67% | None |
+| Vendor size with the highest review cost, and its share | Small, about 40% | Not tested | Small: $30,976 of $79,238, or 39% (version 3 rate, estimated costs) | None |
+| Vendor size with the longest average delay | Small | Not tested | Large: 7.1 days against 6.1 for small | **Wrong: 68% of large vendors' holds are price holds, which take about 8 days. 58% of small vendors' holds are quantity holds, which take about 4.5** |
 
 - **My biggest gap: my first two answers did not fit together.** If duplicates slip past the match, the match cannot catch nearly all exceptions. Ask what a control compares: one invoice, or everything billed against the PO.
 - **The right number can hide the wrong reason.** The worst 20 vendors cause 38% of exceptions but send 36% of invoices, so most of that is volume. Check the rate as well as the count.
@@ -31,6 +33,7 @@ Synthetic data, so the gaps test my reasoning, not real suppliers. I made most p
 - **"Most likely to clear" does not mean "safe to leave".** Short-quantity holds were the most likely to clear without help, yet only 55% did so within three days. Leaving them all alone would be wrong almost half the time.
 - **Use a duplicate flag to start a review, not to reject an invoice.** Duplicates were the only cause the running match missed, so they need their own check. But with only 40 duplicates in the data, about 9 in 10 flags were false alarms.
 - **Pin down the most uncertain number first.** Staff cost moves by the same percentage as any one assumption, and minutes per exception are guessed while pay rates are known. Timing 30 exceptions at 25 minutes instead of 15 would add $52,826 a year. Range: $41,086 to $211,302.
+- **Check the mix before blaming the group.** Within each hold reason, vendor size barely changes the delay. Small vendors drive the workload, so fix receiving there. Large vendors drive the delay, so fix PO prices there.
 
 ## Day 3
 
