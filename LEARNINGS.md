@@ -129,3 +129,9 @@ The 88% retest and the shipping notice case are made-up scenarios, not results.
 - **Agree both before the pilot starts.** Success criteria earn the next round of funding. Kill criteria stop the pilot, even if people like it. Success needs every measure to pass; one kill result is enough to stop.
 - **Include a money measure, not just model scores.** For invoice triage, success is 30 or more extra discounts a month beyond the free sort. Under 13 is a kill, because it does not cover the $15,000 running cost (estimates, at $100 a discount).
 - **Plan for the gray zone and for control breaches.** A result in between gets one extension, with a named cause, a budget and an end date. Any hold released by the model halts the pilot that day.
+
+**Phase II: data feasibility** (`notebooks/05_data_feasibility.py`, version 3 data)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Weakest of the six data areas, and the gate verdict? | Outcome labels; conditional go | Conditional go, narrowed to quantity-received holds (386 of 903). Labels are wrong on 1 in 4 "cleared alone" (87 of 336) but cost about $1,260 to fix (estimate). Volume is harder: price holds have only 38 that cleared alone | **Labels are fixable with money; thin volume needs time and forces a narrower scope. The 90% match hid the errors** |
