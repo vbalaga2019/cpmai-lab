@@ -206,6 +206,17 @@ I labeled 50 random invoices by hand. Claude labeled the same 50 by the written 
 - **Two labelers disagreeing shows a definition is not being applied,** even without an answer key. All 22 of our disagreements were rows where I missed the written rule.
 - **Some labels cannot be known on the day; they only become true later.** Another reason labels need time to mature.
 
+**Labeling plan** (`pm-artifacts/03-data-inventory-and-labeling-plan.md`)
+
+- **Rules label what rules can; people check a sample.** Clerks log each chase on the day; a second clerk checks 40 holds a month; a senior clerk audits 70 rule labels a month; the AP Manager settles disagreements.
+- **50 labels are too few to trust a score.** The rules' 98% on 50 could really be 90% to 100%. About 200 a quarter narrows it to within 2 points.
+- **Report kappa, not only percent agreement.** My 54% was a kappa of 0.14, close to guessing. Targets: 0.8 or more between two people, stop under 0.6.
+- **Labeling has a running cost.** About 274 hours and $13,800 in the first year, then about $12,000 a year (estimates). That raised the gate's reopen threshold from $15,000 to $27,000 of recoverable discounts.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| What does labeling cost each year, and does it change the business case? | Not predicted | About $12,000 a year after the first, next to a $15,000 running cost. The reopen threshold rose to $27,000, and the narrowed scope's net fell from about +$400 to about -$11,600 a year | **Labels are not a one-time setup cost. Checks continue after go-live, so they belong in the ROI** |
+
 ## Day 4
 
 No new data today. The dollar figures use the estimates in the go/no-go.
