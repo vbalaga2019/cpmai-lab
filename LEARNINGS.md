@@ -136,3 +136,14 @@ The 88% retest and the shipping notice case are made-up scenarios, not results.
 |---|---|---|---|
 | Weakest of the six data areas, and the gate verdict? | Outcome labels; conditional go | Conditional go, narrowed to quantity-received holds (386 of 903). Labels are wrong on 1 in 4 "cleared alone" (87 of 336) but cost about $1,260 to fix (estimate). Volume is harder: price holds have only 38 that cleared alone | **Labels are fixable with money; thin volume needs time and forces a narrower scope. The 90% match hid the errors** |
 | Does the narrowed scope (quantity-received holds) still cover the $15,000 running cost? | Falls below the line; rescope | Just above it: 43% of holds, about $400 a year net, 12.8 discounts a month (under the kill line of 13), payback about 150 years. After the receiving fix removes up to 201 of those holds, -$7,600 a year (estimates, if discounts fall in line with holds) | **Rescope right, reason wrong: it clears the running cost but fails payback and the kill criterion. The cheap process fix and the model compete for the same holds** |
+
+**Data quality dimensions** (judgment about a real Oracle AP setup, not tested on data)
+
+- **Valid is not accurate.** A reason code of "Other" passes every rule check and still explains nothing. Systems check validity cheaply; accuracy needs a person or a source document.
+- **Timeliness has two meanings for AI:** was it recorded on time, and was it known when the prediction is made.
+- **Oracle overwrites, so a history extract shows today's values.** Use audit tables or daily snapshots to see facts as they were on the hold day.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Worst quality dimension in real Oracle hold data? | Accuracy | Completeness for this use case: the "was chased" outcome is mostly never recorded. Accuracy is second, and the most expensive to fix in history | **Missed that a missing value is worse than a wrong one, though accuracy costs more to fix** |
+| Dimension the team is most likely to overlook? | Timeliness | Timeliness: profiling looks at one snapshot, extracts look complete after the fact, and Oracle overwrites values | None |
