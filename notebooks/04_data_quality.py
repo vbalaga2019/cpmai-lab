@@ -1,11 +1,12 @@
 """
-Step 4b: data quality scorecard for invoices.csv (synthetic data).
+Step 4b: data quality scorecard for invoices (synthetic data).
 
 Question: is the invoice data clean enough to trust before we measure anything?
-Some checks need another file: vendor names (vendors.csv), PO dates
-(purchase_orders.csv) and receipt dates (goods_receipts.csv, late_receipts.csv).
-    python notebooks/04_data_quality.py            # checks data/
-    python notebooks/04_data_quality.py FOLDER     # checks another copy
+Reads either a data folder (invoices.csv plus vendors, PO and receipt files)
+or one flat AP extract that already has vendor, PO and receipt columns.
+    python notebooks/04_data_quality.py                          # checks data/
+    python notebooks/04_data_quality.py FOLDER                   # checks another copy
+    python notebooks/04_data_quality.py data/invoices_dirty.csv  # checks a flat extract
 """
 import re
 import sys
@@ -15,18 +16,33 @@ from pathlib import Path
 
 import pandas as pd
 
-DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data"
+SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data"
 
 # ---------- Assumptions you can change (choices, not facts) ----------
 NAME_SIMILARITY = 0.90      # names this alike (0 to 1) after clean-up count as the same vendor
 # Words that do not tell two vendors apart
 NOISE_WORDS = {"inc", "ltd", "llc", "co", "corp", "company", "corporation", "limited", "the", "fictional"}
 
-invoices = pd.read_csv(DATA / "invoices.csv", parse_dates=["invoice_date"], dtype={"invoice_number": str})
-vendors = pd.read_csv(DATA / "vendors.csv")
-pos = pd.read_csv(DATA / "purchase_orders.csv", parse_dates=["po_date"])
-receipts = pd.concat([pd.read_csv(DATA / f, parse_dates=["receipt_date"])
-                      for f in ["goods_receipts.csv", "late_receipts.csv"] if (DATA / f).exists()])
+# ---------- Load: every check below uses the same five things ----------
+# invoices, vendors (id and name), and for each invoice: PO date, receipt date, units of measure
+if SOURCE.is_file():
+    # Flat extract: one row per invoice, everything on the row
+    invoices = pd.read_csv(SOURCE, parse_dates=["invoice_date", "po_date", "receipt_date"],
+                           dtype={"invoice_number": str})
+    vendors = invoices[["vendor_id", "vendor_name"]].drop_duplicates()
+    po_date = invoices["po_date"]
+    receipt_date = invoices["receipt_date"]
+    uom = invoices[["invoice_uom", "po_uom"]] if {"invoice_uom", "po_uom"} <= set(invoices.columns) else None
+else:
+    # Data folder: join invoices to the PO and receipt files
+    invoices = pd.read_csv(SOURCE / "invoices.csv", parse_dates=["invoice_date"], dtype={"invoice_number": str})
+    vendors = pd.read_csv(SOURCE / "vendors.csv")
+    pos = pd.read_csv(SOURCE / "purchase_orders.csv", parse_dates=["po_date"])
+    receipts = pd.concat([pd.read_csv(SOURCE / f, parse_dates=["receipt_date"])
+                          for f in ["goods_receipts.csv", "late_receipts.csv"] if (SOURCE / f).exists()])
+    po_date = invoices["po_number"].map(pos.set_index("po_number")["po_date"])
+    receipt_date = invoices["po_number"].map(receipts.groupby("po_number")["receipt_date"].min())
+    uom = None              # no file in the folder carries a unit of measure
 
 scorecard = []   # one row per check: name, PASS / FAIL / NOT TESTABLE, count, what the count means
 
@@ -38,7 +54,7 @@ def add(check, count, meaning, testable=True):
 
 # ---------- 1. Missing values per column ----------
 missing = invoices.isna().sum()
-add("Missing values", int(missing.sum()), "blank cells in invoices.csv")
+add("Missing values", int(missing.sum()), "blank cells in the invoice data")
 
 # ---------- 2. Vendor names that differ only in spelling or case ----------
 def clean_name(name):
@@ -58,31 +74,24 @@ bad_amount = invoices["invoice_amount"] <= 0
 add("Negative or zero amounts", int(bad_amount.sum()), "invoices with amount of $0 or less")
 
 # ---------- 4. Invoice dated before its PO ----------
-with_po = invoices.merge(pos[["po_number", "po_date"]], on="po_number", how="left")
-no_po = with_po["po_date"].isna()
-before_po = with_po["invoice_date"] < with_po["po_date"]
+no_po = po_date.isna()
+before_po = invoices["invoice_date"] < po_date
 add("Invoice before PO date", int(before_po.sum()), "invoices dated before their PO")
 
 # ---------- 5. Receipt dates missing ----------
-# An invoice's PO should have at least one receipt with a date (on time or late)
-dated_pos = set(receipts.loc[receipts["receipt_date"].notna(), "po_number"])
-no_receipt = ~invoices["po_number"].isin(dated_pos)
-# A fail here is often the 3-way match working: goods never came, so check the credit
-add("Receipt date missing", int(no_receipt.sum()), "invoices for goods never received (check the credit)")
+# Either the goods never came (the 3-way match working: check the credit) or nobody posted the receipt
+no_receipt = receipt_date.isna()
+add("Receipt date missing", int(no_receipt.sum()), "no receipt date (never received, or not posted)")
 
 # ---------- 6. Unit of measure: PO against invoice ----------
-# Only testable if both files carry a unit-of-measure column
-uom_cols = [c for c in ["uom", "unit_of_measure"] if c in invoices.columns and c in pos.columns]
-if uom_cols:
-    col = uom_cols[0]
-    pair = invoices.merge(pos[["po_number", col]], on="po_number", suffixes=("_inv", "_po"))
-    mismatch = pair[f"{col}_inv"].str.upper() != pair[f"{col}_po"].str.upper()
+if uom is not None:
+    mismatch = uom["invoice_uom"].str.upper() != uom["po_uom"].str.upper()
     add("Unit-of-measure mismatch", int(mismatch.sum()), "invoices billed in a different unit from the PO")
 else:
     add("Unit-of-measure mismatch", 0, "no unit-of-measure column in invoices or POs", testable=False)
 
 # ---------- Scorecard ----------
-print(f"DATA QUALITY SCORECARD: {len(invoices):,} invoices in {DATA.name}/\n")
+print(f"DATA QUALITY SCORECARD: {len(invoices):,} invoices in {SOURCE.name}\n")
 print(pd.DataFrame(scorecard).to_string(index=False))
 
 # ---------- Details for anything that failed ----------
@@ -94,5 +103,4 @@ if lookalikes:
     for a_id, a_name, b_id, b_name in lookalikes:
         print(f"   {a_id} {a_name}  <->  {b_id} {b_name}")
 if no_po.any():
-    print(f"\nNote: {int(no_po.sum())} invoices point to a PO that is not in purchase_orders.csv, "
-          "so their dates could not be compared")
+    print(f"\nNote: {int(no_po.sum())} invoices have no PO date, so their dates could not be compared")

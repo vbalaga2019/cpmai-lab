@@ -146,6 +146,18 @@ The true exception rate is 18.0% (900 invoices). The match caught 899, missed on
 |---|---|---|---|
 | Of 6 invoice checks, how many pass, fail and are not testable, and which fails? | 4 pass, 1 fail, 1 not testable; look-alike vendor names fail | 4 pass, 1 fail, 1 not testable. Receipt date missing fails (8 invoices, $24,864), and it is the control working, not bad data. Vendor names pass only because none were planted | **Counts right, wrong check. Real vendor masters do have look-alikes, so the instinct holds outside synthetic data** |
 
+**Dirty invoice test** (`data/invoices_dirty.csv` from `notebooks/04_make_dirty_invoices.py`, answer key in `data/invoices_dirty_answer_key.csv`)
+
+- **A green scorecard means "none of these problems", never "clean data".** The checker found every planted problem it tests for except one vendor, and none of the 21 rows with problems it does not test for.
+- **Clean-up rules create their own blind spots.** Ignoring "Company" missed "Cedar Compan": a typo in the ignored word defeats the rule.
+- **Say when two checks count the same thing.** "Missing values" and "receipt date missing" were the same 58 blanks, so six FAILs overstated the spread.
+- **The five hidden kinds, and the check that would catch each:** duplicate invoice, same vendor, number and amount (4; match on those three); amount not equal to quantity x price (6; recompute it); invoice dated in the future (3; date after today); invoice number in another format, " inv-12345" (5; trim and standardize before matching, or duplicates slip past); price keyed 100 times too high (3; compare with the PO price or the vendor's usual price).
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Of 6 announced problems, how many does the checker catch? | 4 of 6 | All 6 failed. 5 found in full; duplicate vendors 29 of 30, no false alarms | **One short: exact rules are reliable when the problem matches the rule** |
+| Of 5 hidden kinds, how many does it notice, and which? | 1, probably duplicate invoices | 0. Duplicate invoices was one of the five, but no check looks for it | **Right kind, wrong count: a checker finds only what it is told to look for** |
+
 ## Day 4
 
 No new data today. The dollar figures use the estimates in the go/no-go.

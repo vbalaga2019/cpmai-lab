@@ -1,0 +1,177 @@
+invoice_id,problem,detail
+I03763,duplicate vendor,V900 copies V081
+I03932,duplicate vendor,V900 copies V081
+I02903,duplicate vendor,V901 copies V085
+I02397,duplicate vendor,V901 copies V085
+I00839,duplicate vendor,V902 copies V034
+I04488,duplicate vendor,V902 copies V034
+I00503,duplicate vendor,V903 copies V082
+I02220,duplicate vendor,V903 copies V082
+I03552,duplicate vendor,V904 copies V094
+I02619,duplicate vendor,V904 copies V094
+I00848,duplicate vendor,V905 copies V018
+I00999,duplicate vendor,V905 copies V018
+I03114,duplicate vendor,V906 copies V037
+I04957,duplicate vendor,V906 copies V037
+I01737,duplicate vendor,V907 copies V083
+I04700,duplicate vendor,V907 copies V083
+I03176,duplicate vendor,V908 copies V070
+I04515,duplicate vendor,V908 copies V070
+I00755,duplicate vendor,V909 copies V066
+I00280,duplicate vendor,V909 copies V066
+I01974,duplicate vendor,V910 copies V093
+I04186,duplicate vendor,V910 copies V093
+I02891,duplicate vendor,V911 copies V040
+I00787,duplicate vendor,V911 copies V040
+I03169,duplicate vendor,V912 copies V057
+I01537,duplicate vendor,V912 copies V057
+I02576,duplicate vendor,V913 copies V053
+I02483,duplicate vendor,V913 copies V053
+I04283,duplicate vendor,V914 copies V052
+I02517,duplicate vendor,V914 copies V052
+I04298,duplicate vendor,V915 copies V033
+I00174,duplicate vendor,V915 copies V033
+I00198,duplicate vendor,V916 copies V032
+I00998,duplicate vendor,V916 copies V032
+I04658,duplicate vendor,V917 copies V045
+I00160,duplicate vendor,V917 copies V045
+I01867,duplicate vendor,V918 copies V079
+I04096,duplicate vendor,V918 copies V079
+I03361,duplicate vendor,V919 copies V011
+I04892,duplicate vendor,V919 copies V011
+I00855,duplicate vendor,V920 copies V003
+I03014,duplicate vendor,V920 copies V003
+I04149,duplicate vendor,V921 copies V074
+I03931,duplicate vendor,V921 copies V074
+I02711,duplicate vendor,V922 copies V098
+I02656,duplicate vendor,V922 copies V098
+I03064,duplicate vendor,V923 copies V063
+I00023,duplicate vendor,V923 copies V063
+I01418,duplicate vendor,V924 copies V020
+I04737,duplicate vendor,V924 copies V020
+I04389,duplicate vendor,V925 copies V036
+I02354,duplicate vendor,V925 copies V036
+I04340,duplicate vendor,V926 copies V095
+I03104,duplicate vendor,V926 copies V095
+I00022,duplicate vendor,V927 copies V028
+I01843,duplicate vendor,V927 copies V028
+I03926,duplicate vendor,V928 copies V047
+I04269,duplicate vendor,V928 copies V047
+I00916,duplicate vendor,V929 copies V039
+I03101,duplicate vendor,V929 copies V039
+I02322,blank receipt date,
+I03379,blank receipt date,
+I01274,blank receipt date,
+I04394,blank receipt date,
+I04980,blank receipt date,
+I02321,blank receipt date,
+I00115,blank receipt date,
+I04168,blank receipt date,
+I01948,blank receipt date,
+I04115,blank receipt date,
+I04182,blank receipt date,
+I03414,blank receipt date,
+I00259,blank receipt date,
+I01649,blank receipt date,
+I00074,blank receipt date,
+I00525,blank receipt date,
+I02531,blank receipt date,
+I03242,blank receipt date,
+I02905,blank receipt date,
+I02819,blank receipt date,
+I03386,blank receipt date,
+I00679,blank receipt date,
+I03484,blank receipt date,
+I02817,blank receipt date,
+I01929,blank receipt date,
+I00725,blank receipt date,
+I00609,blank receipt date,
+I04464,blank receipt date,
+I01446,blank receipt date,
+I00704,blank receipt date,
+I00668,blank receipt date,
+I01978,blank receipt date,
+I00631,blank receipt date,
+I04807,blank receipt date,
+I02951,blank receipt date,
+I01438,blank receipt date,
+I00938,blank receipt date,
+I04729,blank receipt date,
+I02117,blank receipt date,
+I00345,blank receipt date,
+I02972,blank receipt date,
+I04789,blank receipt date,
+I03106,blank receipt date,
+I02027,blank receipt date,
+I04011,blank receipt date,
+I02404,blank receipt date,
+I02233,blank receipt date,
+I04347,blank receipt date,
+I03745,blank receipt date,
+I01136,blank receipt date,
+I04760,unit of measure,EA against BOX
+I00396,unit of measure,EA against BOX
+I02610,unit of measure,EA against BOX
+I01554,unit of measure,EA against BOX
+I01868,unit of measure,EA against BOX
+I02096,unit of measure,EA against BOX
+I00687,unit of measure,EA against BOX
+I00678,unit of measure,EA against BOX
+I02170,unit of measure,EA against BOX
+I03240,unit of measure,EA against BOX
+I02604,unit of measure,EA against BOX
+I00566,unit of measure,EA against BOX
+I04017,unit of measure,EA against BOX
+I01513,unit of measure,EA against BOX
+I00466,unit of measure,EA against BOX
+I04590,unit of measure,EA against BOX
+I04713,unit of measure,EA against BOX
+I02496,unit of measure,EA against BOX
+I02289,unit of measure,EA against BOX
+I01169,unit of measure,EA against BOX
+I01534,negative amount,
+I04072,negative amount,
+I03517,negative amount,
+I04035,negative amount,
+I02127,negative amount,
+I01333,negative amount,
+I02346,negative amount,
+I01623,negative amount,
+I04941,negative amount,
+I01961,negative amount,
+I00588,invoice before PO,
+I00272,invoice before PO,
+I00892,invoice before PO,
+I03666,invoice before PO,
+I00740,invoice before PO,
+I00971,invoice before PO,
+I03360,invoice before PO,
+I01306,invoice before PO,
+I00495,invoice before PO,
+I03438,invoice before PO,
+I04963,invoice before PO,
+I01884,invoice before PO,
+I01816,invoice before PO,
+I03465,invoice before PO,
+I02709,invoice before PO,
+I90000,HIDDEN duplicate invoice,copy of I02667
+I90001,HIDDEN duplicate invoice,copy of I04453
+I90002,HIDDEN duplicate invoice,copy of I04313
+I90003,HIDDEN duplicate invoice,copy of I03049
+I02452,HIDDEN amount not qty x price,
+I04571,HIDDEN amount not qty x price,
+I02600,HIDDEN amount not qty x price,
+I04023,HIDDEN amount not qty x price,
+I04691,HIDDEN amount not qty x price,
+I01261,HIDDEN amount not qty x price,
+I03649,HIDDEN future invoice date,
+I03395,HIDDEN future invoice date,
+I03050,HIDDEN future invoice date,
+I01621,HIDDEN invoice number format,
+I04959,HIDDEN invoice number format,
+I01425,HIDDEN invoice number format,
+I01732,HIDDEN invoice number format,
+I01909,HIDDEN invoice number format,
+I01375,HIDDEN decimal slip in price,
+I04129,HIDDEN decimal slip in price,
+I00920,HIDDEN decimal slip in price,
