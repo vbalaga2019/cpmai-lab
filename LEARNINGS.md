@@ -147,3 +147,12 @@ The 88% retest and the shipping notice case are made-up scenarios, not results.
 |---|---|---|---|
 | Worst quality dimension in real Oracle hold data? | Accuracy | Completeness for this use case: the "was chased" outcome is mostly never recorded. Accuracy is second, and the most expensive to fix in history | **Missed that a missing value is worse than a wrong one, though accuracy costs more to fix** |
 | Dimension the team is most likely to overlook? | Timeliness | Timeliness: profiling looks at one snapshot, extracts look complete after the fact, and Oracle overwrites values | None |
+
+**Labels and ground truth**
+
+- **A label is the recorded answer; ground truth is what really happened.** The gap is where projects get hurt: 87 of 336 stand-in "cleared alone" labels were wrong.
+- **Labeling costs the most when a person must judge each case.** It needs experts, scales with volume (about $45,000 for 12,000 holds at 5 minutes, estimate), needs huge reviews for rare cases, and repeats after go-live. The cheapest label is one the process records by itself.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Months of chase logging before training a model, and what decides it? | 12, to cover seasonality like quarter-end | 12, decided by seasonality, not volume (one month gives about 386 holds). Count from when the process fixes are stable (about week 6), not today, and check quarter-end after the first one. Year-end is seen only once | **Right on number and reason. Missed that labels from before the process fixes describe a process that no longer exists** |

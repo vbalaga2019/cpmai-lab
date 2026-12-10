@@ -74,7 +74,7 @@ All figures are **[Estimate]**: $100 a discount, $15,000 running cost, $60,000 o
 Reopen only if **all** of these are true:
 
 1. The payment terms report shows at least $15,000 a year of recoverable discounts on quantity-received holds that remain after the receiving fix. **Owner:** Finance Controller. **Due:** week 1.
-2. Six months of logged chases give clean labels. **Owner:** AP Manager. **Due:** month 6.
+2. Twelve months of logged chases give clean labels, counted from when the process fixes are stable (about week 6), with a seasonality check after the first quarter-end. **Owner:** AP Manager. **Due:** about month 14.
 3. A repeatable Oracle extract is confirmed. **Owner:** Oracle Lead.
 
 ## Sponsor decision
