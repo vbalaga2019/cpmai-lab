@@ -229,6 +229,41 @@ I labeled 50 random invoices by hand. Claude labeled the same 50 by the written 
 |---|---|---|---|
 | What would a skeptical data owner say my inventory missed? | Not predicted | Nine gaps: row grain, hold and invoice type filters, payments data, privacy approval for email checks, extract reconciliation, automatic hold releases, tolerance and receipt-correction history, invoice received date, and the supplier master owner | **Synthetic data is clean by construction, so none of these showed. They surface in week 1 of a real extract** |
 
+**Day 3 summary: Phase II, data understanding**
+
+*Lessons*
+
+1. **Phase II can end the AI case, and that is a good result.** The data supported only quantity-received holds, the same holds the free receiving fix removes.
+2. **A checker finds only what it is told to look for.** Unknown problems do not trip known checks, even by accident. A green scorecard means "none of these problems", never "clean data".
+3. **Test every check twice:** does it catch the problem, and does it stay quiet on good data? Plant a problem to prove a check works; run it on clean data to prove it does not cry wolf.
+4. **Rules catch broken data, not plausible-but-wrong data.** Wrong "Yes" values and late postings with possible dates need a person or an outside source.
+5. **Human labels are noisy, even from experts.** Write the rule down, apply it in code where possible, and calibrate people on the rest.
+6. **Report agreement adjusted for chance (kappa).** On data that is mostly clean, a high percentage can mean nothing.
+7. **Labels cost money every year and mature over time.** They belong in the ROI, and some are only true weeks later.
+8. **Synthetic data is clean by construction.** Grain, filters, privacy and reconciliation problems surface only in a real extract.
+
+*Problems caught against problems injected*
+
+| Test | Injected | Caught | False alarms |
+|---|---|---|---|
+| Phase II checker, before data rules | 6 kinds, 20 holds each | 0 warned; 2 visible to a careful reader | 0 |
+| Phase II checker, with 5 data rules | 6 kinds | 5 (accuracy slips through) | 0 |
+| Look-alike vendor check, planted test | 2 | 2 | 0 |
+| Invoice scorecard, 6 checks, dirty file | 146 (125 announced, 21 hidden) | 124 (124 announced, 0 hidden) | 0 |
+| Scorecard, 11 checks | 146 | 145 ("Cedar Compan" missed) | 3,754 on clean data from a "house format" check, then 0 once replaced |
+| Scorecard, vendor names compared twice | 146 | 146 | 2 on clean data and 3 on dirty, then 0 once "Fictional" was ignored |
+| Same scorecard on the "clean" data | 40 known duplicates | 3 | 0 |
+
+*Agreement rates*
+
+| Pair | Agreement | Kappa |
+|---|---|---|
+| Stand-in hold label ("no action and released within 3 days") vs truth, 903 holds | 90%; only 74% of its "cleared alone" labels right | Not computed |
+| Me vs answer key, 50 invoices | 54% | 0.14 |
+| Claude (rules plus PO look-ups) vs answer key | 98% | 0.95 |
+| Me vs Claude | 56% | 0.16 |
+| Everything "clean" vs answer key | 76% | 0 |
+
 ## Day 4
 
 No new data today. The dollar figures use the estimates in the go/no-go.
