@@ -136,6 +136,16 @@ The true exception rate is 18.0% (900 invoices). The match caught 899, missed on
 | Of 6 data problems, how many does the checker catch? | 2; least sure about consistency | 0 warned. 2 visible to a careful reader: consistency and validity, as new rows in the volume table. Accuracy, completeness and timeliness were silent; duplicates only showed as 903 becoming 923 | **Right if "caught" means a reader could spot it. Nothing actually warned** |
 | With rules for allowed values, blanks, dates and duplicate IDs, how many? | 4; accuracy and timeliness slip through | 5: only accuracy slipped. A release before the hold date is impossible, so a rule stops it. Late posting with possible dates would still slip | **Timeliness half right: rules catch impossible dates, not late ones** |
 
+**Invoice data quality scorecard** (`notebooks/04_data_quality.py`, version 3 data)
+
+- **Read every FAIL before reporting it.** The 8 invoices with no receipt are goods that never came, settled by supplier credit: $24,864 the 3-way match stopped. The follow-up is "was each credit applied?", for Finance, not a data fix.
+- **A check you have never seen fail is unproven.** The vendor check passed because the generator made no look-alikes. Planting two ("FALCON COMPANY, Inc." and "Falcon Groop") showed it catches both (`notebooks/04_test_vendor_check.py`).
+- **A check that cannot run is not a pass.** No file has a unit of measure, so that check reports NOT TESTABLE.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Of 6 invoice checks, how many pass, fail and are not testable, and which fails? | 4 pass, 1 fail, 1 not testable; look-alike vendor names fail | 4 pass, 1 fail, 1 not testable. Receipt date missing fails (8 invoices, $24,864), and it is the control working, not bad data. Vendor names pass only because none were planted | **Counts right, wrong check. Real vendor masters do have look-alikes, so the instinct holds outside synthetic data** |
+
 ## Day 4
 
 No new data today. The dollar figures use the estimates in the go/no-go.
