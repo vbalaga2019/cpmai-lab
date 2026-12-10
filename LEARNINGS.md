@@ -71,6 +71,12 @@ Rules: price more than 2% off the PO; more billed than received so far; same ven
 
 Synthetic data again, so these numbers test my reasoning, not a real AP team.
 
+**Three things to remember from Phase II**
+
+- **The label decides feasibility, not the volume.** Oracle never recorded whether a hold was chased. Logging it from now on costs about $2,250 a year; labeling 12,000 past holds by hand would cost about $45,000 and rely on memory (estimates).
+- **Prove every check twice: plant a problem, then run it on clean data.** The scorecard reached 146 of 146 caught with no false alarms only after fixing a check that cried wolf 3,754 times and one with a blind spot.
+- **Agree grain, filters, privacy and reconciliation with the data owners before the first real extract.** Synthetic data hid all four.
+
 **Three things I learned**
 
 - **A late receipt is not always late posting.** A later receipt covered 91% of quantity-received holds, but same-day posting could remove at most 52%. The rest were invoices that beat the goods, or had no later receipt to cover them. Compare the dock date with the posting date before asking Receiving to change.
