@@ -92,6 +92,12 @@ I said raising the price tolerance from 2% to 5% would remove 40% of price holds
 
 The true exception rate is 18.0% (900 invoices). The match caught 899, missed one duplicate, and held 4 good invoices because of duplicates. Shares are rounded.
 
+**Phase II takeaways**
+
+- **Phase II can end the AI case, and that is a good result.** The data supported only quantity-received holds (43%), the same holds the free receiving fix removes, so the model fails payback. Stopping cost about $10,000 instead of $60,000 (estimates).
+- **A high match rate can hide the errors that matter.** The stand-in label matched the truth on 90% of holds, but 1 in 4 "cleared alone" labels were wrong: the very holds a model would tell AP to leave alone.
+- **Plan labels as a process, not a one-time task.** The cheapest label is one the process records by itself, such as "log every chase". Collect 12 months from when the process fixes are stable, to see each quarter-end, and budget fresh labels after go-live.
+
 ## Day 4
 
 No new data today. The dollar figures use the estimates in the go/no-go.
