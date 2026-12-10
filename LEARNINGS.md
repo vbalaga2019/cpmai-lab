@@ -125,6 +125,17 @@ The true exception rate is 18.0% (900 invoices). The match caught 899, missed on
 |---|---|---|---|
 | Months of chase logging before training a model, and what decides it? | 12, to cover seasonality like quarter-end | 12, decided by seasonality, not volume (one month gives about 386 holds). Count from when the process fixes are stable (about week 6), not today, and check quarter-end after the first one. Year-end is seen only once | **Right on number and reason. Missed that labels from before the process fixes describe a process that no longer exists** |
 
+**Testing the checker** (`notebooks/06_test_the_checker.py`, one problem in 20 holds per test)
+
+- **A feasibility checker assumes clean data.** On damaged data it gave a report as confident as the clean one, off by a point or two that read as noise.
+- **Rules catch broken data, not plausible-but-wrong data.** Five rules stopped 5 of 6 problems. A wrong "Yes" or a receipt posted three days late looks normal and needs a person or the dock date to find.
+- **A checker sees only errors that move the numbers it reports.** The 20 flipped "Yes" records changed no label, so nothing moved.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Of 6 data problems, how many does the checker catch? | 2; least sure about consistency | 0 warned. 2 visible to a careful reader: consistency and validity, as new rows in the volume table. Accuracy, completeness and timeliness were silent; duplicates only showed as 903 becoming 923 | **Right if "caught" means a reader could spot it. Nothing actually warned** |
+| With rules for allowed values, blanks, dates and duplicate IDs, how many? | 4; accuracy and timeliness slip through | 5: only accuracy slipped. A release before the hold date is impossible, so a rule stops it. Late posting with possible dates would still slip | **Timeliness half right: rules catch impossible dates, not late ones** |
+
 ## Day 4
 
 No new data today. The dollar figures use the estimates in the go/no-go.

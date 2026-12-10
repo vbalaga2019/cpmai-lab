@@ -9,11 +9,13 @@ The answer key stands in for asking the AP clerks what really happened.
 Run after 02_generate_holds.py:
     python notebooks/05_data_feasibility.py
 """
+import sys
 from pathlib import Path
 
 import pandas as pd
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+# Optional: pass another data folder to test the checker, e.g. a copy with problems added
+DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "data"
 
 # ---------- Assumptions you can change (choices, not facts) ----------
 DAYS_LIMIT = 3              # "cleared quickly" means released within this many days
@@ -22,6 +24,26 @@ HOURLY_RATE = 45            # same rate as the baseline cost
 MIN_EXAMPLES = 100          # rough floor of examples per outcome, per hold reason
 
 holds = pd.read_csv(DATA / "hold_history.csv", parse_dates=["hold_date", "release_date"])
+
+# ---------- 0. Is the data clean enough to measure? Stop if not ----------
+# Rules catch broken data; they cannot tell whether a "Yes" or "No" is true (accuracy)
+ALLOWED_REASONS = {"PRICE", "QTY ORDERED", "QTY RECEIVED"}
+ALLOWED_ACTIONS = {"Yes", "No"}
+problems = {
+    "hold reason not on the allowed list": ~holds["hold_reason"].isin(ALLOWED_REASONS),
+    "action recorded not Yes or No": ~holds["action_recorded"].isin(ALLOWED_ACTIONS),
+    "blank field": holds.isna().any(axis=1),
+    "released before it was held": holds["release_date"] < holds["hold_date"],
+    "same hold ID more than once": holds["hold_id"].duplicated(keep=False),
+}
+found = {rule: int(bad.sum()) for rule, bad in problems.items() if bad.any()}
+if found:
+    print("STOP: fix the data before measuring feasibility")
+    for rule, count in found.items():
+        print(f"   {rule}: {count} rows")
+    sys.exit(1)
+print("0. CLEAN: all data rules passed\n")
+
 truth = pd.read_csv(DATA / "hold_answer_key.csv")
 holds = holds.merge(truth, on="hold_id")
 days = (holds["release_date"] - holds["hold_date"]).dt.days
