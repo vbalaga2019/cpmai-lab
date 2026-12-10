@@ -98,6 +98,33 @@ The true exception rate is 18.0% (900 invoices). The match caught 899, missed on
 - **A high match rate can hide the errors that matter.** The stand-in label matched the truth on 90% of holds, but 1 in 4 "cleared alone" labels were wrong: the very holds a model would tell AP to leave alone.
 - **Plan labels as a process, not a one-time task.** The cheapest label is one the process records by itself, such as "log every chase". Collect 12 months from when the process fixes are stable, to see each quarter-end, and budget fresh labels after go-live.
 
+**Phase II: data feasibility** (`notebooks/05_data_feasibility.py`, version 3 data)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Weakest of the six data areas, and the gate verdict? | Outcome labels; conditional go | Conditional go, narrowed to quantity-received holds (386 of 903). Labels are wrong on 1 in 4 "cleared alone" (87 of 336) but cost about $1,260 to fix (estimate). Volume is harder: price holds have only 38 that cleared alone | **Labels are fixable with money; thin volume needs time and forces a narrower scope. The 90% match hid the errors** |
+| Does the narrowed scope (quantity-received holds) still cover the $15,000 running cost? | Falls below the line; rescope | Just above it: 43% of holds, about $400 a year net, 12.8 discounts a month (under the kill line of 13), payback about 150 years. After the receiving fix removes up to 201 of those holds, -$7,600 a year (estimates, if discounts fall in line with holds) | **Rescope right, reason wrong: it clears the running cost but fails payback and the kill criterion. The cheap process fix and the model compete for the same holds** |
+
+**Data quality dimensions** (judgment about a real Oracle AP setup, not tested on data)
+
+- **Valid is not accurate.** A reason code of "Other" passes every rule check and still explains nothing. Systems check validity cheaply; accuracy needs a person or a source document.
+- **Timeliness has two meanings for AI:** was it recorded on time, and was it known when the prediction is made.
+- **Oracle overwrites, so a history extract shows today's values.** Use audit tables or daily snapshots to see facts as they were on the hold day.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Worst quality dimension in real Oracle hold data? | Accuracy | Completeness for this use case: the "was chased" outcome is mostly never recorded. Accuracy is second, and the most expensive to fix in history | **Missed that a missing value is worse than a wrong one, though accuracy costs more to fix** |
+| Dimension the team is most likely to overlook? | Timeliness | Timeliness: profiling looks at one snapshot, extracts look complete after the fact, and Oracle overwrites values | None |
+
+**Labels and ground truth**
+
+- **A label is the recorded answer; ground truth is what really happened.** The gap is where projects get hurt: 87 of 336 stand-in "cleared alone" labels were wrong.
+- **Labeling costs the most when a person must judge each case.** It needs experts, scales with volume (about $45,000 for 12,000 holds at 5 minutes, estimate), needs huge reviews for rare cases, and repeats after go-live. The cheapest label is one the process records by itself.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Months of chase logging before training a model, and what decides it? | 12, to cover seasonality like quarter-end | 12, decided by seasonality, not volume (one month gives about 386 holds). Count from when the process fixes are stable (about week 6), not today, and check quarter-end after the first one. Year-end is seen only once | **Right on number and reason. Missed that labels from before the process fixes describe a process that no longer exists** |
+
 ## Day 4
 
 No new data today. The dollar figures use the estimates in the go/no-go.
@@ -135,30 +162,3 @@ The 88% retest and the shipping notice case are made-up scenarios, not results.
 - **Agree both before the pilot starts.** Success criteria earn the next round of funding. Kill criteria stop the pilot, even if people like it. Success needs every measure to pass; one kill result is enough to stop.
 - **Include a money measure, not just model scores.** For invoice triage, success is 30 or more extra discounts a month beyond the free sort. Under 13 is a kill, because it does not cover the $15,000 running cost (estimates, at $100 a discount).
 - **Plan for the gray zone and for control breaches.** A result in between gets one extension, with a named cause, a budget and an end date. Any hold released by the model halts the pilot that day.
-
-**Phase II: data feasibility** (`notebooks/05_data_feasibility.py`, version 3 data)
-
-| Question | My prediction | Answer | Gap |
-|---|---|---|---|
-| Weakest of the six data areas, and the gate verdict? | Outcome labels; conditional go | Conditional go, narrowed to quantity-received holds (386 of 903). Labels are wrong on 1 in 4 "cleared alone" (87 of 336) but cost about $1,260 to fix (estimate). Volume is harder: price holds have only 38 that cleared alone | **Labels are fixable with money; thin volume needs time and forces a narrower scope. The 90% match hid the errors** |
-| Does the narrowed scope (quantity-received holds) still cover the $15,000 running cost? | Falls below the line; rescope | Just above it: 43% of holds, about $400 a year net, 12.8 discounts a month (under the kill line of 13), payback about 150 years. After the receiving fix removes up to 201 of those holds, -$7,600 a year (estimates, if discounts fall in line with holds) | **Rescope right, reason wrong: it clears the running cost but fails payback and the kill criterion. The cheap process fix and the model compete for the same holds** |
-
-**Data quality dimensions** (judgment about a real Oracle AP setup, not tested on data)
-
-- **Valid is not accurate.** A reason code of "Other" passes every rule check and still explains nothing. Systems check validity cheaply; accuracy needs a person or a source document.
-- **Timeliness has two meanings for AI:** was it recorded on time, and was it known when the prediction is made.
-- **Oracle overwrites, so a history extract shows today's values.** Use audit tables or daily snapshots to see facts as they were on the hold day.
-
-| Question | My prediction | Answer | Gap |
-|---|---|---|---|
-| Worst quality dimension in real Oracle hold data? | Accuracy | Completeness for this use case: the "was chased" outcome is mostly never recorded. Accuracy is second, and the most expensive to fix in history | **Missed that a missing value is worse than a wrong one, though accuracy costs more to fix** |
-| Dimension the team is most likely to overlook? | Timeliness | Timeliness: profiling looks at one snapshot, extracts look complete after the fact, and Oracle overwrites values | None |
-
-**Labels and ground truth**
-
-- **A label is the recorded answer; ground truth is what really happened.** The gap is where projects get hurt: 87 of 336 stand-in "cleared alone" labels were wrong.
-- **Labeling costs the most when a person must judge each case.** It needs experts, scales with volume (about $45,000 for 12,000 holds at 5 minutes, estimate), needs huge reviews for rare cases, and repeats after go-live. The cheapest label is one the process records by itself.
-
-| Question | My prediction | Answer | Gap |
-|---|---|---|---|
-| Months of chase logging before training a model, and what decides it? | 12, to cover seasonality like quarter-end | 12, decided by seasonality, not volume (one month gives about 386 holds). Count from when the process fixes are stable (about week 6), not today, and check quarter-end after the first one. Year-end is seen only once | **Right on number and reason. Missed that labels from before the process fixes describe a process that no longer exists** |
