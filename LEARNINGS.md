@@ -217,6 +217,18 @@ I labeled 50 random invoices by hand. Claude labeled the same 50 by the written 
 |---|---|---|---|
 | What does labeling cost each year, and does it change the business case? | Not predicted | About $12,000 a year after the first, next to a $15,000 running cost. The reopen threshold rose to $27,000, and the narrowed scope's net fell from about +$400 to about -$11,600 a year | **Labels are not a one-time setup cost. Checks continue after go-live, so they belong in the ROI** |
 
+**Data owner review of the inventory** (`pm-artifacts/03-data-inventory-and-labeling-plan.md`)
+
+- **Decide what one row is before counting anything.** Oracle matches and holds at invoice line against PO shipment, and the same hold can be placed again. Hold counts, label volumes and hours all depend on it.
+- **Filter before you count.** AP_HOLDS_ALL also has tax, approval and supplier holds; credit memos, prepayments, other operating units and currencies need a decision too.
+- **List the data that proves the benefit.** Payments show whether a discount was taken or lost; without them the reopen decision cannot be checked.
+- **Reading clerks' email is monitoring.** Get privacy approval and tell the AP team before chase logging starts.
+- **Reconcile every extract** to Oracle's invoice register, and fix bad data at the source, never in the extract.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| What would a skeptical data owner say my inventory missed? | Not predicted | Nine gaps: row grain, hold and invoice type filters, payments data, privacy approval for email checks, extract reconciliation, automatic hold releases, tolerance and receipt-correction history, invoice received date, and the supplier master owner | **Synthetic data is clean by construction, so none of these showed. They surface in week 1 of a real extract** |
+
 ## Day 4
 
 No new data today. The dollar figures use the estimates in the go/no-go.
