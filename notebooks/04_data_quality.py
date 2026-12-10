@@ -20,8 +20,10 @@ SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().pa
 
 # ---------- Assumptions you can change (choices, not facts) ----------
 NAME_SIMILARITY = 0.90      # names this alike (0 to 1) after clean-up count as the same vendor
-# Words that do not tell two vendors apart
-NOISE_WORDS = {"inc", "ltd", "llc", "co", "corp", "company", "corporation", "limited", "the", "fictional"}
+# Legal words that do not tell two vendors apart
+NOISE_WORDS = {"inc", "ltd", "llc", "co", "corp", "company", "corporation", "limited", "the"}
+# Labels on every name: always ignore, or the shared text makes different vendors look alike
+ALWAYS_IGNORE = {"fictional"}
 AMOUNT_TOLERANCE = 0.01     # amount may differ from quantity x price by 1% (rounding)
 PRICE_LIMIT = 5             # unit price this many times the PO price or more looks like a keying slip
 
@@ -64,16 +66,24 @@ missing = invoices.isna().sum()
 add("Missing values", int(missing.sum()), "blank cells in the invoice data")
 
 # ---------- 2. Vendor names that differ only in spelling or case ----------
-def clean_name(name):
-    """Lower case, drop punctuation and words like Inc or Ltd."""
+def clean_name(name, drop_noise=True):
+    """Lower case, drop punctuation and labels and, if asked, words like Inc or Ltd."""
     words = re.sub(r"[^a-z0-9 ]", " ", str(name).lower()).split()
-    return " ".join(w for w in words if w not in NOISE_WORDS)
+    return " ".join(w for w in words if w not in ALWAYS_IGNORE and not (drop_noise and w in NOISE_WORDS))
+
+
+def alike(a, b):
+    return SequenceMatcher(None, a, b).ratio() >= NAME_SIMILARITY
+
 
 used = vendors[vendors["vendor_id"].isin(invoices["vendor_id"])].copy()   # vendors on our invoices
 used["clean"] = used["vendor_name"].map(clean_name)
+used["full"] = used["vendor_name"].map(lambda n: clean_name(n, drop_noise=False))
+# Compare twice: without words like "Company" (catches "Acme Ltd" = "ACME")
+# and with them (catches a typo inside the word itself, "Cedar Compan" = "Cedar Company")
 lookalikes = [(a.vendor_id, a.vendor_name, b.vendor_id, b.vendor_name)
               for a, b in combinations(used.itertuples(), 2)
-              if SequenceMatcher(None, a.clean, b.clean).ratio() >= NAME_SIMILARITY]
+              if alike(a.clean, b.clean) or alike(a.full, b.full)]
 add("Look-alike vendor names", len(lookalikes), "pairs of vendor IDs with near-identical names")
 
 # ---------- 3. Negative or zero amounts ----------

@@ -169,6 +169,16 @@ The true exception rate is 18.0% (900 invoices). The match caught 899, missed on
 | With five new checks, how many of the 21 hidden problems are caught? | 18 of 21 | 21 of 21, after fixing the invoice number check. With the first version, 16: the 5 format rows were lost among 3,752 false alarms | **Did not expect a check to fail by flagging too much** |
 | Do all five new checks pass on the clean data? | Yes | 4 pass. Duplicate invoices fails with 3 real duplicates the old checker never looked for | **The "clean" data was only untested, not clean** |
 
+**Fixing the "Cedar Compan" miss** (`notebooks/04_data_quality.py`)
+
+- **Compare vendor names twice:** without legal words like "Company" (catches "Acme Ltd" = "ACME") and with them (catches a typo inside the word, "Cedar Compan" = "Cedar Company").
+- **Text every name shares makes different suppliers look alike.** Keeping "(Fictional)" made Birch Distribution and Iris Distribution 91% alike. Always ignore labels on every name, such as a country code or "Holdings" in a real vendor master.
+- **Score: 146 of 146 planted problems caught,** with no false alarms on clean or dirty data.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Comparing names with legal words kept: are all 30 duplicate vendors found, and how many false alarms on clean data? | All 30; 2 false alarms | All 30 and exactly 2 false alarms on clean, plus a third on the dirty file. Always ignoring "Fictional" brought it to 30 caught and 0 false alarms | **None on the clean data. The dirty file showed a third false alarm the clean data could not** |
+
 ## Day 4
 
 No new data today. The dollar figures use the estimates in the go/no-go.
