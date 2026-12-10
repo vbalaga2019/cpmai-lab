@@ -22,6 +22,8 @@ SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().pa
 NAME_SIMILARITY = 0.90      # names this alike (0 to 1) after clean-up count as the same vendor
 # Words that do not tell two vendors apart
 NOISE_WORDS = {"inc", "ltd", "llc", "co", "corp", "company", "corporation", "limited", "the", "fictional"}
+AMOUNT_TOLERANCE = 0.01     # amount may differ from quantity x price by 1% (rounding)
+PRICE_LIMIT = 5             # unit price this many times the PO price or more looks like a keying slip
 
 # ---------- Load: every check below uses the same five things ----------
 # invoices, vendors (id and name), and for each invoice: PO date, receipt date, units of measure
@@ -33,6 +35,10 @@ if SOURCE.is_file():
     po_date = invoices["po_date"]
     receipt_date = invoices["receipt_date"]
     uom = invoices[["invoice_uom", "po_uom"]] if {"invoice_uom", "po_uom"} <= set(invoices.columns) else None
+    # The extract has no PO price, so look it up in the PO file beside it, if there is one
+    po_file = SOURCE.parent / "purchase_orders.csv"
+    po_price = (invoices["po_number"].map(pd.read_csv(po_file).set_index("po_number")["po_unit_price"])
+                if po_file.exists() else None)
 else:
     # Data folder: join invoices to the PO and receipt files
     invoices = pd.read_csv(SOURCE / "invoices.csv", parse_dates=["invoice_date"], dtype={"invoice_number": str})
@@ -43,6 +49,7 @@ else:
     po_date = invoices["po_number"].map(pos.set_index("po_number")["po_date"])
     receipt_date = invoices["po_number"].map(receipts.groupby("po_number")["receipt_date"].min())
     uom = None              # no file in the folder carries a unit of measure
+    po_price = invoices["po_number"].map(pos.set_index("po_number")["po_unit_price"])
 
 scorecard = []   # one row per check: name, PASS / FAIL / NOT TESTABLE, count, what the count means
 
@@ -89,6 +96,36 @@ if uom is not None:
     add("Unit-of-measure mismatch", int(mismatch.sum()), "invoices billed in a different unit from the PO")
 else:
     add("Unit-of-measure mismatch", 0, "no unit-of-measure column in invoices or POs", testable=False)
+
+# ---------- 7. Duplicate invoices ----------
+# Standardize the number first, so " inv-12345" and "INV12345" count as the same invoice
+number = invoices["invoice_number"].fillna("").str.upper().str.replace(r"[^A-Z0-9]", "", regex=True)
+same_invoice = pd.DataFrame({"vendor": invoices["vendor_id"], "number": number,
+                             "amount": invoices["invoice_amount"]}).duplicated()   # the first copy is not counted
+add("Duplicate invoices", int(same_invoice.sum()), "extra copies: same vendor, number and amount")
+
+# ---------- 8. Amount does not equal quantity x price ----------
+expected = invoices["invoice_quantity"] * invoices["invoice_unit_price"]
+off = (invoices["invoice_amount"] - expected).abs() > AMOUNT_TOLERANCE * expected.abs()
+add("Amount not quantity x price", int(off.sum()), f"amount off by more than {AMOUNT_TOLERANCE:.0%}")
+
+# ---------- 9. Invoice dated in the future ----------
+future = invoices["invoice_date"] > pd.Timestamp.today().normalize()
+add("Future invoice date", int(future.sum()), "invoices dated after today")
+
+# ---------- 10. Invoice number keyed untidily ----------
+# Suppliers each number invoices their own way, so there is no single format to enforce.
+# Spaces and lower case are keying slips, and they hide duplicates from exact matching.
+raw = invoices["invoice_number"].fillna("")
+untidy = raw != raw.str.strip().str.upper()
+add("Invoice number untidy", int(untidy.sum()), "numbers with spaces or lower case")
+
+# ---------- 11. Unit price far above the PO price ----------
+if po_price is not None:
+    slip = invoices["invoice_unit_price"] >= PRICE_LIMIT * po_price
+    add("Price far above PO", int(slip.sum()), f"unit price {PRICE_LIMIT}x the PO price or more")
+else:
+    add("Price far above PO", 0, "no PO price to compare with", testable=False)
 
 # ---------- Scorecard ----------
 print(f"DATA QUALITY SCORECARD: {len(invoices):,} invoices in {SOURCE.name}\n")

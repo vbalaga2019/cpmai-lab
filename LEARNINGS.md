@@ -158,6 +158,17 @@ The true exception rate is 18.0% (900 invoices). The match caught 899, missed on
 | Of 6 announced problems, how many does the checker catch? | 4 of 6 | All 6 failed. 5 found in full; duplicate vendors 29 of 30, no false alarms | **One short: exact rules are reliable when the problem matches the rule** |
 | Of 5 hidden kinds, how many does it notice, and which? | 1, probably duplicate invoices | 0. Duplicate invoices was one of the five, but no check looks for it | **Right kind, wrong count: a checker finds only what it is told to look for** |
 
+**Checks for the five hidden kinds** (`notebooks/04_data_quality.py`, now 11 checks)
+
+- **Test every new check twice: does it catch the problem, and does it stay quiet on good data?** A "house format" check for invoice numbers flagged 3,754 of 5,000 clean invoices, because suppliers number invoices their own way. Checking only for spaces and lower case caught all 5 planted rows and nothing else.
+- **A new check can fail on data you already trusted.** The duplicate check found 3 real duplicates in the clean data (INV-13491 against INV13491), but only 3 of its 40 known duplicates. The other 37 differ in number or amount, so exact matching cannot see them.
+- **Score: 145 of 146 planted problems caught.** All 21 hidden, 124 of 125 announced. "Cedar Compan" is still missed.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| With five new checks, how many of the 21 hidden problems are caught? | 18 of 21 | 21 of 21, after fixing the invoice number check. With the first version, 16: the 5 format rows were lost among 3,752 false alarms | **Did not expect a check to fail by flagging too much** |
+| Do all five new checks pass on the clean data? | Yes | 4 pass. Duplicate invoices fails with 3 real duplicates the old checker never looked for | **The "clean" data was only untested, not clean** |
+
 ## Day 4
 
 No new data today. The dollar figures use the estimates in the go/no-go.
