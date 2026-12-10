@@ -17,7 +17,7 @@
 
 **Close the triage model case. Keep the process fixes and the free sort by discount date.** Keep the $50,000 build budget **[Estimate]** unspent.
 
-**Reopen only if** the week 1 payment terms report shows at least $15,000 a year of recoverable discounts on quantity-received holds. That is the least the model needs to cover its running cost **[Estimate]**.
+**Reopen only if** the week 1 payment terms report shows at least $27,000 a year of recoverable discounts on quantity-received holds. That is the least the model needs to cover its running cost ($15,000) and ongoing label checks (about $12,000) **[Estimate]**. See the [Data Inventory and Labeling Plan](03-data-inventory-and-labeling-plan.md).
 
 ## What we tested
 
@@ -56,7 +56,7 @@ This assumes discounts are spread evenly across hold types. Nobody has checked t
 | Quantity-received holds only | 43% | 12.8 | About $400 | About 150 years |
 | Quantity-received holds, after the receiving fix | 20% | 6.1 | -$7,600 | Never |
 
-All figures are **[Estimate]**: $100 a discount, $15,000 running cost, $60,000 one-time cost.
+All figures are **[Estimate]**: $100 a discount, $15,000 running cost, $60,000 one-time cost. They leave out ongoing label checks of about $12,000 a year; with them, every net figure falls by that amount.
 
 **The key finding:** the only holds the data can support are the same holds the no-cost receiving fix removes. Once the fix is in, the model loses money every year.
 
@@ -73,7 +73,7 @@ All figures are **[Estimate]**: $100 a discount, $15,000 running cost, $60,000 o
 
 Reopen only if **all** of these are true:
 
-1. The payment terms report shows at least $15,000 a year of recoverable discounts on quantity-received holds that remain after the receiving fix. **Owner:** Finance Controller. **Due:** week 1.
+1. The payment terms report shows at least $27,000 a year of recoverable discounts on quantity-received holds that remain after the receiving fix: $15,000 running cost plus about $12,000 of label checks. **Owner:** Finance Controller. **Due:** week 1.
 2. Twelve months of logged chases give clean labels, counted from when the process fixes are stable (about week 6), with a seasonality check after the first quarter-end. **Owner:** AP Manager. **Due:** about month 14.
 3. A repeatable Oracle extract is confirmed. **Owner:** Oracle Lead.
 
