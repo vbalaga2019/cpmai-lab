@@ -179,6 +179,33 @@ The true exception rate is 18.0% (900 invoices). The match caught 899, missed on
 |---|---|---|---|
 | Comparing names with legal words kept: are all 30 duplicate vendors found, and how many false alarms on clean data? | All 30; 2 false alarms | All 30 and exactly 2 false alarms on clean, plus a third on the dirty file. Always ignoring "Fictional" brought it to 30 caught and 0 false alarms | **None on the clean data. The dirty file showed a third false alarm the clean data could not** |
 
+**Labeling 50 invoices: agreement** (`notebooks/07_label_agreement.py`, labels in `data/sample50_three_labels.csv`)
+
+I labeled 50 random invoices by hand. Claude labeled the same 50 by the written rules plus a look at other invoices on the same PO, without the answer key. The key was used only to score.
+
+| Pair | Agree | Rate |
+|---|---|---|
+| Me vs answer key | 27 of 50 | 54% |
+| Claude vs answer key | 49 of 50 | 98% |
+| Me vs Claude | 28 of 50 | 56% |
+| Every invoice "clean" vs answer key | 38 of 50 | 76% |
+
+**Where I went wrong (23 invoices)**
+
+- **17 clean invoices labeled price_variance** (rows 1, 5, 9, 11, 13, 20, 21, 23, 27, 28, 33, 34, 36, 40, 44, 49, 50). I flagged any price difference, even 0.1% or a price under the PO. The rule allows up to 2% over.
+- **4 quantity shorts labeled clean** (rows 7, 24, 37 and 41). I did not use the quantity columns: billed before plus invoiced was more than received. Row 37 billed 33 with 0 received.
+- **2 duplicates labeled clean** (rows 8 and 46). Row 8 shows in the running math: 3 billed before plus 3 now, on a PO for 3. Row 46 needs the other invoice on the PO.
+
+**Where Claude went wrong (1 invoice)**
+
+- **Row 46, I04476: a duplicate labeled clean.** It was resent under a new invoice number, so the number check missed it. An earlier invoice on the PO had the same 76 units at the same price, but 76 + 76 = 152 had been received, so the PO was not over-billed. On the day it arrived, nothing in the system told it apart from a genuine bill for a second delivery. It only shows later, when the real bill for that delivery arrives and the PO goes over.
+
+**What I learned**
+
+- **Compare agreement with the "do nothing" score.** Labeling everything clean scores 76%, so my 54% is worse than no effort. AI teams use agreement adjusted for chance (Cohen's kappa) for this reason.
+- **Two labelers disagreeing shows a definition is not being applied,** even without an answer key. All 22 of our disagreements were rows where I missed the written rule.
+- **Some labels cannot be known on the day; they only become true later.** Another reason labels need time to mature.
+
 ## Day 4
 
 No new data today. The dollar figures use the estimates in the go/no-go.
