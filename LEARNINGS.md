@@ -470,3 +470,26 @@ The 4 weaker features are vendor size, past exception rate, invoice amount and d
 | Question | My prediction | Answer | Gap |
 |---|---|---|---|
 | Is the past exception rate calculated only from data before each invoice date? | Not predicted (I suspected a leak) | Yes, but it assumed holds are placed on the invoice date | **Right to check: the logic was correct here and would have failed on real hold dates** |
+
+**First simple model: predictions written before the run**
+
+The test: one small decision tree (at most 3 yes/no questions deep) on all nine features, learning from `train_by_date.csv` and scored once on `test_by_date.csv`. The test file has 1,000 invoices, 175 of them real exceptions.
+
+| | Accuracy | Real exceptions missed, of 175 |
+|---|---|---|
+| Doing nothing (call every invoice clean) | 82.5% | 175 |
+| Claude's prediction | 99.5% | 2 |
+| My prediction | 98% | 5 |
+| Result (`notebooks/10_simple_model.py`) | 99.7% | 1 |
+
+Not a blind guess: earlier checks with similar models scored about 99%.
+
+*Takeaways*
+
+- **Both predictions were too low, but 99.7% is no reason to fund the model.** The match rules also score 99.7% on these invoices, with the same three mistakes: 1 missed exception and 2 clean invoices flagged.
+- **The tree relearned the three-way match.** It used only two questions: is the price more than 2.31% over the PO, and are we billed for more than we have received?
+- **2.31% is not a better tolerance than our 2%.** No training invoice fell between about 1.6% and 3%, so any cutoff in that gap fits equally well.
+- **Ask what the errors have in common.** All three come from one resent bill on PO103491. The duplicate (I04476, $682.48) looked like the second part-delivery and used up its receipt, so the two genuine invoices that followed were flagged. I had labeled it clean too.
+- **One cause points to one fix:** check each invoice against a specific delivery, such as a packing slip number.
+- **Compare accuracy with doing nothing.** Calling every invoice clean scores 82.5% and finds no exceptions.
+- **The date-based test is now used.** Do not tune the model against it. The score is also flattering, because the practice data was built around these rules.
