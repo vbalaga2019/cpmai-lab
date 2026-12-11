@@ -59,6 +59,21 @@ Every reliable option missed the same kind of error: **a bill resent under a new
 
 The missing fact is which delivery the invoice is for. **A better model cannot supply it. A packing slip number on each invoice could.** Owner: AP Manager.
 
+## A gap we found and closed: invoices with no PO
+
+We added freight, per-box billing, missing POs and late receipts to a copy of the 5,000 new invoices. The rules had nothing to compare a no-PO invoice with, so they let it through. The classifier did the same.
+
+| Match rules on messy invoices | Exceptions missed, of 900 | Clean invoices wrongly held, of 4,100 |
+|---|---|---|
+| Before | 52, of which 49 had no PO | 306 |
+| **With "no PO means a person looks"** | **3** | **507** |
+
+All counts are **[Practice data]**, but we chose how much mess to add (5% of invoices had no PO), so real numbers will differ.
+
+**Decision needed from the AP Manager:** approve this rule. It adds 201 needless reviews to catch 49 problems, which pays off if a missed problem costs more than about $46 **[Estimate]**, at 15 minutes and $45 an hour.
+
+**Why it matters for the recommendation:** run the rules on one month of real invoices before spending on any tool, and ask every vendor what their product does when the PO is missing.
+
 ## What would change this recommendation
 
 | If this happens | Then consider | Owner |
@@ -95,4 +110,4 @@ The missing fact is which delivery the invoice is for. **A better model cannot s
 2. [Oracle: Invoice Tolerances](https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/invoice-tolerances.html)
 3. [Anthropic: Pricing](https://platform.claude.com/docs/en/about-claude/pricing). Claude Opus 5.5 costs $4 per million input tokens and $20 per million output tokens. The low end of our usage range applies those prices to the tokens we measured. The high end is the cost our test tool reported.
 
-**Evidence:** `notebooks/11_new_test_batch.py`, `12_classifier.py` and `13_llm_comparison.py`. Claude's 200 answers are in `data/new_batch/llm_answers.csv`.
+**Evidence:** `notebooks/11_new_test_batch.py`, `12_classifier.py`, `13_llm_comparison.py` and `14_messy_invoices.py`. Claude's 200 answers are in `data/new_batch/llm_answers.csv`.
