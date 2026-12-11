@@ -74,6 +74,31 @@ Scores run from 1 (worst for us) to 5 (best for us). They are **[Judgment]**, in
 
 **What would not change my mind:** a vendor quoting a high accuracy figure. Paying every invoice unchecked scored 81% on our 1,000 test invoices **[Practice data]**. Ask how many real problems the tool caught and how many good invoices it held.
 
+## Challenge from Procurement, and our response
+
+*This is a role-play: the Procurement Director's view was written to test the recommendation. No vendor was contacted.*
+
+| The challenge | Our response | Verdict |
+|---|---|---|
+| **"You scored my option without testing it."** Buying came last, and two of its six scores are guesses | Fair. The 13 shows how little we know, not that products are poor. If we raise buying to 5 on accuracy and explainability, 4 on privacy, and 3 on cost, time and lock-in, it reaches 23. Rules only still has 29 | **Accepted in part.** The ranking holds, but the evidence on buying is thin |
+| **"You compared a whole product with one feature."** A tool also captures invoices, routes approvals and pays. The matrix gives no credit for that | True. This memo covers only finding exceptions. A wider AP project could justify a product, but it needs its own business case and owner | **Accepted.** It is a different decision |
+| **"Rules are not free."** Clerks spend about $79,000 a year reviewing exceptions **[Estimate]** | Right, and "no new software" does not mean no cost. But a tool that finds the same exceptions leaves the same reviews. It saves money only if it makes each review faster or prevents exceptions. That $79,000 is also staff time, not cash, unless it cuts overtime, temporary staff or hiring | **Accepted in part.** Vendors should show minutes saved per exception |
+| **"Your test was built for the rules to win."** The data is synthetic and tidy | True, and our evidence memo says so. It is a reason to test on real invoices, not to sign a contract | **Accepted.** This is the strongest challenge |
+| **"You are already locked in to Oracle."** One more vendor changes little | A second system adds a contract, an integration and another copy of our invoice data. Oracle's own tolerance holds should be checked first, because we may already pay for them | **Not accepted** |
+
+**Does this change the recommendation?** No. We still would not buy now. It does change what we can claim: **we have no case for buying yet, which is not the same as showing that buying is worse.**
+
+**What we would add:** give buying a fair test. Procurement asks two or three vendors the same written questions, with no commitment to buy:
+
+1. How many real problems did your tool catch, and how many good invoices did it hold, at a customer like us?
+2. What does it do when an invoice has no PO?
+3. Can it spot a bill resent under a new number, for the same amount as an expected delivery?
+4. How many minutes does it save on each exception?
+5. What is the full three-year cost, including setup, integration and exit?
+6. Where is our data stored, and how do we get it back?
+
+A vendor with good answers can then be tried on the same month of real invoices as the rules, once the Data Protection Officer approves sharing the data. *Owner: Procurement Director.*
+
 ## Next step
 
 Run the rules on one month of real invoices. That is the cheapest test of this recommendation, and it gives every other option a fair target to beat. *Owner: AP Manager, with the Oracle Lead supplying the data.*
