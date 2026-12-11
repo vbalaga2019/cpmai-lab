@@ -684,3 +684,18 @@ I added freight in the price (4% of invoices), billing per box (2%), missing POs
 - **94.6% accurate still missed more than 1 in 4 real problems.** Paying everything unchecked scores 80.8%. Ask for exceptions caught before asking for accuracy.
 - **Ask what kind of problem a model misses.** All 53 misses were quantity shortages, typically 7 units. A scorecard treats a small shortage as a small worry, but our policy holds any shortage.
 - **This is the easier test, so do not quote it to a sponsor.** The split is random, and 299 of the 1,000 test invoices share a PO with the training data. Use the result on 5,000 new invoices, which was also a tie between the tree and the rules.
+
+**What drives each model?** (extra mistakes on 1,000 test invoices when one fact is scrambled)
+
+| Fact | In AP terms | Decision tree | Logistic regression |
+|---|---|---|---|
+| Quantity variance | Billed for goods we have not received | 184 | 36 |
+| Price variance % | Charged more than the PO price | 144 | 135 |
+| Days from receipt to invoice | Mostly a blank, meaning nothing has arrived | 0 | 38 |
+| Possible duplicate | Looks like a bill we already have | 0 | 18 |
+| Price variance in dollars | What the overcharge costs | 0 | 6 |
+
+- **The tree is our match rules in another form.** It relies on price and quantity and nothing else, which is why it ties with them. It has no real top 5.
+- **This explains the 53 misses.** With nothing else wrong, logistic regression needs a shortage of 260 units before it holds an invoice. The tree, like our policy, needs 1.
+- **"Drives the model" does not mean "causes the problem".** A blank receipt date may mean we posted the receipt late, not that the supplier did anything wrong.
+- **Ask every vendor for this list.** If AP would not recognize the top facts, find out why before trusting the score.
