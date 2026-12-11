@@ -753,3 +753,12 @@ I04725 is the same pattern, with three deliveries of 76 units.
 | Question | My prediction | Answer | Gap |
 |---|---|---|---|
 | What should the clerk check before releasing I02220? | Every bill on the PO against the deliveries received | Right: it shows three bills for two deliveries | **Right check. It does not show which bill is the extra one, or whether that one has been paid** |
+
+**Prediction before the test: Claude on 50 of the original test invoices, facts only**
+
+Written before any answers came in. The 50 are a random draw from the v0.1 test file (`notebooks/07_llm_compare.py`), pasted 10 at a time into a new chat that has not seen this project. Claude gets the facts but not AP's match rules. A random 50 should hold about 9 exceptions and 41 clean invoices; the real split is not known until scoring.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How many of about 9 exceptions will Claude catch? | 8 | Pending | Pending |
+| How many of about 41 clean invoices will it wrongly hold? | 2 | Pending | Pending |
