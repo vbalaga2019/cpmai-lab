@@ -699,3 +699,27 @@ I added freight in the price (4% of invoices), billing per box (2%), missing POs
 - **This explains the 53 misses.** With nothing else wrong, logistic regression needs a shortage of 260 units before it holds an invoice. The tree, like our policy, needs 1.
 - **"Drives the model" does not mean "causes the problem".** A blank receipt date may mean we posted the receipt late, not that the supplier did anything wrong.
 - **Ask every vendor for this list.** If AP would not recognize the top facts, find out why before trusting the score.
+
+**The best model's three mistakes are one trick: a resent bill that looks like the next delivery**
+
+These are the decision tree's only mistakes on invoices it had not trained on. The match rules make the same three.
+
+| Invoice | Amount | What the tree did | What it should have done |
+|---|---|---|---|
+| I02186 | $11,779.20 | Paid it | Held it: a duplicate |
+| I02220 | $11,779.20 | Held it | Paid it: a genuine bill |
+| I04725 | $682.48 | Held it | Paid it: a genuine bill |
+
+How the first two happened, on PO101653 for 1,440 units:
+
+| Date | What happened | Units received | Units billed | Tree |
+|---|---|---|---|---|
+| Jun 23 | First delivery and its bill | 720 | 720 | Pay |
+| Jul 2 | Second delivery arrives, and the first bill is resent under a new number (I02186) | 1,440 | 1,440 | **Pay: wrong** |
+| Jul 7 | The genuine second bill arrives (I02220) | 1,440 | 2,160 | **Hold: wrong** |
+
+I04725 is the same pattern, with three deliveries of 76 units.
+
+- **A better model will not fix this.** On July 2 nothing on the resent bill looked wrong: quantity, price and invoice number all passed. A packing slip number on each bill probably would fix it.
+- **The wrong hold is the alarm for the wrong payment.** If the clerk releases I02220 without looking at the whole PO, we pay $11,779.20 twice.
+- **Show the clerk every bill on the PO,** not just the one on hold.
