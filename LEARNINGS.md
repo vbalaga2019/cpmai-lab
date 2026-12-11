@@ -671,3 +671,16 @@ I added freight in the price (4% of invoices), billing per box (2%), missing POs
 |---|---|---|---|
 | On messy invoices, what gets worse first, and how? | The rules, with more false alarms | More false alarms, yes. But the tree slipped with the rules, and the scorecard raised the most | **Half right: the tree asks nearly the same questions as the rules, so it fails the same way** |
 | How many of 4,100 clean invoices would the rules wrongly hold? | About 400 | 306. With half the mess 158, with double 571 | **94 too high, but inside the range** |
+
+**Model v0.1 next to the Day 2 rules** (`notebooks/06_model_v01.py`, 4,000 invoices to learn from, 1,000 others to score)
+
+| | Real exceptions caught | Good invoices wrongly flagged | Overall accuracy |
+|---|---|---|---|
+| Day 2 rules | 192 of 192 | 1 of 808 | 99.9% |
+| Logistic regression | 139 of 192 | 1 of 808 | 94.6% |
+| Decision tree | 192 of 192 | 1 of 808 | 99.9% |
+| Pay everything | 0 of 192 | 0 of 808 | 80.8% |
+
+- **94.6% accurate still missed more than 1 in 4 real problems.** Paying everything unchecked scores 80.8%. Ask for exceptions caught before asking for accuracy.
+- **Ask what kind of problem a model misses.** All 53 misses were quantity shortages, typically 7 units. A scorecard treats a small shortage as a small worry, but our policy holds any shortage.
+- **This is the easier test, so do not quote it to a sponsor.** The split is random, and 299 of the 1,000 test invoices share a PO with the training data. Use the result on 5,000 new invoices, which was also a tie between the tree and the rules.
