@@ -1,7 +1,7 @@
 """
 Phase III: data preparation pipeline (synthetic data).
 
-Reads the raw data, builds one row per invoice with 8 features, splits the rows
+Reads the raw data, builds one row per invoice with 9 features, splits the rows
 80/20 into train and test in two ways, and saves both pairs to data/prepared/:
     train.csv, test.csv                   random split, for learning
     train_by_date.csv, test_by_date.csv   newest POs as the test, for any score a sponsor sees
@@ -27,7 +27,8 @@ OUT = DATA / "prepared"
 # Reference columns: for tracing a row back to the ERP, NOT for the model to learn from
 REFERENCE = ["invoice_id", "po_number", "vendor_id", "invoice_date"]
 FEATURES = ["price_variance_pct", "quantity_variance", "days_po_to_invoice", "days_receipt_to_invoice",
-            "vendor_size", "vendor_past_exception_rate", "invoice_amount", "possible_duplicate"]
+            "vendor_size", "vendor_past_exception_rate", "vendor_past_invoice_count",
+            "invoice_amount", "possible_duplicate"]
 TARGET = "is_exception"      # the answer the model must learn to predict
 
 
@@ -54,7 +55,7 @@ def load_raw():
 
 
 def add_features(df, receipts):
-    """Add the 8 features, one business question at a time."""
+    """Add the 9 features, one business question at a time."""
     # Receipts AP could see on the invoice date. Later ones are the future: using them is leakage
     seen = df[["invoice_id", "po_number", "invoice_date"]].merge(receipts, on="po_number")
     seen = seen[seen["receipt_date"] <= seen["invoice_date"]].groupby("invoice_id")
@@ -90,12 +91,18 @@ def add_features(df, receipts):
     #    BLANK means no history yet, which is not the same as a perfect record.
     daily = df.groupby(["vendor_id", "invoice_date"])["was_held"].agg(["sum", "count"])
     earlier = daily.groupby("vendor_id").cumsum() - daily
-    rate = (earlier["sum"] / earlier["count"]).round(4).rename("vendor_past_exception_rate")
-    df = df.merge(rate.reset_index(), on=["vendor_id", "invoice_date"], validate="many_to_one")
+    history = pd.DataFrame({
+        "vendor_past_exception_rate": (earlier["sum"] / earlier["count"]).round(4),
+        # 7. VENDOR'S PAST INVOICE COUNT: how much should we trust that rate?
+        #    Number of earlier invoices behind it. A 100% rate on 1 invoice is weak evidence;
+        #    on 50 invoices it would be strong. 0 means a new supplier.
+        "vendor_past_invoice_count": earlier["count"],
+    })
+    df = df.merge(history.reset_index(), on=["vendor_id", "invoice_date"], validate="many_to_one")
 
-    # 7. INVOICE AMOUNT: how much money is at stake? Already in the raw data, in dollars.
+    # 8. INVOICE AMOUNT: how much money is at stake? Already in the raw data, in dollars.
 
-    # 8. POSSIBLE DUPLICATE: are we about to pay the same bill twice? 1 = yes, 0 = no.
+    # 9. POSSIBLE DUPLICATE: are we about to pay the same bill twice? 1 = yes, 0 = no.
     #    Same supplier and amount within 60 days AND the PO is now billed beyond what was ordered.
     #    The second test matters: equal part-deliveries repeat the amount but never exceed the order.
     last_same = df.groupby(["vendor_id", "invoice_amount"])["invoice_date"].shift()
@@ -110,6 +117,8 @@ def check(prepared, expected_rows):
     may_be_blank = ["days_receipt_to_invoice", "vendor_past_exception_rate"]
     assert len(prepared) == expected_rows and prepared["invoice_id"].is_unique, "Not one row per invoice"
     assert prepared.drop(columns=may_be_blank).notna().all().all(), "Unexpected blank values"
+    assert (prepared["vendor_past_exception_rate"].isna() == (prepared["vendor_past_invoice_count"] == 0)).all(), \
+        "The past rate should be blank only for suppliers with no history"
     assert (prepared["days_receipt_to_invoice"].dropna() >= 0).all(), "A future receipt leaked in"
 
 

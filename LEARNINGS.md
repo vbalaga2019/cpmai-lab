@@ -435,3 +435,25 @@ The 4 weaker features are vendor size, past exception rate, invoice amount and d
 - **It answers the sponsor's real question: "If we had switched this on in November, how would it have done?"** The model learns from 3,946 invoices up to November 7, 2025 and is tested on 1,000 from November 10 onward. No PO is in both files.
 - **Be ready to explain missing rows.** 54 invoices are in neither file: older POs billed after the test began. Training on them would use the future; testing on them would split a PO.
 - **Choose models on part of the training data, then score the winner once on the date-based test.**
+
+**Ninth feature: the supplier's past invoice count** (added to `notebooks/05_prepare.py`, all four files rebuilt)
+
+- **A percentage without its count can mislead.** Supplier V056 showed a 100% past exception rate from 1 earlier invoice, and ended at 22% (5 of 23). Of the 15 training invoices with a 100% rate, only 2 were real exceptions.
+- **More features do not mean a better model.** Price and quantity variance alone found every exception. Keep the count so a clerk can judge the rate, not for the score.
+- **A perfect score is a warning sign.** Here it means the model relearned the match rules on data built around them.
+- **Adding a feature is a change request.** It can solve one problem and create another, so regression test it. The existing columns did not change.
+- **Ask for 12 extra months of history in the first extract.** Our data starts in January 2025, so every supplier looks new at first: 26% of training invoices have fewer than 10 earlier ones, against 0.1% of the date-based test.
+
+| Features used (trained on 3,082 invoices, checked on the newest 797 in the training file, average of 20 runs) | Exceptions found, of 159 |
+|---|---|
+| Price and quantity variance only | 159 |
+| 8 features, without the count | 159 |
+| All 9 features | 159 |
+| Background features only, without the count | 45 |
+| Background features only, with the count | 51 (a hint, not a finding) |
+| Guessing | About 32 |
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| I00106: past exception rate 1.0, price and quantity variance 0. Is it an exception, and what should I ask about the 1.0? | No. Ask how many earlier invoices it is based on | Clean, and the 1.0 was based on 1 invoice | None |
+| Does the new count make the score on later invoices better, worse or the same? | About the same, because price and quantity variance already decide it | Exactly the same, and those two features alone found all 159 | None |
