@@ -1,0 +1,134 @@
+"""
+Phase III: data preparation pipeline (synthetic data).
+
+Reads the raw data, builds one row per invoice with 8 features, splits the rows
+80/20 into train and test, and saves both to data/prepared/.
+Same raw data in, same files out: the split uses a fixed seed.
+
+Golden rule: every feature uses only what AP knew on the invoice date.
+Run after 01_generate_data.py and 02_generate_holds.py:
+    python notebooks/05_prepare.py
+"""
+from pathlib import Path
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
+# ---------- Choices you can change ----------
+SEED = 42                    # fixes the shuffle, so everyone gets the same split
+TEST_SHARE = 0.20            # share of invoices held back for the final test
+DUPLICATE_WINDOW_DAYS = 60   # how far back to look for the same bill (as in 03_rules_benchmark.py)
+
+DATA = Path(__file__).resolve().parent.parent / "data"
+OUT = DATA / "prepared"
+
+# Reference columns: for tracing a row back to the ERP, NOT for the model to learn from
+REFERENCE = ["invoice_id", "po_number", "vendor_id", "invoice_date"]
+FEATURES = ["price_variance_pct", "quantity_variance", "days_po_to_invoice", "days_receipt_to_invoice",
+            "vendor_size", "vendor_past_exception_rate", "invoice_amount", "possible_duplicate"]
+TARGET = "is_exception"      # the answer the model must learn to predict
+
+
+def load_raw():
+    """Read the raw files and join each invoice to its PO, vendor and true outcome."""
+    invoices = pd.read_csv(DATA / "invoices.csv", parse_dates=["invoice_date"], dtype={"invoice_number": str})
+    orders = pd.read_csv(DATA / "purchase_orders.csv", parse_dates=["po_date"]).drop(columns="vendor_id")
+    vendors = pd.read_csv(DATA / "vendors.csv")[["vendor_id", "vendor_size"]]
+    answers = pd.read_csv(DATA / "answer_key.csv")     # used ONLY to build the target
+    held = pd.read_csv(DATA / "hold_history.csv")["invoice_id"]
+    receipts = pd.concat([pd.read_csv(DATA / name, parse_dates=["receipt_date"])
+                          for name in ["goods_receipts.csv", "late_receipts.csv"]])
+
+    # validate= stops the run if a PO, vendor or answer appears twice and would multiply rows
+    df = (invoices.merge(orders, on="po_number", how="left", validate="many_to_one")
+          .merge(vendors, on="vendor_id", how="left", validate="many_to_one")
+          .merge(answers, on="invoice_id", how="left", validate="one_to_one")
+          .sort_values(["invoice_date", "invoice_id"]).reset_index(drop=True))
+    if df.isna().any().any():
+        raise ValueError("Raw data has blanks, or invoices with no PO, vendor or answer. Fix before preparing.")
+    df["was_held"] = df["invoice_id"].isin(held)
+    df[TARGET] = (df["true_cause"] != "clean").astype(int)
+    return df, receipts
+
+
+def add_features(df, receipts):
+    """Add the 8 features, one business question at a time."""
+    # Receipts AP could see on the invoice date. Later ones are the future: using them is leakage
+    seen = df[["invoice_id", "po_number", "invoice_date"]].merge(receipts, on="po_number")
+    seen = seen[seen["receipt_date"] <= seen["invoice_date"]].groupby("invoice_id")
+    received_to_date = df["invoice_id"].map(seen["received_quantity"].sum()).fillna(0)
+    last_receipt = df["invoice_id"].map(seen["receipt_date"].max())
+    billed_to_date = df.groupby("po_number")["invoice_quantity"].cumsum()
+
+    # 1. PRICE VARIANCE %: is the supplier charging more than we agreed?
+    #    +5 means 5% above the PO price, negative means below. Over 2% breaks the AP tolerance.
+    df["price_variance_pct"] = ((df["invoice_unit_price"] / df["po_unit_price"] - 1) * 100).round(4)
+
+    # 2. QUANTITY VARIANCE: are we being billed for goods we have not received?
+    #    Units invoiced minus units received, as running totals on the PO, because one PO can have
+    #    several invoices and deliveries. 12 means 12 units billed but not received yet.
+    df["quantity_variance"] = (billed_to_date - received_to_date).astype(int)
+
+    # 3. DAYS FROM PO TO INVOICE: how long after ordering did the bill arrive?
+    #    Very early can mean billing before delivery. Very late can mean a part-delivery or a resent bill.
+    df["days_po_to_invoice"] = (df["invoice_date"] - df["po_date"]).dt.days
+
+    # 4. DAYS FROM RECEIPT TO INVOICE: how long after the latest delivery did the bill arrive?
+    #    BLANK means nothing had been received yet. That is a warning in itself, so we do not
+    #    fill it with 0, which would wrongly say "delivered and billed on the same day".
+    df["days_receipt_to_invoice"] = (df["invoice_date"] - last_receipt).dt.days.astype("Int64")
+
+    # 5. VENDOR SIZE: 1 = Small, 2 = Medium, 3 = Large.
+    #    Small suppliers often bill by hand. Fairness watch: check who gets flagged, by size.
+    df["vendor_size"] = df["vendor_size"].map({"Small": 1, "Medium": 2, "Large": 3})
+
+    # 6. VENDOR'S PAST EXCEPTION RATE: does this supplier often cause trouble?
+    #    Share of the supplier's EARLIER invoices that went on hold (0.15 = 15%). It uses holds, which
+    #    AP can see on the day, not the answer key. Same-day invoices are left out.
+    #    BLANK means no history yet, which is not the same as a perfect record.
+    daily = df.groupby(["vendor_id", "invoice_date"])["was_held"].agg(["sum", "count"])
+    earlier = daily.groupby("vendor_id").cumsum() - daily
+    rate = (earlier["sum"] / earlier["count"]).round(4).rename("vendor_past_exception_rate")
+    df = df.merge(rate.reset_index(), on=["vendor_id", "invoice_date"], validate="many_to_one")
+
+    # 7. INVOICE AMOUNT: how much money is at stake? Already in the raw data, in dollars.
+
+    # 8. POSSIBLE DUPLICATE: are we about to pay the same bill twice? 1 = yes, 0 = no.
+    #    Same supplier and amount within 60 days AND the PO is now billed beyond what was ordered.
+    #    The second test matters: equal part-deliveries repeat the amount but never exceed the order.
+    last_same = df.groupby(["vendor_id", "invoice_amount"])["invoice_date"].shift()
+    seen_recently = (df["invoice_date"] - last_same).dt.days <= DUPLICATE_WINDOW_DAYS
+    df["possible_duplicate"] = (seen_recently & (billed_to_date > df["po_quantity"])).astype(int)
+
+    return df[REFERENCE + FEATURES + [TARGET]]
+
+
+def check(prepared, expected_rows):
+    """Stop rather than save a bad file."""
+    may_be_blank = ["days_receipt_to_invoice", "vendor_past_exception_rate"]
+    assert len(prepared) == expected_rows and prepared["invoice_id"].is_unique, "Not one row per invoice"
+    assert prepared.drop(columns=may_be_blank).notna().all().all(), "Unexpected blank values"
+    assert (prepared["days_receipt_to_invoice"].dropna() >= 0).all(), "A future receipt leaked in"
+
+
+def main():
+    raw, receipts = load_raw()
+    prepared = add_features(raw, receipts)
+    check(prepared, len(raw))
+
+    # Random split. Invoices from one PO, or from later dates, can land on either side
+    train, test = train_test_split(prepared, test_size=TEST_SHARE, random_state=SEED)
+    OUT.mkdir(exist_ok=True)
+    for name, part in {"train": train, "test": test}.items():
+        part.sort_values("invoice_id").to_csv(OUT / f"{name}.csv", index=False)
+        print(f"{name}: {len(part):,} invoices, {part[TARGET].mean():.1%} exceptions, saved to data/prepared/{name}.csv")
+
+    blanks = prepared[FEATURES].isna().sum()
+    print("\nBlank on purpose:")
+    print(blanks[blanks > 0].to_string())
+    shared = test["po_number"].isin(train["po_number"])
+    print(f"\nTest invoices whose PO also appears in train: {shared.sum()} of {len(test):,} ({shared.mean():.0%})")
+
+
+if __name__ == "__main__":
+    main()

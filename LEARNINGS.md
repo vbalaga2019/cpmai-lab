@@ -407,3 +407,25 @@ The 20-model vendor is a made-up scenario, not a result.
 |---|---|---|---|
 | Top three features for spotting exceptions, in order? | Price variance, share not yet received, billed against ordered (Claude's suggestion, which I agreed with) | Price variance, then share not yet received. No real third: the other six added about nothing | **Third pick wrong: it overlaps with share not yet received** |
 | Without those three, how well does a model using supplier size, category, past hold rate and PO amount do? | A little better than guessing | A little: 73 found against about 54 by guessing | None |
+
+**Data preparation pipeline** (`notebooks/05_prepare.py`: one row per invoice, 8 features, saved to `data/prepared/` as 4,000 train and 1,000 test invoices)
+
+- **A repeatable pipeline is like a documented month-end close.** Anyone can rerun it and get the same files. Without it, nobody can tell whether a better score came from a better model or from changed data.
+- **A blank can be a fact.** "Nothing received yet" and "no supplier history" stay blank. Filling them with 0 would say "received today" and "perfect record".
+- **Compare running totals on the PO, not single invoices.** One PO can have several invoices and deliveries, so one invoice against all receipts can hide a shortage.
+- **Ask "percent of what?"** 18% of POs have more than one invoice, but they carry 34% of invoices.
+- **A random split did no measurable harm here, but that does not make it safe.** The practice data picks problems invoice by invoice. In real data, one wrong PO price would hit every invoice on that PO, and the model could recognize the rest.
+- **Use the date split for any figure a sponsor will see.** Report both scores; a large gap means the model relies on something it will not have in live use.
+
+| How the test invoices were chosen (one-off check, same simple model) | Useful checks, all 8 features | Useful checks, 4 weaker features |
+|---|---|---|
+| Random, average of 10 | 99.5% | 25% |
+| Whole POs kept together, average of 10 | 99.8% | 24% |
+| By date, later POs as the test | 98.9% | 23% |
+
+The 4 weaker features are vendor size, past exception rate, invoice amount and days from PO to invoice.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Of 1,000 test invoices, how many share a PO with an invoice in train? | 200 | 299 (30%) | **Too low: 18% is the share of POs, not of invoices** |
+| Does that make the test score look better, worse or the same as in real use? | Better, because the model has seen related invoices | About the same here; the differences are small enough to be chance | **Right risk, but it did not show up: related invoices do not share the answer in this data. Real data probably would** |
