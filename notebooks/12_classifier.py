@@ -39,9 +39,13 @@ MODELS = {
 }
 
 
-def match_rules(df):
-    """The free alternative: price over 2% out, billed more than received, or a possible duplicate."""
-    return (df["price_variance_pct"].abs() > 2) | (df["quantity_variance"] > 0) | (df["possible_duplicate"] == 1)
+def match_rules(df, hold_if_no_po=True):
+    """The free alternative: price over 2% out, billed more than received, a possible duplicate, or no PO."""
+    flagged = (df["price_variance_pct"].abs() > 2) | (df["quantity_variance"] > 0) | (df["possible_duplicate"] == 1)
+    if hold_if_no_po:
+        # A blank price variance means there was no PO to compare with. "Can't check" must never mean "fine"
+        flagged = flagged | df["price_variance_pct"].isna()
+    return flagged
 
 
 def count_mistakes(real, flagged):

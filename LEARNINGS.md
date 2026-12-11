@@ -651,3 +651,23 @@ One invoice separates 49 from 50, so this does not show that any option is bette
 | Claude with the policy | Catches 48, wrongly holds 2 | Catches 49, wrongly holds 0 | Off by 1 and 2. Right that the policy would cut the false alarms |
 | Build, buy, prompt or keep the rules? | Keep the rules | Keep the rules. The remaining gap is a missing packing slip number, which no model can supply | None |
 | Scorecard or checklist, to rank 900 holds a month on a dozen weak clues? | Scorecard, because it weighs many weak clues and ranks them | Scorecard. A tree three questions deep gives at most eight groups, so over 100 holds would tie in a typical group. It still needs labels we do not have | None |
+
+**Messy invoices: what happens when real life arrives**
+
+I added freight in the price (4% of invoices), billing per box (2%), missing POs (5%) and late receipts (5%) to a copy of the new batch, then scored everything without retraining. The shares are guesses, and they drive the counts.
+
+| On 900 exceptions and 4,100 clean invoices | Missed, tidy | Missed, messy | Wrongly held, tidy | Wrongly held, messy |
+|---|---|---|---|---|
+| Match rules | 1 | 52 | 1 | 306 |
+| **Match rules, plus "no PO means a person looks"** | 1 | **3** | 1 | **507** |
+| Decision tree | 1 | 54 | 1 | 299 |
+| Scorecard | 148 | 141 | 1 | 480 |
+
+- **"Can't check" must never mean "fine".** The rules let 49 exceptions through without a word because the invoice had no PO. One more rule fixed that, at the cost of 201 more clean invoices to review. Ask every vendor what their tool does when a field is blank.
+- **False alarms get noticed, misses do not.** Clerks complain about needless holds. Nobody complains about a bad invoice that was paid.
+- **Fix the mess before buying a model.** A separate freight line, unit conversion and same-day receipts would remove most of the 306 false alarms with no AI.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| On messy invoices, what gets worse first, and how? | The rules, with more false alarms | More false alarms, yes. But the tree slipped with the rules, and the scorecard raised the most | **Half right: the tree asks nearly the same questions as the rules, so it fails the same way** |
+| How many of 4,100 clean invoices would the rules wrongly hold? | About 400 | 306. With half the mess 158, with double 571 | **94 too high, but inside the range** |
