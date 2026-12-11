@@ -387,3 +387,23 @@ The 20-model vendor is a made-up scenario, not a result.
 |---|---|---|---|
 | With size removed, how many of the 20 suppliers with the highest past hold rate are small? | 15 | 19 | **Too low: small suppliers are held more often here (23% against 15% for large), and their rates also swing more by chance** |
 | Did removing size remove the bias? | No, because past hold rate still points to size | No. 34% of small suppliers were flagged, 3% of medium and none of the large | None on the reason; I missed the small-numbers effect |
+
+**Which features spot exceptions?** (`notebooks/09_exception_features.py`: learned from 3,106 invoices, tested on 1,517 from later POs, with 286 real exceptions)
+
+| Method, each checking 289 invoices | Exceptions found | Useful checks |
+|---|---|---|
+| Guessing | About 54 | 19% |
+| Model using only what is known when the PO is raised | 73 | 25% |
+| Model with all eight features | 285 | 99% |
+| Match rules | 285 | 99% |
+
+- **Ask what a model adds beyond the rules, not how accurate it is.** The 99% model only tied with the three-way match. Both missed one exception, a duplicate.
+- **The best features depend on the question.** Price variance could not predict whether a quantity hold clears, but it is the strongest feature for spotting an exception.
+- **Overlapping features can look useless.** The test scrambles one feature at a time, so it shows what each one adds. A PO billed beyond its order is normally billed beyond its receipts too, so "share not yet received" already covered it.
+- **An early warning is the only new value, and it is weak.** At the PO stage the model found about 19 more exceptions than guessing and missed 213. Three of every four checks would be wasted, so I would not fund it.
+- **The practice data flatters both 99% scores.** It was built around these rules. Real invoices have messier causes, such as freight, tax and wrong units.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Top three features for spotting exceptions, in order? | Price variance, share not yet received, billed against ordered (Claude's suggestion, which I agreed with) | Price variance, then share not yet received. No real third: the other six added about nothing | **Third pick wrong: it overlaps with share not yet received** |
+| Without those three, how well does a model using supplier size, category, past hold rate and PO amount do? | A little better than guessing | A little: 73 found against about 54 by guessing | None |
