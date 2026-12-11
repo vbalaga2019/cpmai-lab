@@ -811,6 +811,8 @@ Same model and setup. The only change was adding AP's three match rules, worded 
 | Cost at 60,000 invoices a year (estimate) | No new software | $50,000 to build, then $15,000 a year | $50,000 to build, then $15,000 a year | About $400 to $700 a year in usage one at a time, $150 to $215 in batches of 10. Integration and support are extra and not estimated |
 | Explainability | **Strong:** names the rule that was broken, and AP approved the limit | **Weaker:** points add up to a likelihood, so no single reason | **Strong:** a short chain of yes/no questions, but it learned its limits from examples | **Medium:** gives a plain-English reason, but the reason can be wrong |
 
+**Recommendation:** keep the match rules, because no method we tested beat them on accuracy, speed, cost or explainability, and test them on a month of real invoices before paying for anything else.
+
 How to read it:
 
 - **Time** is the decision only, on one laptop. It leaves out preparing the facts, which every option needs. The LLM time includes the trip to the AI provider.
