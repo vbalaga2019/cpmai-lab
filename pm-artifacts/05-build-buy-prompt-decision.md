@@ -40,9 +40,11 @@ On the full batch of 5,000 new invoices, the rules and the classifier gave **the
 |---|---|---|---|---|
 | **Result** | 49 of 50, no false alarms | Same | Not tested | Same |
 | **Cost** | No new software | $50,000 to build and $15,000 a year to run **[Estimate]**, borrowed from the hold-prediction case | About $2,000 to $50,000 or more a year **[Public source 1]**, often with setup and integration on top | About $400 to $700 a year in usage for 60,000 invoices **[Estimate]**, plus integration and support |
+| **Speed** | Already running | Slowest to launch: needs labeled history **[Judgment]** | Contract, integration and supplier setup come first **[Judgment]** | Fastest to pilot, once privacy is approved **[Judgment]**. About 2 seconds an invoice **[Practice data]**, or 9 minutes of processing per working day **[Estimate]** |
 | **Can AP explain a hold?** | Yes, by rule | Yes, for this small model | Depends on the product | It gives a reason, but the reason can be wrong |
 | **When policy changes** | Change a setting | Relabel and retrain | Change a setting, if supported **[Judgment]** | Edit the prompt and retest |
 | **Where invoice data goes** | Stays in Oracle | Stays in-house | To the supplier, if cloud-hosted | To the AI provider. Needs Data Protection Officer approval |
+| **Lock-in** | None beyond Oracle | No supplier, but we depend on the people who can maintain it **[Judgment]** | Highest: workflows, history and contract **[Judgment]** | Low: the prompt is plain text we can move, but we must retest when the AI model changes **[Judgment]** |
 | **Verdict** | **Recommended** | No gain | No case yet | No gain for this job |
 
 **Price is not what rules out the prompt.** It is cheap to run, but it adds a data transfer, a supplier and a control to audit, and finds nothing extra.
