@@ -839,3 +839,13 @@ What it tells me:
 - **Mark what we did not test.** "Buy" got a 3 for accuracy and explainability because we do not know, not because it is average. An unmarked guess looks like evidence.
 - **Say in advance what would change the decision.** For build, it is the rules missing about $32,000 a year that a model would catch (estimate: $50,000 spread over three years, plus $15,000 a year to run). A number agreed now is harder to argue with later.
 - **"No AI" still needs an action list.** Keeping the rules leaves two gaps to close: send invoices with no PO to a person, and check every bill on the PO before releasing a quantity hold.
+
+**What a procurement director's challenge taught me** (role-play with Claude, no vendor contacted; full table in `pm-artifacts/05-build-buy-prompt-memo.md`)
+
+The recommendation held: rules only. What changed is how much we can claim.
+
+- **"No case yet" is not "worse".** We scored buying without testing a product. Even with generous scores it reaches 23 of 30 against 29 for the rules, but that is still opinion, not evidence.
+- **Compare like with like.** A full AP product also captures invoices, routes approvals and pays. We compared it with one feature: finding exceptions. The wider project needs its own business case.
+- **Finding exceptions and working them are different costs.** Clerks spend about $79,000 a year of time on reviews (estimate). A tool that finds the same exceptions leaves the same reviews, so ask vendors for minutes saved per exception, not only accuracy.
+- **The strongest challenge was about our test, not our answer.** Tidy synthetic data favors the rules. The fix is a month of real invoices, with the rules and any vendor judged on the same ones.
+- **Give the strongest critic a next step to own.** Procurement sends two or three vendors the same six questions, with no commitment to buy.
