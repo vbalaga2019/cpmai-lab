@@ -307,3 +307,21 @@ The 88% retest and the shipping notice case are made-up scenarios, not results.
 - **Agree both before the pilot starts.** Success criteria earn the next round of funding. Kill criteria stop the pilot, even if people like it. Success needs every measure to pass; one kill result is enough to stop.
 - **Include a money measure, not just model scores.** For invoice triage, success is 30 or more extra discounts a month beyond the free sort. Under 13 is a kill, because it does not cover the $15,000 running cost (estimates, at $100 a discount).
 - **Plan for the gray zone and for control breaches.** A result in between gets one extension, with a named cause, a budget and an end date. Any hold released by the model halts the pilot that day.
+
+**Features and feature engineering** (`notebooks/08_feature_test.py`, 386 quantity-received holds: patterns found in the first 270, checked on the later 116)
+
+- **A feature is one fact about a case that a model uses to predict.** Feature engineering turns raw fields into useful facts, such as invoice price and PO price into "0.6% under PO". This is where AP's experience gets into the model.
+- **Use only what was known on the hold day.** Counting a receipt that arrived later is data leakage: the model tests well, then fails in live use.
+- **Check every pattern on later data.** Suppliers with fewer past holds cleared alone more often in the early holds (61% against 51%), then less often in the later ones (45% against 52%). The pattern was chance.
+- **More missing is not always worse.** Small shortages and whole missing deliveries cleared alone more often than those in between, so a "more missing, less likely to clear" model would miss the pattern.
+- **A sensible flag can catch the wrong thing.** The duplicate check flagged 31 of these holds, but only 1 was a true duplicate. Nearly all the rest were part-deliveries billed in equal amounts.
+- **When no feature is strong enough, get the missing fact before a better model.** Leaving the best group alone would have been wrong for 8 of 25 later holds. Whether the goods have shipped is not in the data.
+- **Synthetic data returns only the patterns built into it.** The script gives suppliers no effect and caps the clear-alone rate at about 60%. This tests the method, not which features matter in real Oracle data.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Most helpful of the five features? | Supplier's past hold rate (Claude's suggestion) | Share not yet received. The supplier pattern reversed in later holds | **Wrong here: the practice data has no supplier effect. Still worth testing on real data** |
+| Least helpful? | Price variance | No real effect, and neither did duplicates or supplier history | Right, but tied |
+| Share not yet received or possible duplicate? | Share not yet received | Share not yet received, the only gap that held up | None |
+| Of 100 holds in the best group, how many clear alone within 3 days? | 70 | 68% (17 of 25 later holds); 65% across all 79 in the group | Very close |
+| Does that meet the 95% target? | No | No | None |
