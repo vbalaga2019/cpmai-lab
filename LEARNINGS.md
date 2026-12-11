@@ -325,3 +325,18 @@ The 88% retest and the shipping notice case are made-up scenarios, not results.
 | Share not yet received or possible duplicate? | Share not yet received | Share not yet received, the only gap that held up | None |
 | Of 100 holds in the best group, how many clear alone within 3 days? | 70 | 68% (17 of 25 later holds); 65% across all 79 in the group | Very close |
 | Does that meet the 95% target? | No | No | None |
+
+**Train/test split**
+
+The 20-model vendor is a made-up scenario, not a result.
+
+- **Train on one part of the past, score on a part the model has never seen.** Like a cash forecast built on January to September: lock the method, then compare it with Q4 actuals. Matching the months it was built on proves nothing.
+- **Overfitting is memorizing the past instead of learning a pattern.** It shows up as a good training score and a poor test score.
+- **Split by date, and keep related records together.** We predict future invoices, so test on later ones. An invoice in training with its duplicate in the test gives away part of the answer.
+- **Choosing with the test data uses it up.** Build on training data, choose on validation data, then score the winner once on test data. Our 116 later holds are now less fresh, so new ideas need newer holds.
+- **The best of many is partly luck.** If 20 models were all truly right 67% of the time, the best would score about 75% on 116 holds by chance (estimate, if their errors are unrelated).
+- **Ask a vendor two questions:** how many versions did you try, and was the final score taken once, on data not used to choose it? Tie acceptance to a score on our own next quarter's invoices.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| A vendor reports the best of 20 models at 75% on the same 116 holds. Next quarter: higher, same or lower? | Lower, because the best of 20 was partly luck | Lower is most likely, though not certain | None |
