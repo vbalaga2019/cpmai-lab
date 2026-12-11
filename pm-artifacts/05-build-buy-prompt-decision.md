@@ -34,6 +34,22 @@ On the full batch of 5,000 new invoices, the rules and the classifier gave **the
 - **The written policy made the prompt work.** Without it, Claude held four invoices priced 0.5% to 1.0% over the PO, with overcharges from $6.72 to $95.00. With it, Claude made the same single mistake as the rules.
 - **The extra catch was luck.** Without the policy, Claude held the duplicate everyone else missed (I02186, $11,779.20), but only because of a price gap within tolerance. It did not notice the duplicate.
 
+### A second check gave the same answer
+
+We repeated the prompt test on 50 invoices drawn at random from our original test set: 5 exceptions and 45 clean **[Practice data]**.
+
+| Option | Exceptions caught, of 5 | Clean invoices wrongly held, of 45 |
+|---|---|---|
+| **Match rules** (today) | 5 | 1 |
+| **Build:** decision tree | 5 | 1 |
+| **Build:** logistic regression | 3 | 1 |
+| **Prompt, with AP's policy** | 5 | 1 |
+| **Prompt, no policy** | 5 | 1 |
+
+- **Without a policy, Claude made up its own price limit.** It assumed about 2% in three batches of ten and about 1% in the other two. The same price gap could pass one day and be held the next.
+- **With AP's policy, it stopped guessing.** All 50 decisions stayed the same, but they can now be checked against a limit AP approved. If we ever use a prompt, the policy must be in it, and AP must own it.
+- **Every option wrongly held the same genuine bill** (I04725, $682.48), because an earlier bill on that PO had been resent. This is the gap described below.
+
 ## Options compared
 
 | | Keep the rules | Build | Buy | Prompt, with policy |
@@ -99,9 +115,9 @@ All counts are **[Practice data]**, but we chose how much mess to add (5% of inv
 ## Limits of this evidence
 
 - **The data favors the rules.** It was built around the problems they look for. Real invoices have freight, tax, unit mix-ups and missing POs.
-- **The sample is small.** A single invoice separates 49 from 50, so it does not show that one option is better.
-- **The mix is not normal.** Half the sample are exceptions, against 18% in the full batch. Do not quote these results as accuracy in live use.
-- **Claude had tidy facts.** We gave it clean numbers, not scanned invoices. It saw each invoice once per prompt, so we have not tested whether it repeats its answers.
+- **The samples are small.** A single invoice separates 49 from 50 in the first test, and the second had only 5 exceptions. Neither shows that one option is better.
+- **The mix in the first test is not normal.** Half the sample are exceptions, against 18% in the full batch. Do not quote these results as accuracy in live use.
+- **Claude had tidy facts.** We gave it clean numbers, not scanned invoices. It saw each invoice once per prompt in each test, so we have not tested whether it repeats its answers.
 - **Only one AI model was tested,** Claude Opus 5.5. "Buy" was researched, not tested.
 
 ## Sponsor decision
@@ -124,4 +140,4 @@ All counts are **[Practice data]**, but we chose how much mess to add (5% of inv
 2. [Oracle: Invoice Tolerances](https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/invoice-tolerances.html)
 3. [Anthropic: Pricing](https://platform.claude.com/docs/en/about-claude/pricing). Claude Opus 5.5 costs $4 per million input tokens and $20 per million output tokens. The low end of our usage range applies those prices to the tokens we measured. The high end is the cost our test tool reported.
 
-**Evidence:** `notebooks/11_new_test_batch.py`, `12_classifier.py`, `13_llm_comparison.py` and `14_messy_invoices.py`. Claude's 200 answers are in `data/new_batch/llm_answers.csv`.
+**Evidence:** `notebooks/11_new_test_batch.py`, `12_classifier.py`, `13_llm_comparison.py` and `14_messy_invoices.py`. Claude's 200 answers are in `data/new_batch/llm_answers.csv`. For the second check, `07_llm_compare.py` prints the 50 invoices, and Claude's answers are in `data/test50_llm_answers.csv` (no policy) and `data/test50_llm_answers_policy.csv` (with policy).
