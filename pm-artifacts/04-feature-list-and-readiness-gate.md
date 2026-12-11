@@ -93,7 +93,23 @@ Source systems are typical for Oracle E-Business Suite **[Judgment]**. Confirm t
 - The largest 10% of price holds (48 of 475) carry 58% of the overcharge.
 - Overcharges inside the 2% tolerance add up to $53,227 on 857 invoices.
 
-**Change:** keep the percentage, because it matches the tolerance rule. **Add the overcharge in dollars** (price difference x quantity) to rank the work. Report the total passed inside the tolerance each month, so Finance can decide whether 2% needs a dollar limit as well.
+**Change:** keep the percentage, because it matches the tolerance rule. **Add the overcharge in dollars** (price difference x quantity) to rank the work. Report the total passed inside the tolerance each month, so Finance can see what the tolerance costs.
+
+**Proposal: add a dollar limit to the 2% tolerance.** These invoices are within 2% of the PO, so they pass on price today. All figures **[Practice data]**:
+
+| Hold if the overcharge is more than | Extra invoices held | Overcharges AP would review | Increase in all holds |
+|---|---|---|---|
+| $50 | 208 | $41,964 | 23% |
+| $100 | 126 | $36,128 | 14% |
+| **$250 (proposed starting point)** | **46** | **$24,193** | **5%** |
+| $500 | 14 | $12,423 | 2% |
+
+**Pair it with the $50 pass** already proposed in the [Go/No-Go](01-go-no-go.md). Passing price holds of $50 or less would release 69 holds and let $1,729 through. With both limits, AP has 23 fewer holds (46 added, 69 released).
+
+- **Approval:** the Finance Controller approves both limits and reviews them after three months.
+- **This is money to review, not savings.** Some differences will be valid, and some will come from an outdated PO price **[Judgment]**.
+- **Control:** suppliers can learn a limit and stay just under it. Procurement reviews a monthly report of overcharges passed, by supplier, and Internal Audit tests the control.
+- **Before choosing an amount,** rerun this table on real invoices.
 
 ### Challenge 2: supplier's past exception rate
 

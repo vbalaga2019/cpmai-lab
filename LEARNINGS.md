@@ -555,4 +555,4 @@ I added the answer key's cause column as a feature, as if by mistake, and retrai
 | Question | My prediction | Answer | Gap |
 |---|---|---|---|
 | Is the data ready for modeling? | Not predicted | No. Go back to Phase II | Not scored |
-| Would I add a dollar limit to the 2% tolerance, and who approves it? | *Not answered yet* | *Open* | |
+| Would I add a dollar limit to the 2% tolerance, and who approves it? | Yes, and the Finance Controller approves it | Agreed. A $250 limit would hold 46 more invoices and put $24,193 of overcharges in front of AP. Passing price holds of $50 or less would release 69 and let $1,729 through, so together AP has 23 fewer holds (practice data) | **Right decision and right approver. I did not name an amount or the extra workload: a $50 limit would add 208 holds, or 23%** |
