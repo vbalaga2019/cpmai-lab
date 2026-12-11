@@ -15,10 +15,10 @@
 
 ## Decisions requested
 
-1. **Do not fund a Phase IV model build.** Keep the $50,000 build budget **[Estimate]** unspent, as the Phase II gate recommended.
-2. **Accept the feature list below** as the starting specification if the case reopens on real data.
+1. **Go back to Phase II. Do not go to modeling.** Keep the $50,000 build budget **[Estimate]** unspent. The [loop-back plan](#loop-back-plan) says what must be true to return, and when to stop for good.
+2. **Accept the feature list below** as the starting specification for a real extract.
 
-**Why:** the data is prepared well enough to train a model, but the model adds nothing to the match rules AP already has.
+**Why:** the data is not ready. Labels for the hold prediction do not exist yet, the pipeline lets some bad data through, and nothing has been tested on real invoices. Where the practice data was good enough to try a small model, it added nothing to the match rules AP already has.
 
 | Job for AI | Best result on later invoices or holds | What it had to beat | Verdict |
 |---|---|---|---|
@@ -35,15 +35,15 @@ A feature is one fact about an invoice that a model uses to make a prediction. E
 
 | # | Feature | Business question | How it is built | If blank | Recommendation |
 |---|---|---|---|---|---|
-| 1 | **Price variance %** | Are we charged more than we agreed? | Invoice price against PO price | Never | **Keep.** One of two that decide the result |
+| 1 | **Price variance %** | Are we charged more than we agreed? | Invoice price against PO price | Never | **Keep, and add the overcharge in dollars** (Challenge 1). One of two that decide the result |
 | 2 | **Quantity variance** | Are we billed for goods we have not received? | Billed to date minus received to date on the PO | Never | **Keep.** The other deciding feature |
 | 3 | **Days from PO to invoice** | Did the bill arrive unusually early or late? | Invoice date minus PO date | Never | Optional: no measured gain |
 | 4 | **Days from receipt to invoice** | How long after the latest delivery were we billed? | Invoice date minus latest receipt date | Nothing received yet (136 invoices) | Optional: no measured gain |
 | 5 | **Supplier size** | Do results differ by supplier size? | 1 small, 2 medium, 3 large | Never | **Use for fairness checks,** not for scoring |
-| 6 | **Supplier's past exception rate** | Does this supplier often cause holds? | Share of earlier invoices already held by the invoice date | No earlier invoices (113 invoices) | **Use with care.** Points to small suppliers (see Fairness) |
+| 6 | **Supplier's past exception rate** | Does this supplier often cause holds? | Share of earlier invoices already held by the invoice date | No earlier invoices (113 invoices) | **Do not use for scoring** until holds are split by cause (Challenge 2). Points to small suppliers (see Fairness) |
 | 7 | **Supplier's past invoice count** | How far can we trust that rate? | Number of earlier invoices | Never; 0 means no history | Show beside feature 6, for clerks |
 | 8 | **Invoice amount** | How much money is at stake? | From the invoice | Never | Use to rank work: no measured gain in accuracy |
-| 9 | **Possible duplicate** | Are we about to pay twice? | Same supplier and amount within 60 days, and the PO is billed beyond the order | Never | **Keep as a separate control.** Finds 38 of 40 duplicates, with 2 false alarms |
+| 9 | **Possible duplicate** | Are we about to pay twice? | Same supplier and amount within 60 days, and the PO is billed beyond the order | Never | **Keep as a separate control, and add an invoice number check** (Challenge 3). Finds 38 of 40 duplicates, with 2 false alarms |
 
 All counts are **[Practice data]**. Price and quantity variance alone found all 159 exceptions in a separate check on later training invoices, so the other seven added nothing to the score.
 
@@ -76,6 +76,60 @@ Source systems are typical for Oracle E-Business Suite **[Judgment]**. Confirm t
 
 **Agreeing that a feature matters is not proof that it helps a model.** Of the five "Yes" rows, only price variance and quantity variance improved the score **[Practice data]**. The others help people decide what to do.
 
+## Challenges from an AP manager
+
+> **This is a role-play by the project team, not feedback from a real AP manager.** We tested each challenge on the practice data. The real AP Manager should still review the list.
+
+### Challenge 1: price variance %
+
+**"A percentage doesn't tell me what it costs. You'll have my clerks chasing pennies while real money walks past."**
+
+**Fair.** All figures **[Practice data]**:
+
+- Invoice I04926 is held for being 4.8% over the PO. The overcharge is **$1.68**.
+- Invoice I02423 passes at 0.9% over. The overcharge is **$2,172.50**.
+- The largest 10% of price holds (48 of 475) carry 58% of the overcharge.
+- Overcharges inside the 2% tolerance add up to $53,227 on 857 invoices.
+
+**Change:** keep the percentage, because it matches the tolerance rule. **Add the overcharge in dollars** (price difference x quantity) to rank the work. Report the total passed inside the tolerance each month, so Finance can decide whether 2% needs a dollar limit as well.
+
+### Challenge 2: supplier's past exception rate
+
+**"You're marking suppliers down for our own mistakes. If Receiving posts late, that isn't the supplier's fault."**
+
+**Fair.** More than half of small suppliers' holds (204 of 353) are quantity-received holds. Posting receipts on the day goods arrive could remove up to 201 of the 386 such holds across all suppliers **[Practice data]**. Price holds have the same problem when our PO price is out of date **[Judgment]**.
+
+**Change:** **do not use the rate to score invoices or rank suppliers.** Replace it with separate rates for price holds and quantity holds, and count a hold against a supplier only when AP records the supplier as the cause. That needs a new "who caused it" code, logged with each chase. This costs no accuracy, because the feature added nothing to the score.
+
+### Challenge 3: possible duplicate
+
+**"Your flag points at the wrong invoice. I'd hold the real bill and pay the copy."**
+
+**Fair, and the most serious of the three.** The flag missed 2 of 40 duplicates. Both were on POs delivered in three equal parts, and both times it flagged the supplier's **next genuine delivery** instead **[Practice data]**:
+
+| PO | Duplicate that passed the flag | Genuine delivery flagged instead |
+|---|---|---|
+| PO103491 | I04476, $682.48 | I04725 |
+| PO103323 | I04532, $2,115.82 | I04571 |
+
+The match rules held I04532 for another reason (billed for more than received). I04476 was not held at all.
+
+**Change:**
+
+1. **Add an invoice number check:** same supplier and same digits, ignoring prefixes. I04532 is "INV-65829", a copy of "65829". With this check the flag finds **39 of 40**, with no new false alarms **[Practice data]**.
+2. **Show every invoice on the PO with the same amount,** not only the latest, so the clerk can pick out the copy.
+3. **Compare packing slip numbers** to catch the last one. I04476 has a new invoice number, so only a delivery-level check can find it.
+
+### Result
+
+| Feature | Before | After | Owner | Due |
+|---|---|---|---|---|
+| Price variance % | Keep | Keep, and add the overcharge in dollars | Data Analyst | Before the first real extract |
+| Supplier's past exception rate | Use with care | Not for scoring. Split by cause once causes are logged | AP Manager | With chase logging, week 6 |
+| Possible duplicate | Keep | Keep, and add the invoice number check | Data Analyst | Before the first real extract |
+
+**These changes are proposed. The pipeline has not been changed yet.** None of them changes the gate decision.
+
 ## Left out on purpose
 
 | Field | Reason |
@@ -99,17 +153,59 @@ Source systems are typical for Oracle E-Business Suite **[Judgment]**. Confirm t
 
 # Part 2: Readiness gate
 
+## Gate decision: go back to Phase II
+
+CPMAI expects a project to loop back when the data is not ready. This is a normal result of the gate, not a failure.
+
+| Gate question | Find exceptions | Predict which holds clear | Status |
+|---|---|---|---|
+| **1. Quality issues fixed or accepted?** | No: three issues are still open | No: the same three | **Not met** |
+| **2. Labels available?** | Practice data: yes. Real data: no | No. "Was it chased?" was never recorded, and the stand-in label is wrong on 1 in 4 holds it calls "cleared alone" (87 of 336) **[Practice data]** | **Not met** |
+| **3. Leakage checked?** | Yes, for all nine features | Partly: inputs are limited to hold-day facts, but there is no final feature set to test | **Met on practice data.** Repeat on real data |
+| **4. Personal data handled?** | The practice data has none. Fields to leave out are listed in Part 1 | Same. Chase logs also show which clerk did what | **Not met for real data:** the Data Protection Officer has not approved an extract |
+| **Decision** | **Go back** | **Go back** | **Go back to Phase II** |
+
+### Quality issues: fixed, accepted or open
+
+| Issue | Finding | Status | Who decides |
+|---|---|---|---|
+| Nothing received by the invoice date | 136 invoices **[Practice data]** | **Proposed: accept.** Left blank, because it is a real warning sign | AP Manager |
+| New supplier with no history | 113 invoices **[Practice data]** | **Proposed: accept.** Left blank, with the invoice count beside it | AP Manager |
+| Release reason "Other" | 41% of holds **[Practice data]** | **Proposed: accept for features,** because the field is not used. Still needs fixing for labels | AP Manager |
+| Duplicate invoices | The flag finds 38 of 40 **[Practice data]** | **Proposed: accept** the two misses for practice. An invoice number check would find one; the other needs a delivery-level check | AP Manager |
+| **Bad values pass through the pipeline** | Given a test file with planted errors, it stopped on unknown suppliers. Once those were supplied, it accepted 31 errors without a warning: 10 negative amounts, 15 invoices dated before the PO, 3 future dates and 3 impossible prices **[Practice data]** | **Open.** Run the quality scorecard first, and stop if it fails. The scorecard already catches all 31 | Data Analyst |
+| **Goods never received** | 8 of the 136 invoices, worth $24,864 **[Practice data]** | **Open.** Confirm each supplier credit | Finance Controller |
+| **Unit of measure** | Cannot be tested: the field is missing | **Open.** Add it to the extract | Oracle Lead |
+
+### Loop-back plan
+
+Weeks and months count from sponsor sign-off, as in the [Data Inventory and Labeling Plan](03-data-inventory-and-labeling-plan.md). None of this uses the build budget.
+
+| # | Phase II work to finish | Owner | Due | Done when |
+|---|---|---|---|---|
+| 1 | Payment terms report | Finance Controller | Week 1 | It shows at least $27,000 a year of recoverable discounts. **If not, stop the hold prediction for good** |
+| 2 | Put the quality scorecard in front of the pipeline | Data Analyst | Before the first real extract | The 31 planted errors stop the run, and clean data still passes |
+| 3 | Privacy approval for the extract and chase logs | Data Protection Officer | Before the first real extract | Approved field list, in writing |
+| 4 | First real extract, including unit of measure and entry dates | Oracle Lead | To be agreed | It ties to Oracle's invoice register |
+| 5 | Run the match rules on one month of real invoices | AP Manager | After item 4 | The value of missed exceptions is known. **If it is less than a model would cost, stop exception finding for good** |
+| 6 | Log every chase | AP Manager | Week 6 to about month 14 | 12 months of labels that pass the monthly checks |
+| 7 | Find out whether shipping status can be known on the hold day | Receiving Manager | To be agreed | A yes or no, with the source named |
+
+**Return to this gate** after items 1 to 5 for exception finding, and after all seven for the hold prediction. Items 1 and 5 can end the case early and cheaply, so do them as soon as possible.
+
+## Supporting checks
+
 | Check | Practice data | Evidence | Real data |
 |---|---|---|---|
 | Every input was known on the day | Green | Rates recalculated for all 5,000 invoices with no mismatches. Later receipts and holds are excluded | Yellow: use the date AP entered the invoice, not the date printed on it |
 | The answer is not hidden in the inputs | Green | Shuffling the answers changed none of the nine features | Repeat the test |
-| The pipeline is repeatable | Green | Repeat runs give identical files. The run stops on missing matches or unexpected blanks | Red: needs a scheduled Oracle extract |
+| The pipeline is repeatable and safe | Yellow | Repeat runs give identical files. The run stops on missing matches or unexpected blanks, but not on bad values such as negative amounts | Red: needs a scheduled Oracle extract |
 | The test is fair | Yellow | Learned from 3,946 older invoices and tested on 1,000 later ones, with no shared POs. That test has now been used | A new test needs newer invoices |
 | Suppliers are treated fairly | Yellow | See Fairness below | Red: not tested |
 | Personal data is controlled | Not applicable: there is none | Synthetic data | Red: needs Data Protection Officer approval before any extract |
 | **The model beats the free alternative** | **Red** | Ties with the match rules | Unknown |
 
-**Overall: the preparation method passes, but the case for a model does not.** Technical readiness is not a reason to spend.
+**Overall: the preparation method works on practice data, but the data is not ready and the case for a model is not made.**
 
 ## Fairness
 
@@ -129,35 +225,30 @@ All three came from one resent bill for $682.48 on a PO delivered in three equal
 - **Real invoices are messier.** Freight, tax, wrong units and invoices with no PO are not in this data **[Judgment]**.
 - **Dates are too clean.** Every hold here falls on the invoice date. In Oracle, holds can come days later. When we delayed some holds to imitate this, an earlier version of the script got about 1 in 10 supplier rates wrong. The current version got none wrong **[Practice data]**.
 
-## Conditions to reopen
+## Before training on real data
 
-Either job can reopen on its own.
+Once the loop-back plan is complete:
 
-| Job | Reopen if | Owner |
-|---|---|---|
-| **Find** exceptions | The match rules, run on a month of real invoices, miss enough money to cover the cost of a model | AP Manager |
-| **Predict** which holds clear | The conditions in the [Phase II gate](03-phase-2-data-feasibility.md#conditions-to-reopen-the-model-case) are met, including at least $27,000 a year of recoverable discounts, **and** a new fact such as shipping status is available on the hold day | Finance Controller, Receiving Manager |
+1. **Repeat the supporting checks** on the real extract, including the shuffle test. **Owner:** Data Analyst.
+2. **Include the invoice entry and validation dates,** plus 12 extra months of history for supplier rates. **Owner:** Oracle Lead.
+3. **Agree the pass mark before the test is run,** measured against the match rules or the discount-date sort, not against doing nothing. **Owner:** Executive Sponsor.
 
-If either reopens, complete these before training on real data:
-
-1. **Data Protection Officer approves** the fields in the extract. **Owner:** Project Manager.
-2. **A scheduled extract ties to Oracle's invoice register** for the same dates. **Owner:** Oracle Lead.
-3. **The extract includes the invoice entry and validation dates,** plus 12 extra months of history for supplier rates. **Owner:** Oracle Lead.
-4. **The checks in Part 2 are repeated** on the real extract, including the shuffle test. **Owner:** Data Analyst.
-5. **The pass mark is agreed before the test is run,** measured against the match rules or the discount-date sort, not against doing nothing. **Owner:** Executive Sponsor.
+The [Phase II gate](03-phase-2-data-feasibility.md#conditions-to-reopen-the-model-case) conditions still apply to the hold prediction.
 
 ## Expected concerns
 
 | Stakeholder | Likely concern | Response |
 |---|---|---|
+| Executive Sponsor | "Are we going backward?" | We are finishing work that modeling depends on. Two early checks can end the case before any build money is spent |
 | Executive Sponsor | "99.7% is excellent. Why stop?" | The rules already score 99.7% at no extra cost. Calling every invoice clean scores 82.5% and finds nothing |
 | Finance Controller | "What did this phase give us?" | A tested pipeline, a specific gap in the duplicate check, and a reason not to spend $50,000 **[Estimate]** |
 | AP Manager | "Will this score my suppliers or my clerks?" | No. It scores invoices. Clerk names are left out, and supplier rates are never shown without their count |
 
 ## Sponsor decision
 
-- [ ] **Do not fund the model build, and accept the feature list for any future real-data test (recommended)**
-- [ ] Fund a Phase IV build now
+- [ ] **Go back to Phase II, following the loop-back plan (recommended)**
+- [ ] Go to Phase IV, modeling, now
+- [ ] Stop the project
 - [ ] Other
 
 | Role | Name | Decision | Date |
