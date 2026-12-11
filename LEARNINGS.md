@@ -527,3 +527,32 @@ I added the answer key's cause column as a feature, as if by mistake, and retrai
 | Question | My prediction | Answer | Gap |
 |---|---|---|---|
 | What happens to accuracy when the cause column is added by mistake? | Not predicted | 99.7% to 100% in the test, 82.5% in live use | **The better test score belonged to the worse model** |
+
+**Phase III gate: go back to Phase II** (`pm-artifacts/04-feature-list-and-readiness-gate.md`)
+
+| Gate question | Result |
+|---|---|
+| Quality issues fixed or accepted? | Not met: two still open, four acceptances unsigned |
+| Labels available? | Not met: "was it chased?" was never recorded, and real invoices have no labels yet |
+| Leakage checked? | Met on practice data; repeat on real data |
+| Personal data handled? | Not met for real data: no extract has been approved |
+
+- **Looping back is a normal gate result, but it needs an exit.** Like a failed mock conversion: fix the data and rerun. Each task has an owner and a "done when" test, and two cheap checks can end the case early: the payment terms report, and the match rules run on a month of real invoices.
+- **Technical readiness is not a reason to spend.** The model only tied with the match rules.
+- **Test the pipeline with bad data, not only good data.** It looked finished, but let 37 planted errors through, such as negative amounts and invoices dated before their PO. It now stops and lists them. Fix them in Oracle, not in the script.
+
+*Three challenges from an AP manager (role-play with Claude, tested on practice data)*
+
+| Feature | Challenge | What the data showed | Change |
+|---|---|---|---|
+| Price variance % | "My clerks will chase pennies while real money walks past" | A 4.8% overcharge cost $1.68; a 0.9% one cost $2,172.50 and passed | Added the overcharge in dollars, to rank the work |
+| Supplier's past exception rate | "You're marking suppliers down for our own mistakes" | 204 of 353 small-supplier holds are for goods not yet received, and some may be our late posting | Do not use for scoring until AP logs who caused each hold |
+| Possible duplicate | "I'd hold the real bill and pay the copy" | It missed 2 of 40 duplicates and flagged the next genuine delivery both times | Added an invoice number check: now 39 of 40, with no new false alarms |
+
+- **All three features had passed the technical checks.** The problems appeared only when someone asked, "What would my clerks do with this?" Hold that review before modeling, while a change is still cheap.
+- **"AP agrees it matters" and "it helps the model" are different tests.** A feature can be worth keeping for people even if it adds nothing to the score.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Is the data ready for modeling? | Not predicted | No. Go back to Phase II | Not scored |
+| Would I add a dollar limit to the 2% tolerance, and who approves it? | *Not answered yet* | *Open* | |
