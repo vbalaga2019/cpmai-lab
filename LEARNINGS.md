@@ -605,6 +605,18 @@ New data today: a second batch of 5,000 synthetic invoices, because the Day 4 te
 - **Every option has lock-in, just to different things.** Build ties us to the people who can maintain it, buy to a contract, and prompt to a model version we must retest when it changes. Ask how we would leave before we sign.
 - **Find out whether the gap is a model problem or a data problem.** The resent bill got past the rules, the classifier and the prompt with our policy, because nothing on it says which delivery it is for. A packing slip number would help; a better model would not.
 
+**Build, buy or prompt, next to the rules we already have**
+
+| | Keep the rules | Build our own model | Buy a vendor tool | Prompt an LLM |
+|---|---|---|---|---|
+| Cost | No new software | $50,000 to build, $15,000 a year to run (estimate, borrowed from the hold case) | About $2,000 to $50,000 or more a year, often plus setup (a software seller's range, not confirmed) | About $400 to $700 a year in usage (estimate), plus integration and support |
+| Speed to launch | Already running | Slowest: needs labeled history (judgment) | Contract, integration and supplier setup first (judgment) | Fastest to pilot, once privacy is approved (judgment) |
+| Accuracy on 100 new invoices: caught of 50, wrongly held of 50 | 49 and 0 | 49 and 0 | Not tested | With our policy 49 and 0, without it 50 and 4 |
+| Explainability | Yes, by rule | Strong for a small tree, weaker as models grow | Depends on the product | Gives a reason, but it can be wrong |
+| Data privacy | Stays in Oracle | Can stay in-house | Usually goes to the vendor | Goes to the AI provider |
+| Lock-in | None beyond Oracle | The people who can maintain it | Highest: workflows, history and contract | Low, but retest when the model changes |
+| Verdict | **Keep** | No gain | No case yet | No gain for this job |
+
 **Which type of AI fits which question**
 
 | Type | Output | Accounts payable example |
