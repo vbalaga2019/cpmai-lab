@@ -556,3 +556,28 @@ I added the answer key's cause column as a feature, as if by mistake, and retrai
 |---|---|---|---|
 | Is the data ready for modeling? | Not predicted | No. Go back to Phase II | Not scored |
 | Would I add a dollar limit to the 2% tolerance, and who approves it? | Yes, and the Finance Controller approves it | Agreed. A $250 limit would hold 46 more invoices and put $24,193 of overcharges in front of AP. Passing price holds of $50 or less would release 69 and let $1,729 through, so together AP has 23 fewer holds (practice data) | **Right decision and right approver. I did not name an amount or the extra workload: a $50 limit would add 208 holds, or 23%** |
+
+**Story for the Day 6 LinkedIn post: the better score was the worse model**
+
+| | Test accuracy | Problem invoices missed, of 175 |
+|---|---|---|
+| Honest model | **99.7%** | 1 |
+| Same model, with the answer leaked in | **100%** | 0 |
+| The leaked model on the day an invoice arrives | 82.5% | All 175 |
+
+*What happened*
+
+I trained a small model to spot problem invoices, and it scored 99.7%. Then I added one wrong column on purpose: the cause of the problem, which AP only knows after investigating. The score rose to a perfect 100%. But on the day an invoice arrives, that column is blank. With it blank, the same model caught nothing, and its 82.5% is what you get by calling every invoice clean.
+
+*What the two numbers taught me*
+
+- **The higher score belonged to the worse model.** If I had picked the winner on accuracy alone, I would have picked the one that catches nothing.
+- **The jump was only 0.3 points, so it looked like progress.** Nothing about its size said "stop". The warning was the perfect score, and one column doing all the work.
+- **ERP experience catches this.** I know a resolution code is filled in at the end of the process, not the start. Knowing when each field gets filled in is a skill program managers already have.
+- **The question I will ask every vendor:** "Was every input known on the day of the prediction?"
+
+*Keep these true in the post*
+
+- The data is synthetic, and I caused the leak on purpose. It is a lab exercise, not a client story.
+- The honest 99.7% is not a win either: simple matching rules scored the same.
+- Say "from 99.7% to 100%", not "jumped to near 100%".
