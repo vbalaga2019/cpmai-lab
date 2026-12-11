@@ -340,3 +340,23 @@ The 20-model vendor is a made-up scenario, not a result.
 | Question | My prediction | Answer | Gap |
 |---|---|---|---|
 | A vendor reports the best of 20 models at 75% on the same 116 holds. Next quarter: higher, same or lower? | Lower, because the best of 20 was partly luck | Lower is most likely, though not certain | None |
+
+**Data leakage** (one-off check on the holds from `notebooks/08_feature_test.py`; small groups, so percentages are rough)
+
+- **Leakage is learning from information the model will not have when it must predict.** Like a Q4 forecast with a hidden link to Q4 actuals.
+- **Three ways it happens in ERP data:** fields filled in later (release reason, action recorded), values overwritten later (received quantity, a corrected PO price), and totals that include the future (a full-year supplier hold rate used in March).
+- **Overwritten values are the hardest to spot.** The field is legitimate; only its value comes from the future. Rebuild values as of the hold day.
+- **A train/test split usually will not catch it.** The leaked field is in both parts. Here the early holds rose the same way (63%, 72%, 92%), so the two periods seemed to confirm each other.
+- **Leakage can turn a "stop" into a "fund it".** 89% looks close to the 95% target, but the honest figure is 68%, and live use would fall back to about that.
+- **Ask when each input is filled in and whether it can change later.** The ERP functional lead should sign that list before a model is approved.
+
+| Later holds with under 25% missing | Cleared alone | Rate |
+|---|---|---|
+| Honest: known on the hold day | 17 of 25 | 68% |
+| Leak 1: only action recorded = "No" | 17 of 23 | 74% |
+| Leak 2: also only released within 3 days | 17 of 19 | 89% |
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| What does 68% become if we keep only action recorded = "No"? | 85% | 74% | **Too high: only 2 of the 4 chased holds were logged. With every chase logged it would be 81%** |
+| Would the gain survive in live use? | No, because action recorded is filled in later | No. On the hold day the filter removes nothing | None |
