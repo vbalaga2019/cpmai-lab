@@ -59,6 +59,20 @@ Every reliable option missed the same kind of error: **a bill resent under a new
 
 The missing fact is which delivery the invoice is for. **A better model cannot supply it. A packing slip number on each invoice could.** Owner: AP Manager.
 
+### Until we have packing slip numbers: a check AP can start now
+
+The resent bill is paid, and then the supplier's genuine bill is held because the PO looks overbilled. **That hold is the warning.** If a clerk releases it as a false alarm, we pay twice: $11,779.20 in the case we traced (I02186, then I02220) **[Practice data]**.
+
+Before releasing any quantity hold, the clerk:
+
+1. **Compares every bill on the PO with the deliveries received.** More bills than deliveries means one may be extra.
+2. **Asks the supplier which delivery each bill covers,** with the packing slip number.
+3. **Checks whether the extra bill has been paid.** If not, stop it and release the genuine one. If so, agree in writing with the supplier to credit it or apply the payment to the genuine bill.
+
+- **Owner:** AP Manager. It needs no new software, but it adds clerk time that we have not measured.
+- **Measure:** the share of quantity holds released with the whole PO checked.
+- **Limit:** it works only once the genuine bill arrives and is held. It limits the loss but does not stop the first wrong payment.
+
 ## A gap we found and closed: invoices with no PO
 
 We added freight, per-box billing, missing POs and late receipts to a copy of the 5,000 new invoices. The rules had nothing to compare a no-PO invoice with, so they let it through. The classifier did the same.
