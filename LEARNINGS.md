@@ -280,6 +280,12 @@ No new data today. The dollar figures use the estimates in the go/no-go.
 - **Trust a score only on later data that played no part in choosing the model.** The supplier pattern looked real in the first 270 holds (61% against 51%) and reversed in the later 116 (45% against 52%).
 - **Leaving a field out does not make a model fair.** With supplier size removed, 19 of the 20 suppliers flagged by past hold rate were still small. Check who gets flagged, and whether it is for something they caused.
 
+**Three things I learned from the first model and the gate**
+
+- **The better score can belong to the worse model.** With the answer leaked in, the test score rose from 99.7% to 100%. With that column blank, as on the day an invoice arrives, the model missed all 175 problem invoices. Treat a perfect score as a reason to check, not to celebrate.
+- **Ask "What would my clerks do with this?" before modeling.** Three features passed every technical check, then failed that question: one chased pennies, one blamed suppliers for holds we may have caused, and one flagged the real bill instead of the copy.
+- **"Go back to Phase II" is a decision, not a failure, as long as it has an exit.** Each task has an owner and a "done when" test, and two cheap checks can stop the project early.
+
 **Three things I learned**
 
 - **Model metrics say whether the prediction is right. KPIs say whether the company is better off.** Going from 95% to 99% precision while finding the same 300 holds cuts wrong "can wait" calls from 16 to 3 a month, but adds almost no discount cash. Ask which KPI moves, and by how much.
