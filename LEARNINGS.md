@@ -457,3 +457,16 @@ The 4 weaker features are vendor size, past exception rate, invoice amount and d
 |---|---|---|---|
 | I00106: past exception rate 1.0, price and quantity variance 0. Is it an exception, and what should I ask about the 1.0? | No. Ask how many earlier invoices it is based on | Clean, and the 1.0 was based on 1 invoice | None |
 | Does the new count make the score on later invoices better, worse or the same? | About the same, because price and quantity variance already decide it | Exactly the same, and those two features alone found all 159 | None |
+
+**Leakage check on the supplier's past exception rate** (`notebooks/05_prepare.py`)
+
+- **The rate already used only earlier invoices.** A second calculation matched on all 5,000, and changing future holds did not move any earlier rate.
+- **The leaky version looks more sensible, which is why it is a trap.** One rate for the whole period gives supplier V056 a steady 22%, but nobody could have known that on its first invoice. It also counts the invoice's own hold.
+- **A normal score does not prove there is no leak.** Used alone, the leaky rate ranked a real exception above a clean invoice 62% of the time, against 52% for the correct one (50% is a coin flip). Combined with other background features, the difference disappeared. Check how each feature is built.
+- **Count a hold from the date it was placed, not the invoice date.** The two dates are always the same in our data, but in Oracle a hold can come days later. The script now uses the hold date.
+- **Passing on clean practice data is not enough.** With 456 holds delayed by 1 to 14 days in a temporary copy, the old script got 517 of 5,000 rates wrong and the new one got none wrong. Real data needs its own test cycle, like a mock conversion.
+- **Still open for a real extract:** use the date AP entered the invoice as the prediction date, and count only invoices Oracle has already validated.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Is the past exception rate calculated only from data before each invoice date? | Not predicted (I suspected a leak) | Yes, but it assumed holds are placed on the invoice date | **Right to check: the logic was correct here and would have failed on real hold dates** |
