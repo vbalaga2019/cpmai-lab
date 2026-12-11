@@ -798,3 +798,27 @@ Same model and setup. The only change was adding AP's three match rules, worded 
 - **The policy cannot fix missing data.** I04725 was flagged both times, because nothing on the bills shows which delivery each one is for.
 - **Do not lead with 98%.** Paying all 50 without looking would score 90%. Report problems caught and good invoices held up.
 - **This sample could not show the policy changing a decision.** In the batches that had assumed 1%, no invoice was more than 1% over the PO price. In the earlier 100-invoice test, the policy cut false alarms from 4 to 0.
+
+**Four ways to find an exception, side by side** (practice data)
+
+| | Match rules | Logistic regression v0.1 | Decision tree v0.1 | LLM (Claude Opus 5.5, with AP's policy) |
+|---|---|---|---|---|
+| Caught, same 50 invoices | 5 of 5 | 3 of 5 | 5 of 5 | 5 of 5 |
+| Wrongly flagged, same 50 invoices | 1 of 45 | 1 of 45 | 1 of 45 | 1 of 45 |
+| Caught, all 1,000 test invoices | 192 of 192 | 139 of 192 | 192 of 192 | Not run |
+| Wrongly flagged, all 1,000 test invoices | 1 of 808 | 1 of 808 | 1 of 808 | Not run |
+| Time per invoice (measured) | Under 1 millisecond | Under 1 millisecond | Under 1 millisecond | About 2.2 seconds one at a time, 0.6 in batches of 10 |
+| Cost at 60,000 invoices a year (estimate) | No new software | $50,000 to build, then $15,000 a year | $50,000 to build, then $15,000 a year | About $400 to $700 a year in usage one at a time, $150 to $215 in batches of 10. Integration and support are extra and not estimated |
+| Explainability | **Strong:** names the rule that was broken, and AP approved the limit | **Weaker:** points add up to a likelihood, so no single reason | **Strong:** a short chain of yes/no questions, but it learned its limits from examples | **Medium:** gives a plain-English reason, but the reason can be wrong |
+
+How to read it:
+
+- **Time** is the decision only, on one laptop. It leaves out preparing the facts, which every option needs. The LLM time includes the trip to the AI provider.
+- **Model cost** is borrowed from the hold-prediction case, not quoted for this job. Almost all of it is people, not computing.
+- **LLM usage cost** scales up the 100-invoice test (one at a time) and the 50-invoice test (batches of 10). The low end uses list prices for the tokens we measured, and the high end is what the tool reported.
+
+What it tells me:
+
+- **The rules are never beaten on any row.** The tree and the LLM only tie with them on accuracy.
+- **Speed does not decide this.** Even at 2.2 seconds each, a year of invoices is about 37 hours of unattended processing.
+- **The cheapest usage bill is not the cheapest option.** The LLM costs little to run, but it still needs integration, support and privacy approval.
