@@ -9,7 +9,7 @@
 
 **How to read the labels**
 
-- **[Practice data]**: counted from our synthetic data (5,000 invoices and 903 holds, January 2025 to February 2026).
+- **[Practice data]**: counted from our synthetic data (5,000 invoices dated January 2025 to March 2026, and 903 holds placed January 2025 to February 2026).
 - **[Estimate]**: an assumption, not measured. Confirm with the named owner before relying on it.
 - **[Judgment]**: a typical ERP pattern, to be confirmed with the people who do the work.
 
