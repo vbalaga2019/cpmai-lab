@@ -723,3 +723,21 @@ I04725 is the same pattern, with three deliveries of 76 units.
 - **A better model will not fix this.** On July 2 nothing on the resent bill looked wrong: quantity, price and invoice number all passed. A packing slip number on each bill probably would fix it.
 - **The wrong hold is the alarm for the wrong payment.** If the clerk releases I02220 without looking at the whole PO, we pay $11,779.20 twice.
 - **Show the clerk every bill on the PO,** not just the one on hold.
+
+**What the clerk does next: I02220 is on hold and the supplier is calling**
+
+1. **Compare every bill on the PO with the deliveries received.** Three bills for two deliveries means one is extra, so release nothing yet.
+2. **Ask the supplier which delivery each bill covers,** with the packing slip number. The count shows there is an extra bill, but not which one.
+3. **Check whether the resent bill (I02186) has been paid:**
+
+| I02186 is | What to do |
+|---|---|
+| Not yet paid | Stop it, then release I02220 |
+| Already paid | Do not simply release I02220. Agree in writing with the supplier to credit I02186 or apply that payment to I02220 |
+
+- **The tool raises the flag, but the procedure saves the money.** Budget for a checklist, a screen showing every bill on the PO, and a rule that no quantity hold is released without this check.
+- **KPI to propose:** the share of quantity holds released with the whole PO checked.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| What should the clerk check before releasing I02220? | Every bill on the PO against the deliveries received | Right: it shows three bills for two deliveries | **Right check. It does not show which bill is the extra one, or whether that one has been paid** |
