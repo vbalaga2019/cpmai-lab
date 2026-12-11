@@ -274,6 +274,12 @@ I labeled 50 random invoices by hand. Claude labeled the same 50 by the written 
 
 No new data today. The dollar figures use the estimates in the go/no-go.
 
+**Three things to remember from Phase III**
+
+- **Ask of every input: was it known on the day of the prediction?** Two fields filled in after the hold lifted the best group from 68% to 89%, close to the 95% target. A train/test split did not catch it, and live use would fall back to about 68%.
+- **Trust a score only on later data that played no part in choosing the model.** The supplier pattern looked real in the first 270 holds (61% against 51%) and reversed in the later 116 (45% against 52%).
+- **Leaving a field out does not make a model fair.** With supplier size removed, 19 of the 20 suppliers flagged by past hold rate were still small. Check who gets flagged, and whether it is for something they caused.
+
 **Three things I learned**
 
 - **Model metrics say whether the prediction is right. KPIs say whether the company is better off.** Going from 95% to 99% precision while finding the same 300 holds cuts wrong "can wait" calls from 16 to 3 a month, but adds almost no discount cash. Ask which KPI moves, and by how much.
