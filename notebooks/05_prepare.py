@@ -38,7 +38,7 @@ def load_raw():
     orders = pd.read_csv(DATA / "purchase_orders.csv", parse_dates=["po_date"]).drop(columns="vendor_id")
     vendors = pd.read_csv(DATA / "vendors.csv")[["vendor_id", "vendor_size"]]
     answers = pd.read_csv(DATA / "answer_key.csv")     # used ONLY to build the target
-    held = pd.read_csv(DATA / "hold_history.csv")["invoice_id"]
+    holds = pd.read_csv(DATA / "hold_history.csv", parse_dates=["hold_date"])
     receipts = pd.concat([pd.read_csv(DATA / name, parse_dates=["receipt_date"])
                           for name in ["goods_receipts.csv", "late_receipts.csv"]])
 
@@ -49,7 +49,10 @@ def load_raw():
           .sort_values(["invoice_date", "invoice_id"]).reset_index(drop=True))
     if df.isna().any().any():
         raise ValueError("Raw data has blanks, or invoices with no PO, vendor or answer. Fix before preparing.")
-    df["was_held"] = df["invoice_id"].isin(held)
+    # Date each invoice first went on hold; blank if it never did
+    df["hold_date"] = df["invoice_id"].map(holds.groupby("invoice_id")["hold_date"].min())
+    if (df["hold_date"] < df["invoice_date"]).any():
+        raise ValueError("Some holds are dated before their invoice. Fix before preparing.")
     df[TARGET] = (df["true_cause"] != "clean").astype(int)
     return df, receipts
 
@@ -86,19 +89,27 @@ def add_features(df, receipts):
     df["vendor_size"] = df["vendor_size"].map({"Small": 1, "Medium": 2, "Large": 3})
 
     # 6. VENDOR'S PAST EXCEPTION RATE: does this supplier often cause trouble?
-    #    Share of the supplier's EARLIER invoices that went on hold (0.15 = 15%). It uses holds, which
-    #    AP can see on the day, not the answer key. Same-day invoices are left out.
+    #    Share of the supplier's EARLIER invoices that had gone on hold by now (0.15 = 15%).
+    #    "By now" means the HOLD date is before this invoice date. A January invoice held in
+    #    February must not count against the supplier in January: nobody knew yet.
+    #    It uses holds, which AP can see, not the answer key. Same-day invoices and holds are left out.
     #    BLANK means no history yet, which is not the same as a perfect record.
-    daily = df.groupby(["vendor_id", "invoice_date"])["was_held"].agg(["sum", "count"])
-    earlier = daily.groupby("vendor_id").cumsum() - daily
-    history = pd.DataFrame({
-        "vendor_past_exception_rate": (earlier["sum"] / earlier["count"]).round(4),
-        # 7. VENDOR'S PAST INVOICE COUNT: how much should we trust that rate?
-        #    Number of earlier invoices behind it. A 100% rate on 1 invoice is weak evidence;
-        #    on 50 invoices it would be strong. 0 means a new supplier.
-        "vendor_past_invoice_count": earlier["count"],
-    })
-    df = df.merge(history.reset_index(), on=["vendor_id", "invoice_date"], validate="many_to_one")
+    #
+    # 7. VENDOR'S PAST INVOICE COUNT: how much should we trust that rate?
+    #    Number of earlier invoices behind it. A 100% rate on 1 invoice is weak evidence;
+    #    on 50 invoices it would be strong. 0 means a new supplier.
+    def count_before(column):
+        """For each invoice, count the supplier's dates in this column that fall before its invoice date."""
+        counts = pd.Series(0, index=df.index)
+        for _, rows in df.groupby("vendor_id"):
+            dates = rows[column].dropna().sort_values()
+            counts[rows.index] = dates.searchsorted(rows["invoice_date"], side="left")   # left = strictly before
+        return counts
+
+    df["vendor_past_invoice_count"] = count_before("invoice_date")
+    past_holds = count_before("hold_date")
+    # Dividing 0 by 0 gives a blank, which is what we want for a new supplier
+    df["vendor_past_exception_rate"] = (past_holds / df["vendor_past_invoice_count"]).round(4)
 
     # 8. INVOICE AMOUNT: how much money is at stake? Already in the raw data, in dollars.
 
