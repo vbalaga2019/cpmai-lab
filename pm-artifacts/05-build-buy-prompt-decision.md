@@ -69,6 +69,26 @@ We repeated the prompt test on 50 invoices drawn at random from our original tes
 
 **Before buying anything, check what Oracle already does.** Oracle's documentation describes holds when billed price or quantity exceeds a set tolerance **[Public source 2]**. That page covers Oracle Cloud, so the Oracle Lead should confirm what our version does and which settings are on.
 
+### The four methods we tested, side by side
+
+"Build" could mean either of two models, so this table shows them separately. "Buy" is left out because we did not test a product.
+
+| | Match rules (today) | Build: logistic regression | Build: decision tree | Prompt, with AP's policy |
+|---|---|---|---|---|
+| **Exceptions caught,** same 50 invoices **[Practice data]** | 5 of 5 | 3 of 5 | 5 of 5 | 5 of 5 |
+| **Clean invoices wrongly held,** same 50 **[Practice data]** | 1 of 45 | 1 of 45 | 1 of 45 | 1 of 45 |
+| **Exceptions caught,** 1,000 test invoices **[Practice data]** | 192 of 192 | 139 of 192 | 192 of 192 | Not run |
+| **Clean invoices wrongly held,** 1,000 test invoices **[Practice data]** | 1 of 808 | 1 of 808 | 1 of 808 | Not run |
+| **Time per invoice** **[Practice data]** | Under 1 millisecond | Under 1 millisecond | Under 1 millisecond | About 2.2 seconds one at a time, 0.6 in batches of 10 |
+| **Cost at 60,000 invoices a year** **[Estimate]** | No new software | $50,000 to build, then $15,000 a year | $50,000 to build, then $15,000 a year | $400 to $700 a year in usage one at a time, $150 to $215 in batches of 10, plus integration and support (not estimated) |
+| **Can AP explain a hold?** **[Judgment]** | **Strong:** names the rule that was broken | **Weaker:** many facts add up to a likelihood | **Strong:** a few yes/no questions, with limits learned from examples | **Medium:** gives a reason, but the reason can be wrong |
+
+- **No method beats the rules on any row.** The decision tree and the prompt only tie with them on accuracy.
+- **Logistic regression is the weaker build.** It missed 53 of 192 exceptions, all of them quantity shortages.
+- **Speed does not decide this.** At 2.2 seconds each, a year of invoices is about 37 hours of unattended processing.
+
+Times cover the decision only, not preparing the facts, which every method needs.
+
 ## The gap that remains
 
 Every reliable option missed the same kind of error: **a bill resent under a new invoice number, for the same amount as an expected part-delivery.** The price, quantity and totals all look right.
@@ -140,4 +160,4 @@ All counts are **[Practice data]**, but we chose how much mess to add (5% of inv
 2. [Oracle: Invoice Tolerances](https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/invoice-tolerances.html)
 3. [Anthropic: Pricing](https://platform.claude.com/docs/en/about-claude/pricing). Claude Opus 5.5 costs $4 per million input tokens and $20 per million output tokens. The low end of our usage range applies those prices to the tokens we measured. The high end is the cost our test tool reported.
 
-**Evidence:** `notebooks/11_new_test_batch.py`, `12_classifier.py`, `13_llm_comparison.py` and `14_messy_invoices.py`. Claude's 200 answers are in `data/new_batch/llm_answers.csv`. For the second check, `07_llm_compare.py` prints the 50 invoices, and Claude's answers are in `data/test50_llm_answers.csv` (no policy) and `data/test50_llm_answers_policy.csv` (with policy).
+**Evidence:** `notebooks/11_new_test_batch.py`, `12_classifier.py`, `13_llm_comparison.py` and `14_messy_invoices.py`. The 1,000-invoice scores are from `06_model_v01.py`. Claude's 200 answers are in `data/new_batch/llm_answers.csv`. For the second check, `07_llm_compare.py` prints the 50 invoices, and Claude's answers are in `data/test50_llm_answers.csv` (no policy) and `data/test50_llm_answers_policy.csv` (with policy).
