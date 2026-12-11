@@ -544,6 +544,7 @@ I added the answer key's cause column as a feature, as if by mistake, and retrai
 | Personal data handled? | Not met for real data: no extract has been approved |
 
 - **Looping back is a normal gate result, but it needs an exit.** Like a failed mock conversion: fix the data and rerun. Each task has an owner and a "done when" test, and two cheap checks can end the case early: the payment terms report, and the match rules run on a month of real invoices.
+- **A gate can give two answers if each scope is clear.** The real project goes back to Phase II. Practice modeling on synthetic data is a go, because I accepted four known gaps for practice only. Always say both halves together.
 - **Technical readiness is not a reason to spend.** The model only tied with the match rules.
 - **Test the pipeline with bad data, not only good data.** It looked finished, but let 37 planted errors through, such as negative amounts and invoices dated before their PO. It now stops and lists them. Fix them in Oracle, not in the script.
 

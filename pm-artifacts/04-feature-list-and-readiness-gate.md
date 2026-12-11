@@ -15,10 +15,12 @@
 
 ## Decisions requested
 
-1. **Go back to Phase II. Do not go to modeling.** Keep the $50,000 build budget **[Estimate]** unspent. The [loop-back plan](#loop-back-plan) says what must be true to return, and when to stop for good.
+1. **Real project: go back to Phase II. Do not go to modeling.** Keep the $50,000 build budget **[Estimate]** unspent. The [loop-back plan](#loop-back-plan) says what must be true to return, and when to stop for good.
 2. **Accept the feature list below** as the starting specification for a real extract.
 
-**Why:** the data is not ready. Labels for the hold prediction do not exist yet, some quality issues are still open, and nothing has been tested on real invoices. Where the practice data was good enough to try a small model, it added nothing to the match rules AP already has.
+**Already decided by the Project Manager: go for practice modeling,** on synthetic data only, to learn the Phase IV method. It uses none of the build budget, and its scores are not evidence for funding. See [Practice modeling](#practice-modeling-go-with-conditions).
+
+**Why the real project goes back:** the data is not ready. Labels for the hold prediction do not exist yet, some quality issues are still open, and nothing has been tested on real invoices. Where the practice data was good enough to try a small model, it added nothing to the match rules AP already has.
 
 | Job for AI | Best result on later invoices or holds | What it had to beat | Verdict |
 |---|---|---|---|
@@ -171,7 +173,14 @@ None of these changes the gate decision.
 
 # Part 2: Readiness gate
 
-## Gate decision: go back to Phase II
+## Gate decision
+
+| Scope | Decision | Decided by |
+|---|---|---|
+| **Real project** and its $50,000 build **[Estimate]** | **Go back to Phase II** | Recommended. Awaiting the Executive Sponsor |
+| **Practice modeling** on synthetic data | **Go, with conditions** | Project Manager, 2026-12-11 |
+
+### Real project: go back to Phase II
 
 CPMAI expects a project to loop back when the data is not ready. This is a normal result of the gate, not a failure.
 
@@ -194,6 +203,29 @@ CPMAI expects a project to loop back when the data is not ready. This is a norma
 | Bad values in the raw data | An earlier version let 37 planted errors through: 10 negative amounts, 15 invoices dated before the PO, 3 future dates, 3 impossible prices and 6 wrong totals **[Practice data]** | **Fixed.** The pipeline now stops and lists them, and clean data still passes | Data Analyst |
 | **Goods never received** | 8 of the 136 invoices, worth $24,864 **[Practice data]** | **Open.** Confirm each supplier credit | Finance Controller |
 | **Unit of measure** | Cannot be tested: the field is missing | **Open.** Add it to the extract | Oracle Lead |
+
+### Practice modeling: go, with conditions
+
+The four gate questions are met for practice only: known quality gaps are accepted below, the labels exist for finding exceptions, leakage is checked, and there is no personal data.
+
+**Gaps accepted by the Project Manager on 2026-12-11, for practice only**
+
+| # | Gap | What it means for the results |
+|---|---|---|
+| 1 | Units of measure cannot be tested | Errors such as boxes billed as eaches will not show up |
+| 2 | 8 invoices, worth $24,864, have no goods receipt **[Practice data]** | They stay in the data as exceptions |
+| 3 | One duplicate, I04476, cannot be caught with the fields we have | Any model that catches it should be checked for leakage |
+| 4 | The practice data was built around the match rules | Scores will look better than they would on real invoices |
+
+**Conditions**
+
+1. **Synthetic data only.** No real extract until the loop-back plan allows it.
+2. **Exception finding only.** The hold prediction has no reliable labels.
+3. **Compare every model with the match rules,** not only with doing nothing.
+4. **Choose models on training data.** The later-date test has already been used, so a new final score needs newly generated invoices.
+5. **Do not use practice scores to ask for funding.**
+
+These acceptances do not carry over. The real project must close or accept each gap again, with the owners named above.
 
 ### Loop-back plan
 
@@ -223,7 +255,7 @@ Weeks and months count from sponsor sign-off, as in the [Data Inventory and Labe
 | Personal data is controlled | Not applicable: there is none | Synthetic data | Red: needs Data Protection Officer approval before any extract |
 | **The model beats the free alternative** | **Red** | Ties with the match rules | Unknown |
 
-**Overall: the preparation method works on practice data, but the data is not ready and the case for a model is not made.**
+**Overall: the preparation method works on practice data, so practice modeling can go ahead. For the real project, the data is not ready and the case for a model is not made.**
 
 ## Fairness
 
@@ -263,6 +295,8 @@ The [Phase II gate](03-phase-2-data-feasibility.md#conditions-to-reopen-the-mode
 | AP Manager | "Will this score my suppliers or my clerks?" | No. It scores invoices. Clerk names are left out, and supplier rates are never shown without their count |
 
 ## Sponsor decision
+
+For the real project. Practice modeling does not need sponsor approval, because it uses no budget and no real data.
 
 - [ ] **Go back to Phase II, following the loop-back plan (recommended)**
 - [ ] Go to Phase IV, modeling, now
