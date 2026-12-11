@@ -778,3 +778,23 @@ How it was run: not pasted by hand as planned. Each batch went to a fresh Claude
 - **Claude guessed the price limit, and the guess moved.** With no policy given, it assumed about 2% in three batches and about 1% in the other two. No invoice here fell where that mattered, but the same price gap could pass in one batch and fail in the next.
 - **A tied score can hide a control problem.** The rules use a limit someone approved. If we use an LLM, the policy goes in the prompt.
 - **Five exceptions are too few to rank the options.** Next time, check how many exceptions a sample is likely to hold before choosing its size.
+
+**Same 50 invoices again, this time with AP's policy in the prompt**
+
+Same model and setup. The only change was adding AP's three match rules, worded as in `notebooks/13_llm_comparison.py`. The answers are in `data/test50_llm_answers_policy.csv`.
+
+| Scored against the answer key | Facts only | With AP's policy |
+|---|---|---|
+| Exceptions caught, of 5 | 5 | 5 |
+| Clean invoices wrongly flagged, of 45 | 1 | 1 |
+| Overall accuracy | 98% | 98% |
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| With AP's policy added, will the score change, or only the reasons? | Only the reasons | Only the reasons. All 50 answers were the same | None |
+
+- **The policy replaced guesses with an approved limit.** Without it, every batch assumed its own price tolerance. With it, none did, and the warnings that answers could change under another policy were gone.
+- **Same score, better control.** Each decision can now be checked against a limit AP approved. Someone in AP has to own that policy and keep it current.
+- **The policy cannot fix missing data.** I04725 was flagged both times, because nothing on the bills shows which delivery each one is for.
+- **Do not lead with 98%.** Paying all 50 without looking would score 90%. Report problems caught and good invoices held up.
+- **This sample could not show the policy changing a decision.** In the batches that had assumed 1%, no invoice was more than 1% over the PO price. In the earlier 100-invoice test, the policy cut false alarms from 4 to 0.

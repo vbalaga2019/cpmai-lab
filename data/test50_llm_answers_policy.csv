@@ -1,0 +1,51 @@
+case,invoice_id,batch,answer,reason,model
+1,I02624,1,OK,"Price is 0.39% above PO, 5 units billed against 5 received, and there are no earlier invoices.",claude-opus-5-5
+2,I03671,1,OK,"Price is 0.58% below PO, and 44 units billed in total (29 + 15) match 44 received. The invoice number and amount differ from the earlier invoice.",claude-opus-5-5
+3,I03683,1,OK,"Price is 0.68% below PO, 18 units billed against 18 received, and there are no earlier invoices.",claude-opus-5-5
+4,I03271,1,OK,"Price matches PO, 17 units billed against 17 received, and there are no earlier invoices.",claude-opus-5-5
+5,I02032,1,OK,"Price is 0.43% below PO, 5 units billed against 5 received, and there are no earlier invoices.",claude-opus-5-5
+6,I03376,1,OK,"Price is 0.90% below PO, 7 units billed against 7 received, and there are no earlier invoices.",claude-opus-5-5
+7,I03136,1,OK,"Price is 0.77% above PO, and 20 units billed in total match 20 received. The amount repeats, but the total doesn't exceed the 20 ordered, so this is a normal part-delivery.",claude-opus-5-5
+8,I02576,1,EXCEPTION,"Price of $5.86 is 8.12% above the PO price of $5.42, over the 2% limit.",claude-opus-5-5
+9,I04282,1,OK,"Price matches PO, 7 units billed against 7 received, and there are no earlier invoices.",claude-opus-5-5
+10,I00600,1,OK,"Price is 1.22% below PO, 1400 units billed against 1400 received (part-delivery of 2800 ordered), and there are no earlier invoices.",claude-opus-5-5
+11,I04013,2,EXCEPTION,"The unit price of $21.28 is about 10.4% above the PO price of $19.27, over the 2% limit.",claude-opus-5-5
+12,I00319,2,OK,"The price is about 1.4% above the PO, and the 4 units billed match the 4 received.",claude-opus-5-5
+13,I03185,2,OK,"The price is about 0.4% below the PO, and the 1892 units billed match the 1892 received.",claude-opus-5-5
+14,I04871,2,OK,"The price is about 1.0% below the PO, and the 75 units billed match the 75 received.",claude-opus-5-5
+15,I04725,2,EXCEPTION,"Total billed is 304 units against 228 received and 228 ordered, and the repeated $682.48 amount points to a duplicate.",claude-opus-5-5
+16,I04560,2,OK,"The price matches the PO, and the 312 units billed match the 312 received.",claude-opus-5-5
+17,I01306,2,OK,"The price is about 1.1% above the PO, and the 17 units billed match the 17 received.",claude-opus-5-5
+18,I04464,2,OK,"The price is about 1.5% below the PO, and the 8 units billed match the 8 received.",claude-opus-5-5
+19,I03780,2,EXCEPTION,"Total billed is 32 units (17 + 9 + 6), but only 26 have been received.",claude-opus-5-5
+20,I01492,2,OK,"The price matches the PO, and the 1400 units billed match the 1400 received.",claude-opus-5-5
+21,I02751,3,OK,"Price is 1.2% over PO, 22 units billed against 22 received, and the equal-amount earlier invoice is a normal part-delivery (22 of 33 ordered).",claude-opus-5-5
+22,I00777,3,OK,"Price is 0.2% over PO, 27 units billed against 27 received, no earlier invoices.",claude-opus-5-5
+23,I01756,3,OK,"Price is 0.1% over PO, 274 units billed against 274 received, no earlier invoices.",claude-opus-5-5
+24,I02655,3,OK,"Price matches PO, 17 units billed against 17 received, no earlier invoices.",claude-opus-5-5
+25,I00965,3,OK,"Price matches PO, and this third part-delivery brings billing to 2400 units against 2400 received and ordered, with different invoice numbers.",claude-opus-5-5
+26,I01076,3,OK,"Price is 0.6% under PO, 11000 units billed against 11000 received, no earlier invoices.",claude-opus-5-5
+27,I00464,3,OK,"Price matches PO, 2 units billed against 2 received, no earlier invoices.",claude-opus-5-5
+28,I04924,3,OK,"Price is 0.6% over PO, 68 units billed against 68 received and ordered, and the invoice numbers differ (65139 and 65129), so the equal amount is a normal part-delivery.",claude-opus-5-5
+29,I04582,3,OK,"Price is 1.1% under PO, 1727 units billed against 2669 received, no earlier invoices.",claude-opus-5-5
+30,I04768,3,OK,"Price is 0.6% over PO, 27 units billed against 27 received, no earlier invoices.",claude-opus-5-5
+31,I01616,4,EXCEPTION,420 units billed but only 225 received.,claude-opus-5-5
+32,I00622,4,OK,"Price matches the PO, and the 24 units billed equal the 24 received.",claude-opus-5-5
+33,I03107,4,EXCEPTION,"Invoice number 15339 has the same digits as the earlier INV15339, and total billed (2,880) exceeds the 1,920 units ordered and received.",claude-opus-5-5
+34,I02499,4,OK,"Price matches the PO, and the 3,300 units billed equal the 3,300 received.",claude-opus-5-5
+35,I01748,4,OK,"Price is 1.28% above the PO, within the 2% tolerance, and the 7 units billed equal the 7 received.",claude-opus-5-5
+36,I00890,4,OK,"Price is 1.12% above the PO, and this is a normal part-delivery with 22 units billed in total against 22 received.",claude-opus-5-5
+37,I03430,4,OK,"Price is 0.67% below the PO, and the 3 units billed equal the 3 received.",claude-opus-5-5
+38,I02925,4,OK,"Price matches the PO, and the 770 units billed equal the 770 received.",claude-opus-5-5
+39,I04567,4,OK,"Price matches the PO, and this is the third of three equal part-deliveries, with 108 units billed in total against 108 received and ordered.",claude-opus-5-5
+40,I00240,4,OK,"Price matches the PO, and the 906 units billed equal the 906 received.",claude-opus-5-5
+41,I01537,5,OK,"Price is 0.9% above PO (within 2%), 780 billed against 780 received, no earlier invoices.",claude-opus-5-5
+42,I00430,5,OK,"Price matches PO, 9 billed against 9 received, no earlier invoices.",claude-opus-5-5
+43,I01438,5,OK,"Price matches PO, cumulative 39 billed (21 + 11 + 7) against 39 received, no matching invoice number.",claude-opus-5-5
+44,I04878,5,OK,"Price is 0.7% above PO, cumulative 1910 billed against 1910 received; the equal amount is a normal part-delivery within the ordered quantity.",claude-opus-5-5
+45,I01406,5,OK,"Price is 0.3% below PO, 660 billed against 660 received, no earlier invoices.",claude-opus-5-5
+46,I01293,5,OK,"Price matches PO, 7 billed against 7 received (part-delivery of 21 ordered), no earlier invoices.",claude-opus-5-5
+47,I04674,5,OK,"Price is 0.8% above PO, cumulative 410 billed against 410 received; the equal amount is a normal part-delivery within the ordered quantity.",claude-opus-5-5
+48,I03009,5,OK,"Price matches PO, 10 billed against 10 received, no earlier invoices.",claude-opus-5-5
+49,I02179,5,OK,"Price matches PO, 1070 billed against 1070 received, no earlier invoices.",claude-opus-5-5
+50,I04173,5,OK,"Price is 0.1% above PO, 15 billed against 15 received, no earlier invoices.",claude-opus-5-5
