@@ -828,3 +828,14 @@ What it tells me:
 - **If we do not give an LLM our limit, it picks one.** Claude assumed about 1% in some batches and about 2% in others, and the score never showed it. Before any pilot, I would ask who owns the policy in the prompt and who approves changes to it.
 - **Count the problems in a test, not just the invoices.** Fifty invoices sounded like a fair test, but only 5 were exceptions, so one miss would have moved the catch rate by 20 points. Agree how many real exceptions a test needs before running it.
 - **"Build a model" is not one option.** On the same 1,000 invoices, the decision tree caught all 192 exceptions and logistic regression missed 53. Ask which model is being proposed, what it misses, and whether it beats the rules we already have.
+
+**What I took from writing the build, buy, prompt or rules memo** (`pm-artifacts/05-build-buy-prompt-memo.md`)
+
+| Trade-off score, of 30 | Rules only | Prompt LLM | Build ML | Buy AP tool |
+|---|---|---|---|---|
+| Six criteria, 1 to 5 each (judgment) | **29** | 20 | 17 | 13, with two scores as placeholders |
+
+- **Test the matrix before trusting the total.** Scores are opinions, so ask whether different weights would change the winner. Here they would not among the options we tested: the rules tie or win on every line.
+- **Mark what we did not test.** "Buy" got a 3 for accuracy and explainability because we do not know, not because it is average. An unmarked guess looks like evidence.
+- **Say in advance what would change the decision.** For build, it is the rules missing about $32,000 a year that a model would catch (estimate: $50,000 spread over three years, plus $15,000 a year to run). A number agreed now is harder to argue with later.
+- **"No AI" still needs an action list.** Keeping the rules leaves two gaps to close: send invoices with no PO to a person, and check every bill on the PO before releasing a quantity hold.
