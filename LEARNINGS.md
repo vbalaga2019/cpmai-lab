@@ -610,6 +610,21 @@ New data today: a second batch of 5,000 synthetic invoices, because the Day 4 te
 
 Invoice triage is classification. Unusual is not the same as wrong: a large valid order looks odd, and a price 3% over the PO looks normal.
 
+**Scorecard or checklist?**
+
+Logistic regression is a scorecard: each fact adds or subtracts points, and the total becomes a likelihood. A decision tree is a checklist: a short chain of yes/no questions.
+
+| The decision looks like | Start with |
+|---|---|
+| A written policy with clear limits | The rules themselves, with no model |
+| Clear limits that nobody has written down | A small tree, then have the policy owner confirm what it found |
+| Many weak clues and a need to rank | A scorecard |
+
+- **A small tree is easier to explain to an auditor.** "The price was 5.2% over, and the limit is 2.31%" can be checked against the PO. "Several factors added up to 87%" means accepting the weights too.
+- **Easy to explain is not the same as justified.** "Why 2.31% when policy says 2%?" has a weak answer: the model inferred it. The match rules are easier still to defend, because someone approved the 2%.
+- **Our data fitted the checklist.** On the original invoices the scorecard missed 152 exceptions and the tree missed 1, probably because AP's policy is itself a checklist.
+- **Likely to clear is not the same as safe to ignore.** Rank holds on likelihood and money at stake.
+
 **Results on the same 100 new invoices (practice data)**
 
 | Option | Exceptions caught, of 50 | Clean invoices wrongly held, of 50 |
@@ -629,3 +644,4 @@ One invoice separates 49 from 50, so this does not show that any option is bette
 | Claude with no policy, on 50 exceptions and 50 clean invoices | Catches 35, wrongly holds 15 | Catches 50, wrongly holds 4 | **Too pessimistic on both. I underestimated how much it could work out from the facts alone** |
 | Claude with the policy | Catches 48, wrongly holds 2 | Catches 49, wrongly holds 0 | Off by 1 and 2. Right that the policy would cut the false alarms |
 | Build, buy, prompt or keep the rules? | Keep the rules | Keep the rules. The remaining gap is a missing packing slip number, which no model can supply | None |
+| Scorecard or checklist, to rank 900 holds a month on a dozen weak clues? | Scorecard, because it weighs many weak clues and ranks them | Scorecard. A tree three questions deep gives at most eight groups, so over 100 holds would tie in a typical group. It still needs labels we do not have | None |
