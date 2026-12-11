@@ -599,6 +599,12 @@ New data today: a second batch of 5,000 synthetic invoices, because the Day 4 te
 - **The written policy made the prompt work.** Without it, Claude wrongly held 4 of 50 clean invoices, one over a $6.72 difference. With it, none. Writing the policy down is program work, not AI work.
 - **Ask why a model was right, not just how often.** Claude with no policy caught all 50 exceptions, but held one resent $11,779 bill only because of a price gap within tolerance. It never noticed the duplicate.
 
+**Three things I learned from comparing build, buy and prompt**
+
+- **When accuracy ties, decide on cost, control and risk.** The classifier and the prompt with our policy both matched the rules at 49 of 50, so the score could not pick a winner. The free option with an approved limit wins.
+- **Every option has lock-in, just to different things.** Build ties us to the people who can maintain it, buy to a contract, and prompt to a model version we must retest when it changes. Ask how we would leave before we sign.
+- **Find out whether the gap is a model problem or a data problem.** The resent bill got past the rules, the classifier and the prompt with our policy, because nothing on it says which delivery it is for. A packing slip number would help; a better model would not.
+
 **Which type of AI fits which question**
 
 | Type | Output | Accounts payable example |
