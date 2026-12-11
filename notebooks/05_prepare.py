@@ -1,7 +1,7 @@
 """
 Phase III: data preparation pipeline (synthetic data).
 
-Reads the raw data, builds one row per invoice with 9 features, splits the rows
+Reads the raw data, stops if it holds impossible values, builds one row per invoice with 10 features, splits the rows
 80/20 into train and test in two ways, and saves both pairs to data/prepared/:
     train.csv, test.csv                   random split, for learning
     train_by_date.csv, test_by_date.csv   newest POs as the test, for any score a sponsor sees
@@ -20,13 +20,15 @@ from sklearn.model_selection import train_test_split
 SEED = 42                    # fixes the shuffle, so everyone gets the same split
 TEST_SHARE = 0.20            # share of invoices held back for the final test
 DUPLICATE_WINDOW_DAYS = 60   # how far back to look for the same bill (as in 03_rules_benchmark.py)
+PRICE_LIMIT = 5              # a price this many times the PO price is a keying slip (as in 04_data_quality.py)
+AMOUNT_TOLERANCE = 0.01      # amount may differ from quantity x price by 1%, for rounding
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 OUT = DATA / "prepared"
 
 # Reference columns: for tracing a row back to the ERP, NOT for the model to learn from
 REFERENCE = ["invoice_id", "po_number", "vendor_id", "invoice_date"]
-FEATURES = ["price_variance_pct", "quantity_variance", "days_po_to_invoice", "days_receipt_to_invoice",
+FEATURES = ["price_variance_pct", "price_variance_usd", "quantity_variance", "days_po_to_invoice", "days_receipt_to_invoice",
             "vendor_size", "vendor_past_exception_rate", "vendor_past_invoice_count",
             "invoice_amount", "possible_duplicate"]
 TARGET = "is_exception"      # the answer the model must learn to predict
@@ -49,6 +51,7 @@ def load_raw():
           .sort_values(["invoice_date", "invoice_id"]).reset_index(drop=True))
     if df.isna().any().any():
         raise ValueError("Raw data has blanks, or invoices with no PO, vendor or answer. Fix before preparing.")
+    stop_on_bad_values(df)
     # Date each invoice first went on hold; blank if it never did
     df["hold_date"] = df["invoice_id"].map(holds.groupby("invoice_id")["hold_date"].min())
     if (df["hold_date"] < df["invoice_date"]).any():
@@ -57,8 +60,24 @@ def load_raw():
     return df, receipts
 
 
+def stop_on_bad_values(df):
+    """Stop if any invoice holds a value that cannot be true. Fix these at the source, never here."""
+    expected = df["invoice_quantity"] * df["invoice_unit_price"]
+    problems = {
+        "amount is zero or negative": df["invoice_amount"] <= 0,
+        "invoice dated before its PO": df["invoice_date"] < df["po_date"],
+        "invoice dated in the future": df["invoice_date"] > pd.Timestamp.today(),
+        f"price {PRICE_LIMIT}x the PO price or more": df["invoice_unit_price"] >= PRICE_LIMIT * df["po_unit_price"],
+        "amount is not quantity x price": (df["invoice_amount"] - expected).abs() > AMOUNT_TOLERANCE * expected.abs(),
+    }
+    found = [f"   {name}: {bad.sum()} (first: {df.loc[bad, 'invoice_id'].iloc[0]})"
+             for name, bad in problems.items() if bad.any()]
+    if found:
+        raise SystemExit("STOP: fix these invoices at the source, then run again\n" + "\n".join(found))
+
+
 def add_features(df, receipts):
-    """Add the 9 features, one business question at a time."""
+    """Add the 10 features, one business question at a time."""
     # Receipts AP could see on the invoice date. Later ones are the future: using them is leakage
     seen = df[["invoice_id", "po_number", "invoice_date"]].merge(receipts, on="po_number")
     seen = seen[seen["receipt_date"] <= seen["invoice_date"]].groupby("invoice_id")
@@ -69,6 +88,10 @@ def add_features(df, receipts):
     # 1. PRICE VARIANCE %: is the supplier charging more than we agreed?
     #    +5 means 5% above the PO price, negative means below. Over 2% breaks the AP tolerance.
     df["price_variance_pct"] = ((df["invoice_unit_price"] / df["po_unit_price"] - 1) * 100).round(4)
+
+    #    Same gap IN DOLLARS: what does it cost us? Price difference x quantity. AP uses it to work the
+    #    biggest overcharges first: 5% over can be $2, and 1% over can be $2,000.
+    df["price_variance_usd"] = ((df["invoice_unit_price"] - df["po_unit_price"]) * df["invoice_quantity"]).round(2)
 
     # 2. QUANTITY VARIANCE: are we being billed for goods we have not received?
     #    Units invoiced minus units received, as running totals on the PO, because one PO can have
@@ -114,11 +137,16 @@ def add_features(df, receipts):
     # 8. INVOICE AMOUNT: how much money is at stake? Already in the raw data, in dollars.
 
     # 9. POSSIBLE DUPLICATE: are we about to pay the same bill twice? 1 = yes, 0 = no.
-    #    Same supplier and amount within 60 days AND the PO is now billed beyond what was ordered.
-    #    The second test matters: equal part-deliveries repeat the amount but never exceed the order.
+    #    Flag if EITHER test is true:
+    #    a) Same supplier and amount within 60 days AND the PO is now billed beyond what was ordered.
+    #       The PO test matters: equal part-deliveries repeat the amount but never exceed the order.
+    #    b) Same supplier and same digits in the invoice number: "INV-65829" is a copy of "65829".
     last_same = df.groupby(["vendor_id", "invoice_amount"])["invoice_date"].shift()
     seen_recently = (df["invoice_date"] - last_same).dt.days <= DUPLICATE_WINDOW_DAYS
-    df["possible_duplicate"] = (seen_recently & (billed_to_date > df["po_quantity"])).astype(int)
+    same_amount = seen_recently & (billed_to_date > df["po_quantity"])
+    digits = df["invoice_number"].str.replace(r"\D", "", regex=True).str.lstrip("0")
+    same_number = df.assign(digits=digits).duplicated(["vendor_id", "digits"]) & (digits != "")
+    df["possible_duplicate"] = (same_amount | same_number).astype(int)
 
     return df[REFERENCE + FEATURES + [TARGET]]
 
