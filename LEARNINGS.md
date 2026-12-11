@@ -429,3 +429,9 @@ The 4 weaker features are vendor size, past exception rate, invoice amount and d
 |---|---|---|---|
 | Of 1,000 test invoices, how many share a PO with an invoice in train? | 200 | 299 (30%) | **Too low: 18% is the share of POs, not of invoices** |
 | Does that make the test score look better, worse or the same as in real use? | Better, because the model has seen related invoices | About the same here; the differences are small enough to be chance | **Right risk, but it did not show up: related invoices do not share the answer in this data. Real data probably would** |
+
+**Date-based split added to the pipeline** (`train_by_date.csv` and `test_by_date.csv`, next to the seed 42 files)
+
+- **It answers the sponsor's real question: "If we had switched this on in November, how would it have done?"** The model learns from 3,946 invoices up to November 7, 2025 and is tested on 1,000 from November 10 onward. No PO is in both files.
+- **Be ready to explain missing rows.** 54 invoices are in neither file: older POs billed after the test began. Training on them would use the future; testing on them would split a PO.
+- **Choose models on part of the training data, then score the winner once on the date-based test.**

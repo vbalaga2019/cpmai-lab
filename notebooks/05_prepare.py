@@ -2,8 +2,10 @@
 Phase III: data preparation pipeline (synthetic data).
 
 Reads the raw data, builds one row per invoice with 8 features, splits the rows
-80/20 into train and test, and saves both to data/prepared/.
-Same raw data in, same files out: the split uses a fixed seed.
+80/20 into train and test in two ways, and saves both pairs to data/prepared/:
+    train.csv, test.csv                   random split, for learning
+    train_by_date.csv, test_by_date.csv   newest POs as the test, for any score a sponsor sees
+Same raw data in, same files out: the random split uses a fixed seed.
 
 Golden rule: every feature uses only what AP knew on the invoice date.
 Run after 01_generate_data.py and 02_generate_holds.py:
@@ -111,23 +113,50 @@ def check(prepared, expected_rows):
     assert (prepared["days_receipt_to_invoice"].dropna() >= 0).all(), "A future receipt leaked in"
 
 
+def split_by_date(prepared):
+    """Learn from the past, test on the future, as in live use. Returns train, test, start date."""
+    # Date each PO by its first invoice, so all invoices on a PO stay together
+    po_start = prepared.groupby("po_number")["invoice_date"].transform("min")
+    test_start = po_start.quantile(1 - TEST_SHARE, interpolation="higher")
+    test = prepared[po_start >= test_start]
+    # Older POs can still be billed after the test starts. Those invoices go in neither file:
+    # in train they would teach the model from the future, in test they would split a PO
+    train = prepared[(po_start < test_start) & (prepared["invoice_date"] < test_start)]
+
+    assert train["invoice_date"].max() < test["invoice_date"].min(), "Train overlaps the test period"
+    assert not test["po_number"].isin(train["po_number"]).any(), "A PO is in both train and test"
+    return train, test, test_start
+
+
+def save(parts):
+    """Save each part and print its size and exception rate."""
+    OUT.mkdir(exist_ok=True)
+    for name, part in parts.items():
+        part.sort_values("invoice_id").to_csv(OUT / f"{name}.csv", index=False)
+        print(f"   {name}: {len(part):,} invoices, {part[TARGET].mean():.1%} exceptions")
+
+
 def main():
     raw, receipts = load_raw()
     prepared = add_features(raw, receipts)
     check(prepared, len(raw))
 
-    # Random split. Invoices from one PO, or from later dates, can land on either side
+    # Split 1, random. Invoices from one PO, or from later dates, can land on either side
+    print("Random split")
     train, test = train_test_split(prepared, test_size=TEST_SHARE, random_state=SEED)
-    OUT.mkdir(exist_ok=True)
-    for name, part in {"train": train, "test": test}.items():
-        part.sort_values("invoice_id").to_csv(OUT / f"{name}.csv", index=False)
-        print(f"{name}: {len(part):,} invoices, {part[TARGET].mean():.1%} exceptions, saved to data/prepared/{name}.csv")
+    save({"train": train, "test": test})
+    shared = test["po_number"].isin(train["po_number"])
+    print(f"   Test invoices whose PO also appears in train: {shared.sum()} of {len(test):,} ({shared.mean():.0%})")
+
+    # Split 2, by date
+    train, test, test_start = split_by_date(prepared)
+    print(f"\nDate split, test starts {test_start:%Y-%m-%d}")
+    save({"train_by_date": train, "test_by_date": test})
+    print(f"   Left out (older PO, billed after the test starts): {len(prepared) - len(train) - len(test)}")
 
     blanks = prepared[FEATURES].isna().sum()
     print("\nBlank on purpose:")
     print(blanks[blanks > 0].to_string())
-    shared = test["po_number"].isin(train["po_number"])
-    print(f"\nTest invoices whose PO also appears in train: {shared.sum()} of {len(test):,} ({shared.mean():.0%})")
 
 
 if __name__ == "__main__":
