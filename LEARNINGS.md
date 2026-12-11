@@ -760,5 +760,21 @@ Written before any answers came in. The 50 are a random draw from the v0.1 test 
 
 | Question | My prediction | Answer | Gap |
 |---|---|---|---|
-| How many of about 9 exceptions will Claude catch? | 8 | Pending | Pending |
-| How many of about 41 clean invoices will it wrongly hold? | 2 | Pending | Pending |
+| How many of about 9 exceptions will Claude catch? | 8 | 5 of 5 | **I expected one miss and there were none. The estimate of 9 was too high for this draw, so 8 was never possible** |
+| How many of about 41 clean invoices will it wrongly hold? | 2 | 1 of 45 | Off by one |
+
+**Result: Claude tied with the rules, but made up its own price tolerance**
+
+How it was run: not pasted by hand as planned. Each batch went to a fresh Claude Opus 5.5 through the Claude Code command line, in an empty folder with tools off. The prompt was "For each invoice, answer EXCEPTION or OK with a one-line reason." The answers are in `data/test50_llm_answers.csv`.
+
+| On the same 50 invoices | Exceptions caught, of 5 | Clean invoices wrongly flagged, of 45 |
+|---|---|---|
+| Claude, facts only | 5 | 1 |
+| Day 2 rules | 5 | 1 |
+| Decision tree v0.1 | 5 | 1 |
+| Logistic regression v0.1 | 3 | 1 |
+
+- **All four wrongly flagged the same invoice,** I04725 ($682.48). It is a genuine bill that looks overbilled because an earlier bill was resent. Check the whole PO before releasing it.
+- **Claude guessed the price limit, and the guess moved.** With no policy given, it assumed about 2% in three batches and about 1% in the other two. No invoice here fell where that mattered, but the same price gap could pass in one batch and fail in the next.
+- **A tied score can hide a control problem.** The rules use a limit someone approved. If we use an LLM, the policy goes in the prompt.
+- **Five exceptions are too few to rank the options.** Next time, check how many exceptions a sample is likely to hold before choosing its size.

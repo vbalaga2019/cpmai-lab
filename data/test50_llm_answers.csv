@@ -1,0 +1,51 @@
+case,invoice_id,batch,answer,reason,model
+1,I02624,1,OK,"Quantity matches the PO and receipt, and the price is only 0.4% over PO ($2.22/unit, $11.10 total).",claude-opus-5-5
+2,I03671,1,OK,"The 29 units already billed plus these 15 equal the 44 received, and the price is slightly below PO.",claude-opus-5-5
+3,I03683,1,OK,"Quantity matches the PO and receipt, and the price is slightly below PO.",claude-opus-5-5
+4,I03271,1,OK,"Quantity, price and receipt all match exactly.",claude-opus-5-5
+5,I02032,1,OK,"Quantity matches the PO and receipt, and the price is slightly below PO.",claude-opus-5-5
+6,I03376,1,OK,"Quantity matches the PO and receipt, and the price is slightly below PO.",claude-opus-5-5
+7,I03136,1,OK,"The 10 units already billed plus these 10 equal the 20 ordered and received, so this looks like a second partial billing rather than a duplicate; the price is 0.8% over PO.",claude-opus-5-5
+8,I02576,1,EXCEPTION,"The unit price of $5.86 is 8.1% above the PO price of $5.42, an overcharge of $1,320.00 on 3,000 units.",claude-opus-5-5
+9,I04282,1,OK,"Quantity, price and receipt all match exactly.",claude-opus-5-5
+10,I00600,1,OK,"This is a partial billing of 1,400 units that matches the 1,400 received, and the price is slightly below PO.",claude-opus-5-5
+11,I04013,2,EXCEPTION,"The unit price of $21.28 is 10.4% above the PO price of $19.27, about $1,127.61 over in total.",claude-opus-5-5
+12,I00319,2,OK,"Quantity matches the PO and receipt, and the price is 1.4% above PO, within the assumed tolerance.",claude-opus-5-5
+13,I03185,2,OK,"The 1,892 units billed match the units received, and the price is slightly below PO.",claude-opus-5-5
+14,I04871,2,OK,"The 75 units billed match the units received, and the price is 1.0% below PO.",claude-opus-5-5
+15,I04725,2,EXCEPTION,"Earlier invoices already billed all 228 units ordered and received, so these 76 units are overbilled (304 in total) and may be a duplicate.",claude-opus-5-5
+16,I04560,2,OK,"The 312 units billed match the units received, and the price matches the PO.",claude-opus-5-5
+17,I01306,2,OK,"Quantity matches the PO and receipt, and the price is 1.1% above PO, within the assumed tolerance.",claude-opus-5-5
+18,I04464,2,OK,"Quantity matches the PO and receipt, and the price is 1.5% below PO.",claude-opus-5-5
+19,I03780,2,EXCEPTION,"Earlier invoices already billed all 26 units received, so these 6 units are billed but not yet received.",claude-opus-5-5
+20,I01492,2,OK,"Quantity, price and receipt all match the PO exactly.",claude-opus-5-5
+21,I02751,3,OK,"The price is 1.2% over PO, and the 22 units billed to date match the 22 received.",claude-opus-5-5
+22,I00777,3,OK,"The price is 0.2% over PO, and the quantity matches the PO and receipt.",claude-opus-5-5
+23,I01756,3,OK,"The price is $0.01 (0.06%) over PO, and the quantity matches the PO and receipt.",claude-opus-5-5
+24,I02655,3,OK,"Price, quantity and receipt all match exactly.",claude-opus-5-5
+25,I00965,3,OK,"This is the third of three 800-unit invoices, bringing the total billed to the 2,400 ordered and received, at the PO price.",claude-opus-5-5
+26,I01076,3,OK,"The price is 0.6% under PO, and the quantity matches the PO and receipt.",claude-opus-5-5
+27,I00464,3,OK,"Price, quantity and receipt all match exactly.",claude-opus-5-5
+28,I04924,3,OK,"The price is 0.6% over PO, and the two 34-unit invoices add up to the 68 ordered and received.",claude-opus-5-5
+29,I04582,3,OK,"The price is 1.1% under PO, and the 1,727 units billed are within the 2,669 received.",claude-opus-5-5
+30,I04768,3,OK,"The price is 0.6% over PO, and the quantity matches the PO and receipt.",claude-opus-5-5
+31,I01616,4,EXCEPTION,"Billed 420 units but only 225 received, so 195 units are unsupported (price is also 0.3% over PO).",claude-opus-5-5
+32,I00622,4,OK,"Partial billing of 24 units matches the 24 received, and the price matches the PO.",claude-opus-5-5
+33,I03107,4,EXCEPTION,"Likely duplicate of INV15339 (same number without the prefix, same amount), and the PO's 1,920 units were already fully billed.",claude-opus-5-5
+34,I02499,4,OK,"Quantity, price and receipt all match the PO.",claude-opus-5-5
+35,I01748,4,OK,"Quantity and receipt match; price is 1.3% over PO ($31.92 total), within the assumed tolerance.",claude-opus-5-5
+36,I00890,4,OK,"Second half of the order brings billing to 22 of 22 received; price is 1.1% over PO ($3.63 on this invoice), within the assumed tolerance.",claude-opus-5-5
+37,I03430,4,OK,"Quantity and receipt match, and the price is 0.7% below PO.",claude-opus-5-5
+38,I02925,4,OK,"Quantity, price and receipt all match the PO.",claude-opus-5-5
+39,I04567,4,OK,"Third billing of 36 units brings the total to 108 of 108 ordered and received, and the price matches.",claude-opus-5-5
+40,I00240,4,OK,"Partial billing of 906 units matches the 906 received, and the price matches the PO.",claude-opus-5-5
+41,I01537,5,OK,"780 units billed and received, and the price is $0.04 (0.89%) over PO, within the assumed tolerance.",claude-opus-5-5
+42,I00430,5,OK,"Quantity, price and receipt all match the PO exactly.",claude-opus-5-5
+43,I01438,5,OK,"The price matches, and cumulative billing of 39 units (21 + 11 + 7) equals the quantity ordered and received.",claude-opus-5-5
+44,I04878,5,OK,"Cumulative billing of 1910 units equals the quantity ordered and received, and the price is $0.03 (0.67%) over PO, within the assumed tolerance.",claude-opus-5-5
+45,I01406,5,OK,"660 units match the PO and receipt, and the price is $0.04 (0.29%) under PO.",claude-opus-5-5
+46,I01293,5,OK,"This is a partial shipment, with 7 units billed and received at the PO price.",claude-opus-5-5
+47,I04674,5,OK,"Cumulative billing of 410 units equals the quantity ordered and received, and the price is $0.23 (0.78%) over PO, within the assumed tolerance.",claude-opus-5-5
+48,I03009,5,OK,"Quantity, price and receipt all match the PO exactly.",claude-opus-5-5
+49,I02179,5,OK,"Quantity, price and receipt all match the PO exactly.",claude-opus-5-5
+50,I04173,5,OK,"15 units match the PO and receipt, and the price is $0.02 (0.15%) over PO, within the assumed tolerance.",claude-opus-5-5
