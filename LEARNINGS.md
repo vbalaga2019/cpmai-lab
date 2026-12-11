@@ -588,3 +588,44 @@ I trained a small model to spot problem invoices, and it scored 99.7%. Then I ad
 - The data is synthetic, and I caused the leak on purpose. It is a lab exercise, not a client story.
 - The honest 99.7% is not a win either: simple matching rules scored the same.
 - Say "from 99.7% to 100%", not "jumped to near 100%".
+
+## Day 5
+
+New data today: a second batch of 5,000 synthetic invoices, because the Day 4 test had already been used.
+
+**Three things I learned from building the first model two ways**
+
+- **If you can write the rule down, don't pay a model to guess it.** The classifier gave the same answer as the match rules on all 5,000 new invoices. It set the price limit at 2.31% instead of our 2%, because it can only infer the policy from examples.
+- **The written policy made the prompt work.** Without it, Claude wrongly held 4 of 50 clean invoices, one over a $6.72 difference. With it, none. Writing the policy down is program work, not AI work.
+- **Ask why a model was right, not just how often.** Claude with no policy caught all 50 exceptions, but held one resent $11,779 bill only because of a price gap within tolerance. It never noticed the duplicate.
+
+**Which type of AI fits which question**
+
+| Type | Output | Accounts payable example |
+|---|---|---|
+| Classification | A category | Hold or pay this invoice. Route a hold to Receiving, Procurement or AP |
+| Regression | A number | Next month's invoice volume |
+| Clustering | Groups, with no labels | Suppliers that behave alike |
+| Anomaly detection | "Unlike the rest" | A supplier whose billing pattern suddenly changes |
+
+Invoice triage is classification. Unusual is not the same as wrong: a large valid order looks odd, and a price 3% over the PO looks normal.
+
+**Results on the same 100 new invoices (practice data)**
+
+| Option | Exceptions caught, of 50 | Clean invoices wrongly held, of 50 |
+|---|---|---|
+| Match rules | 49 | 0 |
+| Classifier v0.1 | 49 | 0 |
+| Claude, with policy | 49 | 0 |
+| Claude, no policy | 50 | 4 |
+
+One invoice separates 49 from 50, so this does not show that any option is better at catching exceptions.
+
+**My predictions**
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Does the classifier beat the match rules on new invoices? | Tie | Tie. Both missed 1 of 900 exceptions, with 1 false alarm | None |
+| Claude with no policy, on 50 exceptions and 50 clean invoices | Catches 35, wrongly holds 15 | Catches 50, wrongly holds 4 | **Too pessimistic on both. I underestimated how much it could work out from the facts alone** |
+| Claude with the policy | Catches 48, wrongly holds 2 | Catches 49, wrongly holds 0 | Off by 1 and 2. Right that the policy would cut the false alarms |
+| Build, buy, prompt or keep the rules? | Keep the rules | Keep the rules. The remaining gap is a missing packing slip number, which no model can supply | None |

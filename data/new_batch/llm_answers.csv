@@ -1,0 +1,201 @@
+invoice_id,prompt,seconds,decision,reason,list_price_usd,tokens_in,tokens_out,models
+I00375,A no policy,3.5,PAY,Cumulative 3790 units billed match PO and receipts; price below PO; total correct.,0.0114333,1080,129,claude-haiku-5-5 claude-opus-5-5
+I00375,B with policy,2.4,PAY,"Price within 2%, billed 3790 equals received 3790, no duplicate; normal part-delivery.",0.011248000000000001,1277,52,claude-opus-5-5
+I01590,A no policy,2.5,PAY,Quantity matches PO and receipt; price slightly below PO; total correct; no prior invoices.,0.009532500000000001,1050,50,claude-haiku-5-5 claude-opus-5-5
+I01590,B with policy,2.4,PAY,"Price within 2%, billed units equal received units, no earlier invoices on PO.",0.0109885,1247,44,claude-haiku-5-5 claude-opus-5-5
+I03117,A no policy,4.3,HOLD,"Unit price $1012.06 exceeds PO price $1007.05; $20.04 total overcharge, no tolerance stated.",0.013197300000000002,1053,232,claude-haiku-5-5 claude-opus-5-5
+I03117,B with policy,2.2,PAY,"Price within 2% (0.5%), billed 4 equals received 4, no earlier invoices.",0.0111133,1250,49,claude-haiku-5-5 claude-opus-5-5
+I01458,A no policy,2.4,HOLD,Likely duplicate: INV68050 already billed all 520 units ordered and received; price also exceeds PO.,0.009715999999999999,1078,55,claude-opus-5-5
+I01458,B with policy,2.2,HOLD,Repeats INV68050 amount; 1040 units billed versus 520 ordered and received.,0.011172,1275,49,claude-opus-5-5
+I00706,A no policy,2.3,HOLD,Likely duplicate of invoice 62656; PO's 29 units already fully invoiced.,0.009796,1103,49,claude-opus-5-5
+I00706,B with policy,2.2,HOLD,Duplicate of invoice 62656; total billed 41 units exceeds 29 received and ordered.,0.011432,1300,52,claude-opus-5-5
+I03199,A no policy,2.1,HOLD,Invoiced 230 units but only 189 received; 41 units billed without receipt.,0.009328,1052,46,claude-opus-5-5
+I03199,B with policy,2.2,HOLD,Billed 230 units exceeds 189 units received on the PO.,0.010784,1249,40,claude-opus-5-5
+I04481,A no policy,2.3,HOLD,Cumulative billed 7200 units exceeds 5553 received; 1647 units invoiced but not received.,0.0098887,1084,54,claude-haiku-5-5 claude-opus-5-5
+I04481,B with policy,2.1,HOLD,Total billed 7200 units exceeds 5553 units received so far.,0.01106,1281,41,claude-opus-5-5
+I02458,A no policy,2.8,PAY,"Quantity, price and total match PO and goods received; no earlier invoices on PO.",0.0106454,1054,104,claude-haiku-5-5 claude-opus-5-5
+I02458,B with policy,2.1,PAY,"Price matches PO, billed units equal received units, and no earlier invoices exist.",0.011021399999999999,1251,44,claude-haiku-5-5 claude-opus-5-5
+I00924,A no policy,2.2,HOLD,"Unit price $20.06 exceeds PO price $17.86 by 12.3%, overbilling $44.00 total.",0.009693000000000002,1050,58,claude-haiku-5-5 claude-opus-5-5
+I00924,B with policy,2.3,HOLD,"Invoice unit price $20.06 exceeds PO price $17.86 by about 12.3%, above 2% tolerance.",0.011309000000000001,1247,60,claude-haiku-5-5 claude-opus-5-5
+I04029,A no policy,2.2,HOLD,Invoice unit price $30.06 exceeds PO price $26.97 by about 11.5%; quantities match.,0.00952,1051,56,claude-opus-5-5
+I04029,B with policy,2.3,HOLD,"Invoice unit price $30.06 exceeds PO price $26.97 by about 11.5%, over 2% tolerance.",0.011176,1248,60,claude-opus-5-5
+I03180,A no policy,2.3,HOLD,Unit price $14.63 exceeds PO price $13.20 by 10.8%; quantity matches goods received.,0.009512000000000001,1050,56,claude-opus-5-5
+I03180,B with policy,2.3,HOLD,"Invoice unit price $14.63 exceeds PO price $13.20 by about 10.8%, above 2% tolerance.",0.011168,1247,60,claude-opus-5-5
+I03159,A no policy,2.2,HOLD,Invoiced 20 units but only 15 received; 5 units billed without receipt.,0.0094616,1051,46,claude-haiku-5-5 claude-opus-5-5
+I03159,B with policy,2.2,HOLD,Billed 20 units but only 15 received; price within 2% tolerance.,0.0109776,1248,43,claude-haiku-5-5 claude-opus-5-5
+I04472,A no policy,2.1,PAY,"Quantity, price and total match PO and goods received; no earlier invoices.",0.009248,1052,42,claude-opus-5-5
+I04472,B with policy,2.2,PAY,"Price matches PO, 7 units billed and received, no earlier invoices.",0.0109657,1249,42,claude-haiku-5-5 claude-opus-5-5
+I03367,A no policy,2.3,HOLD,"Cumulative billed 1200 units exceeds 800 received; possible duplicate of invoice 43840, same date and amount.",0.010024,1104,60,claude-opus-5-5
+I03367,B with policy,2.2,HOLD,Total billed 1200 units exceeds 800 units received on PO102678.,0.011260000000000001,1301,43,claude-opus-5-5
+I00044,A no policy,2.3,PAY,Quantity matches PO and receipt; total correct; unit price below PO; no prior invoices.,0.009387999999999999,1052,49,claude-opus-5-5
+I00044,B with policy,2.3,PAY,"Price within 2% (1.46% lower), 220 billed equals 220 received, no earlier invoices.",0.011024,1249,52,claude-opus-5-5
+I03851,A no policy,2.4,HOLD,Unit price $432.09 exceeds PO price $391.38 by about 10.4%; overbilled $162.84.,0.00954,1051,57,claude-opus-5-5
+I03851,B with policy,2.3,HOLD,"Invoice unit price $432.09 exceeds PO price $391.38 by about 10.4%, over 2% tolerance.",0.011176,1248,60,claude-opus-5-5
+I00207,A no policy,2.4,PAY,"Quantity, price and total match PO and goods received; no earlier invoices.",0.009232,1050,42,claude-opus-5-5
+I00207,B with policy,2.2,PAY,"Price matches PO, 14 units billed equal 14 received, no earlier invoices.",0.010888,1247,46,claude-opus-5-5
+I02252,A no policy,3.0,PAY,"Price matches PO, quantity matches goods received, total is correct, no earlier invoices.",0.011270800000000001,1053,133,claude-haiku-5-5 claude-opus-5-5
+I02252,B with policy,2.3,PAY,"Price matches PO, billed units equal received units, and no earlier invoices exist.",0.010872,1250,44,claude-opus-5-5
+I01397,A no policy,2.3,HOLD,Unit price $51.38 exceeds PO price $45.59 by about 12.7%; quantity matches receipt.,0.0096725,1050,57,claude-haiku-5-5 claude-opus-5-5
+I01397,B with policy,2.5,HOLD,"Invoice unit price $51.38 exceeds PO price $45.59 by about 12.7%, over 2% tolerance.",0.0113085,1247,60,claude-haiku-5-5 claude-opus-5-5
+I01330,A no policy,2.0,HOLD,Billed 3380 units but only 2473 received; 907 units not yet received.,0.009453999999999999,1055,44,claude-haiku-5-5 claude-opus-5-5
+I01330,B with policy,2.1,HOLD,Billed 3380 units exceeds 2473 units received on the PO.,0.01099,1252,42,claude-haiku-5-5 claude-opus-5-5
+I02415,A no policy,2.4,PAY,Price matches PO; cumulative 250 units invoiced equals 250 ordered and received.,0.009576,1078,48,claude-opus-5-5
+I02415,B with policy,2.3,PAY,"Price matches, 250 billed equals 250 received, invoice numbers differ; normal part-delivery.",0.011232,1275,52,claude-opus-5-5
+I00230,A no policy,2.3,PAY,"Quantity, price, and receipt match PO; total correct; no earlier invoices.",0.009300000000000001,1051,45,claude-opus-5-5
+I00230,B with policy,2.1,PAY,"Price matches PO, 610 units billed equals 610 received, no earlier invoices.",0.0110371,1248,46,claude-haiku-5-5 claude-opus-5-5
+I00285,A no policy,2.3,HOLD,Invoice bills 26 units but only 19 received; 7 units ($104.86) unsupported.,0.0095444,1049,51,claude-haiku-5-5 claude-opus-5-5
+I00285,B with policy,2.1,HOLD,Billed 26 units but only 19 received on PO100293.,0.010860400000000001,1246,38,claude-haiku-5-5 claude-opus-5-5
+I01775,A no policy,2.1,HOLD,Likely duplicate of INV25787; PO's 31 units already fully invoiced on 2025-05-13.,0.009708,1077,55,claude-opus-5-5
+I01775,B with policy,2.1,HOLD,Duplicate of INV25787; 62 units billed against 31 ordered and received.,0.011104,1274,46,claude-opus-5-5
+I00013,A no policy,2.3,PAY,"Quantity, price and total match PO and goods received; no earlier invoices.",0.009413999999999999,1055,42,claude-haiku-5-5 claude-opus-5-5
+I00013,B with policy,2.1,PAY,"Price matches PO, billed units equal received units, and no earlier invoices exist.",0.01103,1252,44,claude-haiku-5-5 claude-opus-5-5
+I03130,A no policy,2.2,HOLD,Invoice unit price $7.84 exceeds PO price $7.56; overcharge of $921.20 needs review.,0.009713999999999999,1055,57,claude-haiku-5-5 claude-opus-5-5
+I03130,B with policy,2.3,HOLD,"Invoice unit price $7.84 exceeds PO price $7.56 by 3.7%, above 2% tolerance.",0.011329,1252,59,claude-haiku-5-5 claude-opus-5-5
+I02186,A no policy,4.1,HOLD,"Unit price $16.36 exceeds PO price $16.17; $136.80 overcharge, no approved variance shown.",0.0130281,1078,209,claude-haiku-5-5 claude-opus-5-5
+I02186,B with policy,2.4,PAY,"Price within 2% (1.18%); 1440 billed equals 1440 received; normal part-delivery, not duplicate.",0.011352000000000001,1275,58,claude-opus-5-5
+I04502,A no policy,2.2,PAY,Price matches PO; cumulative 4800 units equals ordered and received; total correct.,0.009584,1084,46,claude-opus-5-5
+I04502,B with policy,2.4,PAY,"Price matches PO, 4800 billed equals 4800 received, no duplicate number or amount.",0.011219999999999999,1281,49,claude-opus-5-5
+I01053,A no policy,2.3,HOLD,Unit price $18.67 exceeds PO price $16.81 by about 11%; quantity matches receipt.,0.0095,1051,55,claude-opus-5-5
+I01053,B with policy,2.2,HOLD,"Invoice unit price $18.67 exceeds PO price $16.81 by about 11%, above 2% tolerance.",0.011136,1248,58,claude-opus-5-5
+I04334,A no policy,2.2,PAY,"Quantity, price and total match PO and goods received; no prior invoices.",0.00922,1051,41,claude-opus-5-5
+I04334,B with policy,2.3,PAY,"Price matches PO, 300 units billed equals 300 received, no earlier invoices.",0.010896,1248,46,claude-opus-5-5
+I02866,A no policy,2.3,HOLD,"Unit price $21.25 exceeds PO price $19.41; overbilled $2,281.60 despite matching quantities.",0.009596,1053,59,claude-opus-5-5
+I02866,B with policy,2.5,HOLD,"Invoice unit price $21.25 exceeds PO price $19.41 by about 9.5%, over 2% tolerance.",0.011192,1250,60,claude-opus-5-5
+I03045,A no policy,2.2,HOLD,Duplicate of invoice 43744; PO's 2100 units already fully invoiced; price exceeds PO.,0.009976,1108,56,claude-opus-5-5
+I03045,B with policy,2.2,HOLD,Duplicate of invoice 43744; total billed 2940 units exceeds 2100 received and ordered.,0.011512,1305,54,claude-opus-5-5
+I02792,A no policy,3.9,PAY,"Quantity, receipt and arithmetic match; price is 0.9% ($2.03 total) over PO, immaterial.",0.0130366,1051,220,claude-haiku-5-5 claude-opus-5-5
+I02792,B with policy,2.1,PAY,"Price within 2% (0.93%), billed quantity matches received, no earlier invoices.",0.010915999999999999,1248,47,claude-opus-5-5
+I04791,A no policy,2.2,HOLD,Billed 2100 units but only 1315 received; unit price $1.33 exceeds PO $1.32.,0.009496000000000001,1053,54,claude-opus-5-5
+I04791,B with policy,2.2,HOLD,Billed 2100 units exceeds 1315 units received so far on PO103908.,0.010892,1250,45,claude-opus-5-5
+I01611,A no policy,2.3,PAY,"Price matches PO, 56 units received and billed, total correct, no prior invoices.",0.009432500000000002,1050,45,claude-haiku-5-5 claude-opus-5-5
+I01611,B with policy,2.1,PAY,"Price matches PO, 56 billed equals 56 received, no earlier invoices to duplicate.",0.010968,1247,50,claude-opus-5-5
+I00388,A no policy,2.1,HOLD,Invoice unit price $16.30 exceeds PO price $14.27; quantity matches goods received.,0.009456,1053,52,claude-opus-5-5
+I00388,B with policy,2.2,HOLD,"Invoice unit price $16.30 exceeds PO price $14.27 by about 14.2%, over 2% tolerance.",0.011192,1250,60,claude-opus-5-5
+I02742,A no policy,3.1,PAY,Cumulative 18 units billed matches 18 received; price below PO rate; total correct.,0.011403400000000001,1076,133,claude-haiku-5-5 claude-opus-5-5
+I02742,B with policy,2.3,PAY,"Price within 2%, 18 billed equals 18 received, different invoice number, normal part-delivery.",0.0113394,1273,51,claude-haiku-5-5 claude-opus-5-5
+I03233,A no policy,2.1,PAY,"Price matches PO, 16 units received and billed, total correct, no prior invoices.",0.009424400000000001,1049,45,claude-haiku-5-5 claude-opus-5-5
+I03233,B with policy,2.1,PAY,"Price matches PO, 16 billed equals 16 received, no earlier invoices.",0.010999900000000002,1246,45,claude-haiku-5-5 claude-opus-5-5
+I02229,A no policy,2.1,HOLD,Cumulative invoiced 400 units exceeds 324 received; 76 units billed but not received.,0.009635999999999999,1078,51,claude-opus-5-5
+I02229,B with policy,2.1,HOLD,Total billed 400 units exceeds 324 units received on PO101842.,0.011032,1275,42,claude-opus-5-5
+I04957,A no policy,2.3,HOLD,Unit price $6.03 exceeds PO price $5.48; quantity is within the 710 received.,0.009876,1108,51,claude-opus-5-5
+I04957,B with policy,2.2,HOLD,"Invoice unit price $6.03 exceeds PO price $5.48 by about 10%, above 2% tolerance.",0.011592,1305,58,claude-opus-5-5
+I00762,A no policy,2.3,HOLD,"Likely duplicate of INV34560; same quantity and total, PO's 3 units already fully invoiced.",0.009688,1077,54,claude-opus-5-5
+I00762,B with policy,2.2,HOLD,Duplicate of INV34560; 6 units billed exceeds 3 received and ordered.,0.011163999999999999,1274,49,claude-opus-5-5
+I01218,A no policy,3.1,HOLD,Cumulative 22 units invoiced exceeds 20 received; $30.49 unit price also exceeds PO $30.41.,0.012042,1103,154,claude-haiku-5-5 claude-opus-5-5
+I01218,B with policy,2.0,HOLD,Total billed 22 units exceeds 20 units received by the invoice date.,0.011252,1300,43,claude-opus-5-5
+I04710,A no policy,2.2,HOLD,Unit price $1.09 exceeds PO price $1.00 by 9%; quantity matches goods received.,0.0096454,1054,54,claude-haiku-5-5 claude-opus-5-5
+I04710,B with policy,2.2,HOLD,"Invoice unit price $1.09 exceeds PO price $1.00 by 9%, above 2% tolerance.",0.011281399999999999,1251,57,claude-haiku-5-5 claude-opus-5-5
+I04015,A no policy,2.2,PAY,"Quantity, price and total match PO and goods received; no earlier invoices.",0.009232,1050,42,claude-opus-5-5
+I04015,B with policy,2.1,PAY,"Price matches PO, 32 units billed equals 32 received, no earlier invoices.",0.010888,1247,46,claude-opus-5-5
+I01270,A no policy,2.2,HOLD,"Invoiced 5 units but only 2 received; price matches PO, quantity exceeds receipt.",0.009573000000000002,1050,52,claude-haiku-5-5 claude-opus-5-5
+I01270,B with policy,2.1,HOLD,Billed 5 units but only 2 units received so far.,0.010688,1247,36,claude-opus-5-5
+I04578,A no policy,2.2,HOLD,Invoice unit price $1.22 exceeds PO price $1.07; overbilled by $645.00.,0.009491999999999999,1055,53,claude-opus-5-5
+I04578,B with policy,2.2,HOLD,"Invoice unit price $1.22 exceeds PO price $1.07 by about 14%, above 2% tolerance.",0.011312000000000001,1252,58,claude-haiku-5-5 claude-opus-5-5
+I04996,A no policy,3.1,PAY,"Price matches PO, total correct, cumulative 8800 units equals ordered and received quantities.",0.0120305,1108,149,claude-haiku-5-5 claude-opus-5-5
+I04996,B with policy,2.2,PAY,"Price matches PO, 8800 billed equals 8800 received, no duplicate number or amount.",0.011411999999999999,1305,49,claude-opus-5-5
+I04779,A no policy,2.1,HOLD,Billed 19 units but only 13 received; unit price $10.19 exceeds PO price $10.11.,0.009452,1050,53,claude-opus-5-5
+I04779,B with policy,2.3,HOLD,Billed 19 units exceeds 13 units received; price variance 0.8% is within tolerance.,0.011129,1247,51,claude-haiku-5-5 claude-opus-5-5
+I02835,A no policy,2.2,PAY,Quantity matches PO and receipt; price slightly below PO; no prior invoices.,0.0094444,1049,46,claude-haiku-5-5 claude-opus-5-5
+I02835,B with policy,2.1,PAY,"Price within 2% of PO, quantity fully received, no earlier invoices.",0.0109609,1246,43,claude-haiku-5-5 claude-opus-5-5
+I02723,A no policy,2.4,HOLD,"Unit price $3.70 exceeds PO price $3.25; overbilled $3,510.00 though quantities match receipts.",0.009975300000000001,1080,60,claude-haiku-5-5 claude-opus-5-5
+I02723,B with policy,2.2,HOLD,"Invoice unit price $3.70 exceeds PO price $3.25 by 13.8%, above 2% tolerance.",0.011531300000000001,1277,59,claude-haiku-5-5 claude-opus-5-5
+I00562,A no policy,2.0,HOLD,"Price and quantity match PO, but zero units received by invoice date.",0.0093573,1053,40,claude-haiku-5-5 claude-opus-5-5
+I00562,B with policy,2.1,HOLD,2900 units billed but 0 units received by the invoice date.,0.010752,1250,38,claude-opus-5-5
+I00878,A no policy,2.1,HOLD,"Invoice unit price $9.22 exceeds PO price $8.29, about 11% over; $651 overcharge.",0.00954,1051,57,claude-opus-5-5
+I00878,B with policy,2.3,HOLD,"Invoice unit price $9.22 exceeds PO price $8.29 by about 11.2%, over 2% tolerance.",0.011176,1248,60,claude-opus-5-5
+I01193,A no policy,2.6,HOLD,"Invoice price $2.24 exceeds PO price $2.02; overbilled $1,518.00 on 6900 units.",0.009596,1053,59,claude-opus-5-5
+I01193,B with policy,2.2,HOLD,"Invoice unit price $2.24 exceeds PO price $2.02 by about 10.9%, above 2% tolerance.",0.011192,1250,60,claude-opus-5-5
+I04645,A no policy,2.2,HOLD,No goods received on PO103880 by invoice date; 20700 units billed.,0.009284,1054,43,claude-opus-5-5
+I04645,B with policy,2.2,HOLD,Billed 20700 units but 0 units received on PO103880.,0.0109219,1251,39,claude-haiku-5-5 claude-opus-5-5
+I01288,A no policy,2.2,HOLD,"Invoice unit price $18.63 exceeds PO price $17.81, a 4.6% overcharge totaling $1,712.16.",0.009676,1053,63,claude-opus-5-5
+I01288,B with policy,2.3,HOLD,"Invoice unit price $18.63 exceeds PO price $17.81 by 4.6%, above 2% tolerance.",0.011172,1250,59,claude-opus-5-5
+I00622,A no policy,5.7,HOLD,"Unit price $588.74 exceeds PO price $583.79; $9.90 total overcharge, no tolerance stated.",0.015649700000000002,1052,355,claude-haiku-5-5 claude-opus-5-5
+I00622,B with policy,2.3,PAY,Price variance 0.85% within 2%; 2 billed equals 2 received; no earlier invoices.,0.0111657,1249,52,claude-haiku-5-5 claude-opus-5-5
+I00930,A no policy,2.2,HOLD,Unit price $37.50 exceeds PO price $33.27 by about 12.7%; quantities match.,0.0098196,1078,53,claude-haiku-5-5 claude-opus-5-5
+I00930,B with policy,2.3,HOLD,"Invoice unit price $37.50 exceeds PO price $33.27 by about 12.7%, over 2% tolerance.",0.011392000000000001,1275,60,claude-opus-5-5
+I02409,A no policy,2.2,PAY,"Price matches PO, 40 units received, total correct, no prior invoices.",0.0093816,1051,42,claude-haiku-5-5 claude-opus-5-5
+I02409,B with policy,2.2,PAY,"Price matches PO, 40 billed equals 40 received, no earlier invoices.",0.010876,1248,45,claude-opus-5-5
+I01856,A no policy,2.3,HOLD,Cumulative invoiced 6000 units exceeds 5689 received by 311 units; price matches PO.,0.0100987,1110,54,claude-haiku-5-5 claude-opus-5-5
+I01856,B with policy,2.0,HOLD,Total billed 6000 units exceeds 5689 units received so far.,0.011268,1307,41,claude-opus-5-5
+I01831,A no policy,2.2,PAY,"Quantity, price and total match PO and goods received; no earlier invoices.",0.0094054,1054,42,claude-haiku-5-5 claude-opus-5-5
+I01831,B with policy,2.3,PAY,"Price matches PO, 1900 billed equals 1900 received, no earlier invoices.",0.011081399999999998,1251,47,claude-haiku-5-5 claude-opus-5-5
+I04286,A no policy,3.0,PAY,Price and total match PO; cumulative 2990 units invoiced equals ordered and received quantities.,0.011983299999999999,1080,157,claude-haiku-5-5 claude-opus-5-5
+I04286,B with policy,2.3,PAY,"Price matches PO, total billed 2990 equals received 2990, no duplicate found.",0.011128,1277,46,claude-opus-5-5
+I02190,A no policy,2.2,PAY,Quantity matches PO and receipt; price below PO; total correct; no prior invoices.,0.00934,1051,47,claude-opus-5-5
+I02190,B with policy,2.1,PAY,"Price within 2% of PO, 160 units billed and received, no earlier invoices.",0.010876,1248,45,claude-opus-5-5
+I02049,A no policy,3.2,PAY,Second half of PO; cumulative 2300 units ordered and received; price within PO rate.,0.011792,1082,150,claude-haiku-5-5 claude-opus-5-5
+I02049,B with policy,2.2,PAY,"Price within 2%, 2300 billed equals 2300 received, and invoice numbers differ; normal part-delivery.",0.011363999999999999,1279,57,claude-opus-5-5
+I02908,A no policy,2.2,HOLD,Likely duplicate of invoice 00062285; PO's 15 units already fully invoiced.,0.009600000000000001,1076,50,claude-opus-5-5
+I02908,B with policy,2.2,HOLD,Duplicate of invoice 00062285; 30 units billed versus 15 ordered and received.,0.011176,1273,50,claude-opus-5-5
+I03434,A no policy,2.1,PAY,"Quantity, price and total match PO and goods received; no earlier invoices.",0.0093811,1051,42,claude-haiku-5-5 claude-opus-5-5
+I03434,B with policy,2.3,PAY,"Price matches PO, 28 units billed equals 28 received, no earlier invoices.",0.0110371,1248,46,claude-haiku-5-5 claude-opus-5-5
+I01286,A no policy,2.4,PAY,"Invoice matches PO price and quantity, goods fully received, no prior invoices.",0.009441100000000001,1051,45,claude-haiku-5-5 claude-opus-5-5
+I01286,B with policy,2.1,PAY,"Price matches PO, 3 billed equals 3 received, no earlier invoices.",0.0110171,1248,45,claude-haiku-5-5 claude-opus-5-5
+I04988,A no policy,2.3,HOLD,PO's 3 units already fully invoiced on INV-28221; likely duplicate billing.,0.009611999999999999,1080,49,claude-opus-5-5
+I04988,B with policy,2.1,HOLD,Repeats INV-28221 amount; 6 units billed versus 3 ordered and 3 received.,0.0113933,1277,52,claude-haiku-5-5 claude-opus-5-5
+I01380,A no policy,2.2,PAY,"Price matches PO, 63 units received and billed, total correct, no prior invoices.",0.009441100000000001,1051,45,claude-haiku-5-5 claude-opus-5-5
+I01380,B with policy,2.1,PAY,"Price matches PO, 63 billed equals 63 received, no earlier invoices.",0.0110171,1248,45,claude-haiku-5-5 claude-opus-5-5
+I02485,A no policy,2.2,PAY,Price matches PO; cumulative 690 units billed equals 690 ordered and received.,0.00988,1103,46,claude-haiku-5-5 claude-opus-5-5
+I02485,B with policy,2.1,PAY,Price matches PO; 690 billed equals 690 received and ordered; invoice number is unique.,0.011517999999999999,1300,49,claude-haiku-5-5 claude-opus-5-5
+I01064,A no policy,2.1,PAY,"Quantity, price and total match PO and goods received; no earlier invoices.",0.009248,1052,42,claude-opus-5-5
+I01064,B with policy,2.2,PAY,"Price matches PO, 61 units billed equals 61 received, no earlier invoices.",0.010904,1249,46,claude-opus-5-5
+I02115,A no policy,2.3,PAY,"Quantity, price and total match PO and goods received; no earlier invoices on PO.",0.009433500000000001,1050,45,claude-haiku-5-5 claude-opus-5-5
+I02115,B with policy,2.1,PAY,"Price matches PO, 37 units billed equals 37 received, no earlier invoices.",0.0110295,1247,46,claude-haiku-5-5 claude-opus-5-5
+I01872,A no policy,2.5,HOLD,Likely duplicate of INV44024: same quantity and total; PO's 480 units already fully invoiced.,0.009696,1078,54,claude-opus-5-5
+I01872,B with policy,2.2,HOLD,Duplicate of INV44024: same digits and amount; 960 units billed versus 480 ordered and received.,0.011272,1275,54,claude-opus-5-5
+I00122,A no policy,2.1,PAY,"Quantity, price and total match PO and goods received; no earlier invoices.",0.009256,1053,42,claude-opus-5-5
+I00122,B with policy,2.1,PAY,"Price matches PO, billed units equal received units, no earlier invoices.",0.010812,1250,41,claude-opus-5-5
+I05000,A no policy,2.4,HOLD,"PO's 20 units already fully invoiced; likely duplicate of INV66437 (8 units, $125.92).",0.009956,1103,57,claude-opus-5-5
+I05000,B with policy,2.3,HOLD,"Billed 28 units exceeds 20 received and ordered; repeats INV66437 amount of $125.92, likely duplicate.",0.011778,1300,62,claude-haiku-5-5 claude-opus-5-5
+I02018,A no policy,2.1,PAY,"Quantity, price and total match PO and goods received; no earlier invoices.",0.009256,1053,42,claude-opus-5-5
+I02018,B with policy,2.2,PAY,"Price matches PO, billed units equal received units, and no earlier invoices exist.",0.010872,1250,44,claude-opus-5-5
+I00667,A no policy,3.3,PAY,Cumulative 2130 units matches PO and receipts; price below PO rate; total correct.,0.0116292,1084,138,claude-haiku-5-5 claude-opus-5-5
+I00667,B with policy,2.2,PAY,"Price within 2%, 2130 billed equals received and ordered; equal part-deliveries, different invoice numbers.",0.01136,1281,56,claude-opus-5-5
+I02566,A no policy,4.3,HOLD,"Unit price $95.75 exceeds PO price $94.79; $6.72 total overcharge, no approved tolerance given.",0.014473000000000001,1050,297,claude-haiku-5-5 claude-opus-5-5
+I02566,B with policy,2.2,PAY,"Price differs about 1.0%, 7 units billed and received, no earlier invoices.",0.0110295,1247,46,claude-haiku-5-5 claude-opus-5-5
+I02457,A no policy,2.2,HOLD,Invoiced 17 units but only 12 received; 5 units ($58.60) not yet received.,0.009392000000000001,1050,50,claude-opus-5-5
+I02457,B with policy,2.3,HOLD,Billed 17 units exceeds 12 units received so far on PO102251.,0.010828,1247,43,claude-opus-5-5
+I01035,A no policy,2.3,HOLD,Unit price $1.28 exceeds PO price $1.27; overbilled $95.00 with no stated tolerance.,0.009584,1054,58,claude-opus-5-5
+I01035,B with policy,2.2,PAY,Price variance 0.79% within 2%; billed units equal received; no earlier invoices.,0.010939999999999998,1251,47,claude-opus-5-5
+I04170,A no policy,3.0,PAY,"Price matches PO; both invoices total 5500 units, equal to ordered and received quantities.",0.011328000000000001,1082,134,claude-opus-5-5
+I04170,B with policy,2.3,PAY,Price matches PO; 5500 billed equals 5500 received and ordered; distinct invoice numbers.,0.011283999999999999,1279,53,claude-opus-5-5
+I01852,A no policy,2.1,PAY,"Quantity, price and total match PO and goods received; no earlier invoices on PO.",0.009433000000000002,1050,45,claude-haiku-5-5 claude-opus-5-5
+I01852,B with policy,2.4,PAY,"Price matches PO, 5 units billed equals 5 received, no earlier invoices.",0.011029,1247,46,claude-haiku-5-5 claude-opus-5-5
+I00136,A no policy,3.4,PAY,"Quantities match, no prior invoices; $0.01 unit price variance ($33.60, 0.07%) is immaterial.",0.012124,1055,174,claude-haiku-5-5 claude-opus-5-5
+I00136,B with policy,2.2,PAY,"Price within 2%, billed units equal received units, and no earlier invoices to duplicate.",0.010948,1252,47,claude-opus-5-5
+I04564,A no policy,2.3,HOLD,Invoiced 16 units but only 13 received; 3 units billed without receipt.,0.009453000000000001,1050,46,claude-haiku-5-5 claude-opus-5-5
+I04564,B with policy,2.1,HOLD,Billed 16 units but only 13 received; price within 2% tolerance.,0.010969000000000001,1247,43,claude-haiku-5-5 claude-opus-5-5
+I03097,A no policy,2.1,HOLD,No goods received by invoice date; unit price $378.04 exceeds PO price $376.22.,0.00938,1051,49,claude-opus-5-5
+I03097,B with policy,2.1,HOLD,7 units billed but 0 units received on the PO by invoice date.,0.010775999999999999,1248,40,claude-opus-5-5
+I04495,A no policy,2.3,HOLD,"Unit price $21.26 exceeds PO price $18.83; overbilled by $7,557.30 across 3110 units.",0.009604,1054,59,claude-opus-5-5
+I04495,B with policy,2.1,HOLD,"Invoice unit price $21.26 exceeds PO price $18.83 by about 12.9%, over 2% tolerance.",0.0112,1251,60,claude-opus-5-5
+I03177,A no policy,2.1,PAY,Price matches PO; cumulative 810 units invoiced equals 810 ordered and received.,0.0097196,1078,48,claude-haiku-5-5 claude-opus-5-5
+I03177,B with policy,2.2,PAY,"Price matches PO; 810 billed equals 810 received and ordered; normal part-delivery, different invoice number.",0.011292,1275,55,claude-opus-5-5
+I03216,A no policy,2.1,HOLD,"Price and quantity match PO, but no goods received by invoice date.",0.009192,1050,40,claude-opus-5-5
+I03216,B with policy,2.2,HOLD,Quantity: 8 units billed but 0 units received so far on PO102841.,0.010848,1247,44,claude-opus-5-5
+I00119,A no policy,2.2,HOLD,Invoice unit price $9.87 exceeds PO price $9.12; overbilled $952.50 in total.,0.0096654,1054,55,claude-haiku-5-5 claude-opus-5-5
+I00119,B with policy,2.2,HOLD,"Invoice unit price $9.87 exceeds PO price $9.12 by about 8.2%, above 2% tolerance.",0.0113414,1251,60,claude-haiku-5-5 claude-opus-5-5
+I04209,A no policy,2.1,HOLD,"Price and quantity match PO, but zero units received by invoice date.",0.0093325,1050,40,claude-haiku-5-5 claude-opus-5-5
+I04209,B with policy,2.2,HOLD,850 units billed but 0 units received on PO103538 by invoice date.,0.0109485,1247,42,claude-haiku-5-5 claude-opus-5-5
+I04447,A no policy,2.2,PAY,"Invoice matches PO price, quantity and goods received; total correct; no prior invoices.",0.0094811,1051,47,claude-haiku-5-5 claude-opus-5-5
+I04447,B with policy,2.2,PAY,"Price matches PO, 96 units billed equals 96 received, no earlier invoices.",0.0110371,1248,46,claude-haiku-5-5 claude-opus-5-5
+I00344,A no policy,2.3,PAY,"Price matches PO, billed 89 units equals received, total correct, no prior invoices.",0.009453000000000001,1050,46,claude-haiku-5-5 claude-opus-5-5
+I00344,B with policy,2.1,PAY,"Price matches PO, 89 billed equals 89 received, no earlier invoices.",0.010868000000000001,1247,45,claude-opus-5-5
+I00615,A no policy,2.3,PAY,"Quantity matches PO and receipt, price below PO, total correct, no prior invoices.",0.009332,1050,47,claude-opus-5-5
+I00615,B with policy,2.3,PAY,"Price within 2% (1.12% lower), 71 billed equals 71 received, no earlier invoices.",0.01115,1247,52,claude-haiku-5-5 claude-opus-5-5
+I01372,A no policy,2.2,PAY,"Price matches PO, 38 units received and billed, total correct, no prior invoices.",0.009300000000000001,1051,45,claude-opus-5-5
+I01372,B with policy,2.1,PAY,"Price matches PO, 38 units billed equals 38 received, no earlier invoices.",0.010896,1248,46,claude-opus-5-5
+I00396,A no policy,2.1,PAY,"Quantity, price and total match PO and goods received; no earlier invoices.",0.0093811,1051,42,claude-haiku-5-5 claude-opus-5-5
+I00396,B with policy,2.2,PAY,"Price matches PO, billed units equal received units, no earlier invoices to duplicate.",0.0110371,1248,46,claude-haiku-5-5 claude-opus-5-5
+I03496,A no policy,2.1,HOLD,Invoiced 400 units but only 310 received; 90 units billed without receipt.,0.009328,1052,46,claude-opus-5-5
+I03496,B with policy,2.2,HOLD,Billed 400 units exceeds 310 units received; price variance 1.4% is within tolerance.,0.011004,1249,51,claude-opus-5-5
+I01642,A no policy,2.3,PAY,"Quantity, price and total match PO and goods receipt; no earlier invoices.",0.009296,1053,44,claude-opus-5-5
+I01642,B with policy,2.2,PAY,"Price matches PO, billed units equal received units, and no earlier invoices exist.",0.010872,1250,44,claude-opus-5-5
+I00383,A no policy,2.3,PAY,Quantity matches PO and receipt; price below PO; total correct; no prior invoices.,0.009363999999999999,1054,47,claude-opus-5-5
+I00383,B with policy,2.3,PAY,"Price within 2% (1.52% lower), quantity fully received, no earlier invoices.",0.010939999999999998,1251,47,claude-opus-5-5
+I03418,A no policy,2.3,HOLD,"Invoice unit price $56.36 exceeds PO price $51.31, about 9.8% ($505.00) over.",0.0096725,1050,57,claude-haiku-5-5 claude-opus-5-5
+I03418,B with policy,2.4,HOLD,"Invoice unit price $56.36 exceeds PO price $51.31 by about 9.8%, over 2% tolerance.",0.0113085,1247,60,claude-haiku-5-5 claude-opus-5-5
+I01315,A no policy,4.2,PAY,"Quantity matches receipt, total correct; price 0.37% over PO ($11.96 total), immaterial; no prior invoices.",0.0134411,1051,245,claude-haiku-5-5 claude-opus-5-5
+I01315,B with policy,2.6,PAY,"Price within 2% (0.37%), 46 billed equals 46 received, no earlier invoices.",0.0111171,1248,50,claude-haiku-5-5 claude-opus-5-5
+I01093,A no policy,2.4,PAY,"Quantity matches PO and receipt, total correct, price below PO, no prior invoices.",0.010076,1053,83,claude-opus-5-5
+I01093,B with policy,2.2,PAY,"Price within 2% (1.43% lower), quantity fully received, no earlier invoices.",0.010931999999999999,1250,47,claude-opus-5-5

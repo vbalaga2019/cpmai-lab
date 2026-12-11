@@ -1,0 +1,96 @@
+# Decision Memo: Build, Buy, Prompt or Keep the Rules
+
+**Methodology:** CPMAI Phase IV, Model Development
+**Date:** 2026-12-11
+**Status:** Draft for sponsor decision
+**Follows:** [Phase III Gate](04-feature-list-and-readiness-gate.md)
+
+> **Practice case.** The company is fictional and the data is synthetic. These scores test the method. They are not evidence for funding.
+
+**Labels:** **[Practice data]** is counted from synthetic invoices. **[Estimate]** is an assumption to confirm with the named owner. **[Judgment]** is a typical ERP pattern. **[Public source]** is linked below.
+
+## Recommendation
+
+**Keep the match rules for finding invoice exceptions. Do not build, buy or prompt for this job.** Nothing we tested found more problems than the rules without adding false alarms, and the rules cost nothing extra.
+
+The $50,000 build budget **[Estimate]** stays unspent, and the real project stays in Phase II, as recommended at the last gate.
+
+## What we tested
+
+All four options judged the same 100 new invoices: 50 exceptions and 50 clean **[Practice data]**.
+
+| Option | Exceptions caught, of 50 | Clean invoices wrongly held, of 50 |
+|---|---|---|
+| **Match rules** (today) | 49 | 0 |
+| **Build:** classifier v0.1 | 49 | 0 |
+| **Prompt, with AP's policy** | 49 | 0 |
+| **Prompt, no policy** | 50 | 4 |
+
+On the full batch of 5,000 new invoices, the rules and the classifier gave **the same answer on every invoice**: 1 of 900 exceptions missed, and 1 false alarm **[Practice data]**. The prompts were not run on the full batch.
+
+**What the results mean**
+
+- **The classifier relearned the rules.** It asks whether the price is too high and whether we received the goods. It put the price limit at 2.31%, not AP's 2%, because it can only estimate the policy from examples.
+- **The written policy made the prompt work.** Without it, Claude held four invoices priced 0.5% to 1.0% over the PO, with overcharges from $6.72 to $95.00. With it, Claude made the same single mistake as the rules.
+- **The extra catch was luck.** Without the policy, Claude held the duplicate everyone else missed (I02186, $11,779.20), but only because of a price gap within tolerance. It did not notice the duplicate.
+
+## Options compared
+
+| | Keep the rules | Build | Buy | Prompt, with policy |
+|---|---|---|---|---|
+| **Result** | 49 of 50, no false alarms | Same | Not tested | Same |
+| **Cost** | No new software | $50,000 to build and $15,000 a year to run **[Estimate]**, borrowed from the hold-prediction case | About $2,000 to $50,000 or more a year **[Public source 1]**, often with setup and integration on top | About $400 to $700 a year in usage for 60,000 invoices **[Estimate]**, plus integration and support |
+| **Can AP explain a hold?** | Yes, by rule | Yes, for this small model | Depends on the product | It gives a reason, but the reason can be wrong |
+| **When policy changes** | Change a setting | Relabel and retrain | Change a setting, if supported **[Judgment]** | Edit the prompt and retest |
+| **Where invoice data goes** | Stays in Oracle | Stays in-house | To the supplier, if cloud-hosted | To the AI provider. Needs Data Protection Officer approval |
+| **Verdict** | **Recommended** | No gain | No case yet | No gain for this job |
+
+**Price is not what rules out the prompt.** It is cheap to run, but it adds a data transfer, a supplier and a control to audit, and finds nothing extra.
+
+**Using the prompt without a policy would be expensive.** At 4 false alarms in 50, it would add about 3,900 needless holds a year, or $44,000 of AP time if each takes 15 minutes **[Estimate]**. The sample is small, so the true figure could be about a quarter of that or more than double.
+
+**Before buying anything, check what Oracle already does.** Oracle's documentation describes holds when billed price or quantity exceeds a set tolerance **[Public source 2]**. That page covers Oracle Cloud, so the Oracle Lead should confirm what our version does and which settings are on.
+
+## The gap that remains
+
+Every reliable option missed the same kind of error: **a bill resent under a new invoice number, for the same amount as an expected part-delivery.** The price, quantity and totals all look right.
+
+The missing fact is which delivery the invoice is for. **A better model cannot supply it. A packing slip number on each invoice could.** Owner: AP Manager.
+
+## What would change this recommendation
+
+| If this happens | Then consider | Owner |
+|---|---|---|
+| The rules, run on one month of real invoices, miss exceptions worth more than a model would cost | Reopen build and prompt | AP Manager |
+| Packing slip numbers arrive only on scanned invoices or emails | Test a prompt that **reads the number from the document,** and let the rules decide. This suits an LLM better than checking arithmetic **[Judgment]**. Not tested | AP Manager |
+| AP also needs invoice capture, approvals and payments | Get quotes for a full AP product. Exception finding alone does not justify one | Finance Controller |
+
+## Limits of this evidence
+
+- **The data favors the rules.** It was built around the problems they look for. Real invoices have freight, tax, unit mix-ups and missing POs.
+- **The sample is small.** A single invoice separates 49 from 50, so it does not show that one option is better.
+- **The mix is not normal.** Half the sample are exceptions, against 18% in the full batch. Do not quote these results as accuracy in live use.
+- **Claude had tidy facts.** We gave it clean numbers, not scanned invoices. It saw each invoice once per prompt, so we have not tested whether it repeats its answers.
+- **Only one AI model was tested,** Claude Opus 5.5. "Buy" was researched, not tested.
+
+## Sponsor decision
+
+- [ ] **Keep the match rules, and work on the delivery check (recommended)**
+- [ ] Build the classifier
+- [ ] Get quotes to buy
+- [ ] Pilot the prompt
+- [ ] Other
+
+| Role | Name | Decision | Date |
+|---|---|---|---|
+| Executive Sponsor | | | |
+| Finance Controller | | | |
+| AP Manager | | | |
+
+## Sources
+
+1. [Quadient: How much does AP automation cost in 2026?](https://www.quadient.com/en/blog/how-much-does-ap-automation-cost-2026) Quadient sells this type of software, so treat the range as a guide and get quotes. We read the range in a search summary and could not open the page to confirm it.
+2. [Oracle: Invoice Tolerances](https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/invoice-tolerances.html)
+3. [Anthropic: Pricing](https://platform.claude.com/docs/en/about-claude/pricing). Claude Opus 5.5 costs $4 per million input tokens and $20 per million output tokens. The low end of our usage range applies those prices to the tokens we measured. The high end is the cost our test tool reported.
+
+**Evidence:** `notebooks/11_new_test_batch.py`, `12_classifier.py` and `13_llm_comparison.py`. Claude's 200 answers are in `data/new_batch/llm_answers.csv`.
