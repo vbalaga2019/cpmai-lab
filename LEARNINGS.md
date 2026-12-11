@@ -493,3 +493,37 @@ Not a blind guess: earlier checks with similar models scored about 99%.
 - **One cause points to one fix:** check each invoice against a specific delivery, such as a packing slip number.
 - **Compare accuracy with doing nothing.** Calling every invoice clean scores 82.5% and finds no exceptions.
 - **The date-based test is now used.** Do not tune the model against it. The score is also flattering, because the practice data was built around these rules.
+
+**Leakage demo: a perfect score is a red flag** (`notebooks/10_simple_model.py` on the `leakage-demo` branch, broken on purpose)
+
+I added the answer key's cause column as a feature, as if by mistake, and retrained the same tree.
+
+| Version, scored on 1,000 later invoices | Accuracy | Missed, of 175 | Clean invoices flagged |
+|---|---|---|---|
+| Honest tree | 99.7% | 1 | 2 |
+| With the cause column | 100% | 0 | 0 |
+| Same leaked tree, cause still blank as in live use | 82.5%, same as doing nothing | 175 | 0 |
+
+*Why it is a red flag*
+
+- **The model read the answer instead of predicting it.** It stopped asking about price and quantity and asked one question: "Is the cause something other than clean?" AP only knows the cause after investigating.
+- **It got a case right that nobody could have known on the day.** The resent bill I04476 looks exactly like a normal part-delivery.
+- **The size of the jump is not the warning.** 99.7% to 100% looks like ordinary progress. The signs are the perfect score and one column doing all the work.
+- **A careful test did not catch it.** The column was in both train and test, so the date split scored 100% too.
+
+*How to spot it in a vendor demo*
+
+| Ask or do | Good sign | Red flag |
+|---|---|---|
+| "Which input matters most, and when is it filled in?" | Several inputs that make sense to AP, each dated before the prediction | One input dominates, or it is a status, reason, resolution or release field |
+| "Show me the invoices you got wrong." | Real misses, with a reason for each | "There are none" |
+| "How did it get this hard case right?" | Points to a fact known that day | Cannot explain it, or points to a later event |
+| "Blank out that top input and score it again." | The score drops somewhat and the reason is clear | It falls to the do-nothing score, or they refuse |
+| "Score invoices we entered today, and we will check them in 30 days." | Agrees, and locks the predictions first | Only offers results on past data |
+
+- **The last test is the strongest.** Nobody can leak an outcome that has not happened yet. Make it a condition of payment, not a favor.
+- **If I can ask only one question:** "Was every input known on the day of the prediction, and can you prove it?"
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| What happens to accuracy when the cause column is added by mistake? | Not predicted | 99.7% to 100% in the test, 82.5% in live use | **The better test score belonged to the worse model** |
