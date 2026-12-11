@@ -360,3 +360,24 @@ The 20-model vendor is a made-up scenario, not a result.
 |---|---|---|---|
 | What does 68% become if we keep only action recorded = "No"? | 85% | 74% | **Too high: only 2 of the 4 chased holds were logged. With every chase logged it would be 81%** |
 | Would the gain survive in live use? | No, because action recorded is filled in later | No. On the hold day the filter removes nothing | None |
+
+**PII and bias in supplier and invoice history** (one-off check on the 100 practice suppliers; the PII points are judgment about a real Oracle extract, because the practice data has no PII)
+
+- **Supplier data can be personal data.** Look for sole traders' names, home addresses, tax IDs and bank accounts, employees set up as suppliers, user names, and free text or scans. Coded IDs still count if someone holds the lookup table.
+- **Get Data Protection Officer approval before the extract.** List every personal field with its purpose and owner, and drop any that nobody can justify.
+- **Removing a field does not remove the bias.** Supplier size was left out, but past hold rate pointed straight back to it. Keep size for testing, even if the model never uses it.
+- **Small numbers swing more.** The typical small supplier has 27 invoices, against 118 for a large one. If every supplier had the same risk, about 14 of the 20 flagged would still be small (simulation). Set a minimum history before scoring a supplier.
+- **The choice of measure decides who gets flagged.** Count only holds the supplier caused. Some quantity-received holds may be our own late receiving, and we do not know how many.
+- **A gap is not automatically unfair.** It is unfair when it comes from chance or from our own process. Ask who gets flagged, and whether it is for something they caused.
+
+| Top 20 suppliers flagged by | Small | Medium | Large |
+|---|---|---|---|
+| Hold rate | 19 | 1 | 0 |
+| Number of holds | 1 | 8 | 11 |
+| Hold rate, leaving out quantity-received holds | 9 | 7 | 4 |
+| *All 100 suppliers, for comparison* | 56 | 29 | 15 |
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| With size removed, how many of the 20 suppliers with the highest past hold rate are small? | 15 | 19 | **Too low: small suppliers are held more often here (23% against 15% for large), and their rates also swing more by chance** |
+| Did removing size remove the bias? | No, because past hold rate still points to size | No. 34% of small suppliers were flagged, 3% of medium and none of the large | None on the reason; I missed the small-numbers effect |
