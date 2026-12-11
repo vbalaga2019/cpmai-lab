@@ -822,3 +822,9 @@ What it tells me:
 - **The rules are never beaten on any row.** The tree and the LLM only tie with them on accuracy.
 - **Speed does not decide this.** Even at 2.2 seconds each, a year of invoices is about 37 hours of unattended processing.
 - **The cheapest usage bill is not the cheapest option.** The LLM costs little to run, but it still needs integration, support and privacy approval.
+
+**Three things I learned from testing the LLM and comparing all four methods**
+
+- **If we do not give an LLM our limit, it picks one.** Claude assumed about 1% in some batches and about 2% in others, and the score never showed it. Before any pilot, I would ask who owns the policy in the prompt and who approves changes to it.
+- **Count the problems in a test, not just the invoices.** Fifty invoices sounded like a fair test, but only 5 were exceptions, so one miss would have moved the catch rate by 20 points. Agree how many real exceptions a test needs before running it.
+- **"Build a model" is not one option.** On the same 1,000 invoices, the decision tree caught all 192 exceptions and logistic regression missed 53. Ask which model is being proposed, what it misses, and whether it beats the rules we already have.
