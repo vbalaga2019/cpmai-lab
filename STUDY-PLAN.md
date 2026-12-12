@@ -21,7 +21,7 @@ Each day follows the same loop: plan in business terms, predict, run, score the 
 | IV. Manage AI Model Development and Evaluation | 16% | III, IV, V |
 | V. Operationalize AI Solution | 17% | VI |
 
-**Domains II and III are over half the exam,** and they are where Days 1 to 6 are strongest. Domains IV (evaluation) and V are where the lab has done least.
+**Domains II and III are over half the exam,** and they are where Days 1 to 5 are strongest. Domains IV (evaluation) and V are where the lab has done least.
 
 ## Coverage of the exam tasks so far
 
@@ -31,7 +31,7 @@ Status: **Done** = practiced with a deliverable; **Partial** = touched, but a ke
 
 | Task | Where practiced | Status | Planned |
 |---|---|---|---|
-| 1 Oversee privacy and security plan | Day 4 PII review; Day 6 data sent to an AI provider | Partial: no privacy impact assessment, access controls or encryption plan | Day 11 |
+| 1 Oversee privacy and security plan | Day 4 PII review; Day 5 extension: data sent to an AI provider | Partial: no privacy impact assessment, access controls or encryption plan | Day 11 |
 | 2 Manage AI/ML transparency | Days 4 and 5: model drivers, checklist vs scorecard, vendor demo questions | Partial: no model documentation (model card) or audit trail of model decisions | Days 9, 11 |
 | 3 Conduct bias checks | Day 4 supplier size bias and small-numbers effect | Partial: no fairness metric on model outputs, no bias monitoring | Days 9, 10 |
 | 4 Monitor regulatory and policy compliance | Mentioned only (GDPR, Data Protection Officer) | Gap | Day 11 |
@@ -41,12 +41,12 @@ Status: **Done** = practiced with a deliverable; **Partial** = touched, but a ke
 
 | Task | Where practiced | Status | Planned |
 |---|---|---|---|
-| 1 Identify problem to be solved | Day 1 hold triage; Day 6 working exceptions | Done | |
+| 1 Identify problem to be solved | Day 1 hold triage; Day 5 extension: working exceptions | Done | |
 | 2 Evaluate initial AI feasibility | Days 1, 2 and 6: AI against rules and free alternatives | Done | |
-| 3 Conduct risk assessments | Day 6 risk register | Done | |
+| 3 Conduct risk assessments | Day 5 extension: risk register | Done | |
 | 4 Develop AI project scope statement | Scope narrowed in memos | Partial: no formal statement of in and out of scope, assumptions and constraints | Day 7 |
 | 5 Determine ROI | Days 2, 3 and 6 business cases | Done | |
-| 6 Manage adoption and integration risks | Day 4 AP manager challenge; Day 6 "capacity, not cash" | Partial: no change, training or adoption plan | Day 11 |
+| 6 Manage adoption and integration risks | Day 4 AP manager challenge; Day 5 extension: "capacity, not cash" | Partial: no change, training or adoption plan | Day 11 |
 | 7 Draft AI solution | Not done | Gap: no architecture, data flow or integration points | Day 7 |
 | 8 Define success criteria | Day 4 success and kill criteria | Done | |
 | 9 Support business case creation | Go/no-go memos; procurement challenge | Done | |
@@ -106,11 +106,22 @@ Status: **Done** = practiced with a deliverable; **Partial** = touched, but a ke
 | 3 | Phase II: data quality, labels, feasibility | Close the hold model case; reopen on the payment terms report |
 | 4 | Phase III and start of IV: features, leakage, pipeline, readiness gate | Real project back to Phase II; practice modeling allowed |
 | 5 | Phase IV: classifier, LLM prompts, build/buy/prompt | Rules only |
-| 6 | New Phase I: AI assistant for working exceptions | No-go; fund the free tools and fixes |
+| 5 extension (Fri Dec 11) | New Phase I: AI assistant for working exceptions | No-go; fund the free tools and fixes |
 
 ## Next
 
 Days 7 to 10 are **practice only (track 3)**. The data will be designed with problems the match rules miss, so a model can earn its place and Phases V and VI can be practiced. Every document carries that label, and nothing here overturns the no-go decisions on tracks 1 and 2.
+
+### Day 6 (Sat Dec 12): Week 1 gate and Proof #1
+
+- **CPMAI phases:** review of II to IV.
+- **Exam domains:** review of Identify Data Needs (26%) and Manage AI Model Development and Evaluation (16%). Put the weight on the second: the data needs tasks are mostly done, model development and evaluation is only half covered.
+- **Learn, 8:30 to 9:30: teach it back.** One topic per domain, in plain language, without notes: data leakage, label agreement and kappa, splitting by date, and why each gate ended where it did.
+- **Review:** the tasks marked Partial in the coverage table: III-1 define required data, III-4 workspace, III-5 gather data, III-6 privacy and lineage, IV-2 model QA/QC, IV-3 training. IV-6 is not reviewed, because it is first practiced on Day 9.
+- **Week 1 gate:** pass if every task marked Done in the coverage table can be explained without notes.
+- **Build:** a README draft that maps the repo (three tracks, where each memo and notebook lives, "synthetic data only"), which also supports exam task I-5, the accountability trail.
+- **Proof #1:** the first LinkedIn post, from the Day 4 story in `LEARNINGS.md` ("the better score was the worse model"), keeping the accuracy notes listed there. Optional Proof #2: two no-go decisions that avoided about $90,000 of builds (estimates).
+- **Ends with:** a passed Week 1 gate, a README draft and the first LinkedIn post.
 
 ### Day 7: Track 3, Phases I and II, with the missing Phase I documents
 
@@ -149,7 +160,7 @@ Days 7 to 10 are **practice only (track 3)**. The data will be designed with pro
 
 ### Day 12: Exam practice and capstone
 
-- **Build:** a drill mapping twelve ERP and AP use cases to the seven patterns; scenario questions weighted like the exam (about 26% each for business and data needs, 17% operationalize, 16% model development and evaluation, 15% responsible AI); a timed set of 30 questions in 40 minutes to practice exam pace; a review of every wrong answer against this coverage table; and the LinkedIn post planned on Day 4.
+- **Build:** a drill mapping twelve ERP and AP use cases to the seven patterns; scenario questions weighted like the exam (about 26% each for business and data needs, 17% operationalize, 16% model development and evaluation, 15% responsible AI); a timed set of 30 questions in 40 minutes to practice exam pace; a review of every wrong answer against this coverage table. The LinkedIn post now comes on Day 6.
 - **Ends with:** a list of weak tasks to revisit before booking the exam, and the final `LEARNINGS.md` summary.
 
 ## Effect on project status

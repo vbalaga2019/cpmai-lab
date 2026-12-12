@@ -909,7 +909,7 @@ The recommendation held: rules only. What changed is how much we can claim.
 - **The strongest challenge was about our test, not our answer.** Tidy synthetic data favors the rules. The fix is a month of real invoices, with the rules and any vendor judged on the same ones.
 - **Give the strongest critic a next step to own.** Procurement sends two or three vendors the same six questions, with no commitment to buy.
 
-## Day 6
+## Day 5 extension (Fri Dec 11)
 
 New Phase I: can AI cut the time a clerk spends *working* each exception? Synthetic data, and I chose the step times myself, so the results test the method, not real AP work.
 
