@@ -14,6 +14,7 @@ Everything runs in a temporary folder: data/ and models/ are never touched.
 """
 import importlib.util
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -38,6 +39,7 @@ def make_batch(seed, overlap):
         work = Path(temp)
         (work / "notebooks").mkdir()
         (work / "data").mkdir()
+        shutil.copy(NOTEBOOKS / "ap_match.py", work / "notebooks")   # the shared match rules
         for name in SCRIPTS:
             code = (NOTEBOOKS / name).read_text(encoding="utf-8")
             assert code.count("SEED = 42") == 1, f"Expected one seed setting in {name}"

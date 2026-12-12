@@ -1063,3 +1063,16 @@ A notebook review ranked this first: in the Week 1 data every price exception is
 | At what dial level does a model first make fewer total mistakes than the rules? | 25% | 25% | None |
 | Which model gets there first? | Decision tree | Decision tree; logistic regression never wins | None |
 | When a model wins, how? | Fewer false alarms | Fewer false alarms, while missing more real exceptions | **None, but the deeper point: equal weighting of misses and false alarms decided the winner** |
+
+**Fixing weakness #3: the match rules in one place** (`notebooks/ap_match.py`, synthetic data)
+
+The 2% price tolerance was typed into five scripts, and two of them (the Day 2 benchmark and classifier v0.1's rules) also held bills more than 2% under the PO, which Oracle's match does not. Now one file holds the tolerance, the price rule and the full match. Scripts 01, 02, 03, 07 and 12 import it; 13, 14, 19 and 20 reach it through 12; 11 and 20 copy it into their temporary folders. I chose "over the PO only", because the benchmark must be the system we actually run. I saved the output of 11 scripts before the change and compared it after: 11 of 11 identical, no data or model file changed. Script 13 calls the Claude API, so it was checked through its inputs instead: no bill in its batch is more than 2% under the PO.
+
+- **A refactor should change nothing, and identical output is the proof.** Compare reports before and after a configuration change, as in ERP regression testing, not just whether the job ran.
+- **Nothing moved because the synthetic data never tested the difference.** Clean bills are never more than 1.5% under the PO. On real Oracle data, the benchmark would have held underbills that Oracle passes, and each script would have looked fine on its own.
+- **Change control is now one file.** A rule change, such as the proposed $50 price tolerance, is one edit in `ap_match.py` and a re-run, and every result moves together. This is exam task IV-2, configuration management.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Of 11 re-run scripts, how many print different numbers after moving the rules to one place? | 0 | 0; no data or model file changed | None |
+| Why? | No invoice in the data is underbilled by more than 2% | Right: 0 in the Week 1 data and 0 in the new batch | **None. The same pattern as weakness #1: synthetic data hid the bug** |

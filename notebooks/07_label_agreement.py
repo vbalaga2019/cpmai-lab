@@ -12,8 +12,9 @@ from pathlib import Path
 
 import pandas as pd
 
+import ap_match   # the match rules live in one place
+
 DATA = Path(__file__).resolve().parent.parent / "data"
-PRICE_TOLERANCE = 0.02      # the match allows up to 2% above the PO price
 
 # ---------- 1. Everything a careful labeler can look up in the system ----------
 inv = pd.read_csv(DATA / "invoices.csv", parse_dates=["invoice_date"], dtype={"invoice_number": str})
@@ -29,7 +30,7 @@ digits = inv["invoice_number"].str.replace(r"\D", "", regex=True).astype(int)  #
 same_number = inv.assign(d=digits).duplicated(["vendor_id", "d"])               # earlier invoice, same number
 repeat = inv.duplicated(["po_number", "invoice_quantity", "invoice_unit_price"])  # earlier, same qty and price
 over_received = inv["billed"] > inv["received"]
-over_price = inv["invoice_unit_price"] > (inv["po_unit_price"] * (1 + PRICE_TOLERANCE)).round(6)
+over_price = ap_match.over_price(inv["invoice_unit_price"], inv["po_unit_price"])
 inv["claude_label"] = "clean"
 inv.loc[over_received, "claude_label"] = "quantity_short"
 inv.loc[over_price, "claude_label"] = "price_variance"

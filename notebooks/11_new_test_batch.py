@@ -26,6 +26,7 @@ with tempfile.TemporaryDirectory() as temp:
     work = Path(temp)
     (work / "notebooks").mkdir()
     (work / "data").mkdir()
+    shutil.copy(NOTEBOOKS / "ap_match.py", work / "notebooks")   # the shared match rules
     for name in SCRIPTS:
         code = (NOTEBOOKS / name).read_text(encoding="utf-8")
         assert code.count("SEED = 42") == 1, f"Expected one seed setting in {name}"

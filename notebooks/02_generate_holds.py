@@ -12,9 +12,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from ap_match import over_price   # the match rules live in one place
+
 # ---------- Assumptions you can change (these are choices, not facts) ----------
 SEED = 42
-PRICE_TOLERANCE = 0.02
 SELF_CLEAR_EARLY = 0.80         # invoice beat the goods: they are usually on the way
 SELF_CLEAR_SMALL_SHORT = 0.80   # quantity short by under 25%: the rest usually follows
 SELF_CLEAR_BIG_SHORT = 0.50     # quantity short by 25% or more
@@ -40,7 +41,7 @@ in_time = both[both["receipt_date"] <= both["invoice_date"]]
 invoices["received_to_date"] = (invoices["invoice_id"].map(
     in_time.groupby("invoice_id")["received_quantity"].sum()).fillna(0).astype(int))
 
-price_hold = invoices["invoice_unit_price"] > (invoices["po_unit_price"] * (1 + PRICE_TOLERANCE)).round(6)
+price_hold = over_price(invoices["invoice_unit_price"], invoices["po_unit_price"])
 received_hold = invoices["billed_to_date"] > invoices["received_to_date"]
 ordered_hold = invoices["billed_to_date"] > invoices["po_quantity"]
 invoices["hold_reason"] = np.select([price_hold, ordered_hold, received_hold],

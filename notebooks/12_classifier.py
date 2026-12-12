@@ -19,6 +19,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier, export_text
 
+from ap_match import match_rules   # the free alternative, written once; 13, 14, 19 and 20 reach it through here
+
 # ---------- Choices fixed before the run ----------
 SEED = 42
 # Supplier size, past exception rate and past invoice count are left out, as agreed at the Day 4 gate
@@ -37,15 +39,6 @@ MODELS = {
     # A short chain of yes/no questions, as on Day 4
     "Decision tree": DecisionTreeClassifier(max_depth=3, random_state=SEED),
 }
-
-
-def match_rules(df, hold_if_no_po=True):
-    """The free alternative: price over 2% out, billed more than received, a possible duplicate, or no PO."""
-    flagged = (df["price_variance_pct"].abs() > 2) | (df["quantity_variance"] > 0) | (df["possible_duplicate"] == 1)
-    if hold_if_no_po:
-        # A blank price variance means there was no PO to compare with. "Can't check" must never mean "fine"
-        flagged = flagged | df["price_variance_pct"].isna()
-    return flagged
 
 
 def count_mistakes(real, flagged):

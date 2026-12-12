@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from ap_match import over_price   # the match rules live in one place
+
 # ---------- Settings you can change (these are choices, not facts) ----------
 SEED = 42                # same seed = same data every run
 N_VENDORS = 100
@@ -16,7 +18,6 @@ N_INVOICES = 5000
 N_PRICE = 475            # price variance exceptions
 N_SHORT = 385            # quantity short exceptions
 N_DUPLICATE = 40         # duplicate invoices (0.8%; real rates are usually under 1%)
-PRICE_TOLERANCE = 0.02   # the match allows up to 2% above the PO price
 SPLIT_SHARE = 0.25       # orders of 20+ units that ship and bill in 2 or 3 parts
 EQUAL_SHARE = 0.50       # split orders where every part is the same size
 EARLY_SHARE = 0.40       # quantity shorts where the invoice arrives before any goods
@@ -215,7 +216,7 @@ both = check[["invoice_id", "po_number", "invoice_date"]].merge(saved_receipts, 
 in_time = both[both["receipt_date"] <= both["invoice_date"]]
 received = check["invoice_id"].map(in_time.groupby("invoice_id")["received_quantity"].sum()).fillna(0)
 
-price_rule = check["invoice_unit_price"] > (check["po_unit_price"] * (1 + PRICE_TOLERANCE)).round(6)
+price_rule = over_price(check["invoice_unit_price"], check["po_unit_price"])
 running_rule = billed > received
 repeat_rule = check.duplicated(["po_number", "invoice_quantity", "invoice_unit_price"])
 digits = check["invoice_number"].str.replace(r"\D", "", regex=True).astype(int)   # INV-01042 -> 1042

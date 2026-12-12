@@ -9,8 +9,9 @@ from pathlib import Path
 
 import pandas as pd
 
+from ap_match import over_price   # the match rules live in one place
+
 DATA = Path(__file__).resolve().parent.parent / "data"
-PRICE_TOLERANCE = 0.02     # flag if the price differs from the PO by more than 2%
 DUPLICATE_WINDOW_DAYS = 60 # flag the same vendor and amount seen within this many days
 
 # ---------- 1. Data: each invoice next to its PO ----------
@@ -20,9 +21,8 @@ inv = (pd.read_csv(DATA / "invoices.csv", parse_dates=["invoice_date"])
 receipts = pd.concat([pd.read_csv(DATA / f, parse_dates=["receipt_date"])
                       for f in ["goods_receipts.csv", "late_receipts.csv"]])
 
-# ---------- 2. Rule 1: price differs from the PO by more than 2% ----------
-price_gap = (inv["invoice_unit_price"] - inv["po_unit_price"]).abs() / inv["po_unit_price"]
-inv["price_rule"] = price_gap > PRICE_TOLERANCE
+# ---------- 2. Rule 1: price more than 2% over the PO, as in Oracle's match ----------
+inv["price_rule"] = over_price(inv["invoice_unit_price"], inv["po_unit_price"])
 
 # ---------- 3. Rule 2: more billed than received so far ----------
 # Running match: everything billed on the PO up to this invoice,
