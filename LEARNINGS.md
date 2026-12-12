@@ -27,7 +27,7 @@ All figures come from synthetic practice data or estimates.
 | I, Business Understanding | Conditional go: $10,000 for Phase II only. The $50,000 build budget was held back |
 | II, Data Understanding | Close the model that predicts which holds clear on their own. Oracle never records whether a hold was chased, and the free receiving fix removes the same holds the model would target |
 | III, Data Preparation | The real project goes back to Phase II. Practice modeling on synthetic data was allowed |
-| IV, Model Development | Keep the rules only. No model, vendor tool or AI prompt beat the 3-way match |
+| IV, Model Development | Keep the rules only. No model, vendor tool or AI prompt beat the 3-way match on synthetic data built so the 2% rule could not lose. With 25% or more overlap the decision tree makes fewer total mistakes, but misses more; the real-invoice month decides which world we are in (Day 6 stress test) |
 | V, Evaluation and VI, Operationalization | Not reached. There is nothing to evaluate or deploy |
 
 **Still open**
@@ -1041,3 +1041,25 @@ The drill showed I had compared the rules and the model on different tests and j
 | On the same 5,000 invoices, which has fewer false alarms: the rules or classifier v0.1? | The rules | A tie, 1 each, on the same invoice; they agree on all 5,000 | **Wrong: the model is a copy of the rules** |
 | Are small suppliers wrongly held more often? | Yes | No: 0 wrongful holds for small suppliers. They are held more because they have more real exceptions | **Half right: confused "held more" with "wrongly held more"** |
 | If small suppliers are held more, whose fault is it: the model's or the data's? | The data's | Not applicable: no unfair pattern, and one error is too few to test | **Answered a question the data did not raise** |
+
+**Fixing the top weakness: the generator decided the verdict** (`notebooks/01_generate_data.py`, `notebooks/20_stress_the_verdict.py`, synthetic data)
+
+A notebook review ranked this first: in the Week 1 data every price exception is 3-15% over the PO and every clean bill within 1.5%, so the 2% rule could not lose. I added a realism dial to the generator, off by default, and re-ran scripts 01, 02, 05, 11, 12 and 19: no data or model file changed, so every Week 1 number still stands. Turning the dial up makes that share of price exceptions small overcharges under 2%, and as many clean bills carry an agreed price rise never put on the PO. Both models are trained on one batch and scored with the rules on another.
+
+| Dial | Rules (missed / false alarms) | Decision tree | Logistic regression | Fewest total mistakes |
+|---|---|---|---|---|
+| 0% (Week 1) | 1 / 1 | 1 / 1 | 148 / 1 | Rules and tree tie (2) |
+| 10% | 49 / 48 | 34 / 70 | 205 / 36 | Rules (97 against 104) |
+| 25% | 119 / 119 | 201 / 3 | 290 / 79 | Tree (204 against 238) |
+| 50% | 239 / 238 | 303 / 0 | 420 / 79 | Tree (303 against 477) |
+
+- **"Rules only" holds within a stated scope.** It holds on data where problems sit clearly over the 2% line, and up to about 10% overlap. A month of real invoices shows which world we are in.
+- **The tree wins by going quiet, not by catching more.** At 50% it misses 303 real exceptions against the rules' 239; it wins only because it holds almost no clean bills.
+- **The cost of each mistake decides the winner, and that is a business decision.** If a missed overcharge costs twice a wrongly held bill, the rules win again at 25% (357 against 405). The finance controller sets that weighting before any comparison, not the data scientist after.
+- **The dial is still my design.** Its overlap gives a model nothing but price to learn from. Day 7's harder data is where a model gets real signal.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| At what dial level does a model first make fewer total mistakes than the rules? | 25% | 25% | None |
+| Which model gets there first? | Decision tree | Decision tree; logistic regression never wins | None |
+| When a model wins, how? | Fewer false alarms | Fewer false alarms, while missing more real exceptions | **None, but the deeper point: equal weighting of misses and false alarms decided the winner** |

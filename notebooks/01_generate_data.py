@@ -22,6 +22,13 @@ EQUAL_SHARE = 0.50       # split orders where every part is the same size
 EARLY_SHARE = 0.40       # quantity shorts where the invoice arrives before any goods
 REISSUED_SHARE = 0.40    # duplicates sent again under a new invoice number
 ODD_FORMAT_SHARE = 0.03  # normal invoices typed in a format the vendor does not use
+# Realism dial, OFF by default so the Week 1 data stays exactly the same.
+# At 0, every price exception is 3-15% over the PO and every clean bill is within 1.5%,
+# so the 2% match rule cannot lose: the result is built into the data.
+# Above 0, that share of price exceptions becomes a small overcharge under 2% (the rule misses it),
+# and the same number of clean bills carry a price rise the buyer agreed but never put on the PO
+# (the rule holds them). notebooks/20_stress_the_verdict.py turns this dial.
+PRICE_OVERLAP = 0.0
 
 N_GENUINE = N_INVOICES - N_DUPLICATE
 HOLIDAYS = ["2025-01-01", "2025-05-26", "2025-07-04", "2025-09-01", "2025-11-27",
@@ -148,6 +155,12 @@ po_difference = pd.Series(np.where(rng.random(len(pos)) < 0.6, 0, rng.uniform(-0
                           index=pos["po_number"])
 price_change = np.where(bills["true_cause"] == "price_variance",
                         rng.uniform(0.03, 0.15, N_GENUINE), bills["po_number"].map(po_difference))
+if PRICE_OVERLAP > 0:   # only draws extra random numbers when the dial is on, so the default data is unchanged
+    n_overlap = round(N_PRICE * PRICE_OVERLAP)
+    hidden = rng.choice(np.flatnonzero(bills["true_cause"] == "price_variance"), n_overlap, replace=False)
+    price_change[hidden] = rng.uniform(0.005, 0.019, n_overlap)     # real overcharge, under the 2% rule
+    agreed = rng.choice(np.flatnonzero(bills["true_cause"] == "clean"), n_overlap, replace=False)
+    price_change[agreed] = rng.uniform(0.025, 0.06, n_overlap)      # agreed rise, PO never updated: still clean
 bills["invoice_unit_price"] = (bills["po_unit_price"] * (1 + price_change)).round(2)
 
 # ---------- 7. Add the duplicates: the same bill sent again, 5-30 working days later ----------
@@ -212,7 +225,8 @@ truth = check["true_cause"]
 is_duplicate, is_exception = truth == "duplicate", truth != "clean"
 assert len(check) == N_INVOICES, "Expected exactly 5,000 invoices"
 assert 0.15 <= is_exception.mean() <= 0.20, "Exceptions should be 15-20% of invoices"
-assert (price_rule == (truth == "price_variance")).all(), "Price rule and answer key disagree"
+if PRICE_OVERLAP == 0:   # with the dial on, disagreement is the point
+    assert (price_rule == (truth == "price_variance")).all(), "Price rule and answer key disagree"
 assert running_rule[truth == "quantity_short"].all(), "A quantity short was not visible"
 assert repeat_rule[is_duplicate].all(), "A duplicate was not visible"
 
