@@ -1100,6 +1100,15 @@ Disagreements: 0. Decision, by the rule fixed before opening: keep the match rul
 | Decision: keep the rules or replace them? | Keep the rules | Keep the rules | None |
 | Could this test ever change the decision? | No, the model copies the rules | In principle yes, or it would not be a test; in practice almost impossible under Week 1 conditions | **Right in practice; a test that cannot fail adds proof, not information** |
 
+**Week 1 gate: teach-back without notes** (one topic per exam domain; pass if every Done task can be explained without notes)
+
+| Topic | Grade | Gap | What closes it |
+|---|---|---|---|
+| 1. Data leakage | **Pass, with a correction** | I said a later, date-based holdout would catch a leak. It cannot when the leaked field is in the holdout too: the Day 4 date split scored 100% with the cause column in both halves. I also cited no lab numbers | Rebuild test data as it stood on the invoice day; blank the top input and rescore; forward-test on new invoices with predictions locked first |
+| 2. Label agreement and kappa | Pending | | |
+| 3. Splitting by date | Not answered | | |
+| 4. Why each gate ended where it did | Not started | | |
+
 **Week 1 retrospective**
 
 - **What worked:** predicting before every result, then testing my own conclusions: the stress test, a sealed final batch and a clean rerun of every script. Two no-go decisions avoided about $90,000 of builds (estimate).
