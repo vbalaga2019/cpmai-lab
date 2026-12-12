@@ -40,6 +40,12 @@ All figures come from synthetic practice data or estimates.
 
 **For a sponsor:** Phases I to IV cost about $10,000 (estimate) and avoided a $50,000 build that would not have paid back. The next spending decision depends on the payment terms report and a month of real invoices, not on more modeling.
 
+**Where the final go/no-go comes:** at the end of Phase V, Model Evaluation, before a model goes into live use.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Which ERP gate does the Phase V go/no-go resemble most: system integration testing, user acceptance testing, or the cutover go/no-go? | User acceptance testing | User acceptance testing, with part of the cutover go/no-go. It is judged on rates instead of test scripts, uses data nobody has looked at yet, and asks whether the model beats the cheap option | **Right on UAT, but missed that acceptance continues after go-live** |
+
 ## Day 1
 
 - **Rules decide, machine learning predicts, generative AI drafts, agents act.** The 3-way match stays a rule in Oracle; AI helps with the exceptions after the hold is placed.
