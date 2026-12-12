@@ -1,6 +1,6 @@
 # LinkedIn post #1 (Proof #1): the better score was the worse model
 
-Source: the Day 4 leakage demo in `LEARNINGS.md` (`notebooks/10_simple_model.py` on the `leakage-demo` branch). Synthetic data; the leak was caused on purpose. One lesson, 245 words. Every number was checked against `LEARNINGS.md` on Day 6.
+Source: the Day 4 leakage demo in `LEARNINGS.md` (`notebooks/10_simple_model.py` on the `leakage-demo` branch). Synthetic data; the leak was caused on purpose. One lesson, 249 words. Every number was checked against `LEARNINGS.md` on Day 6.
 
 ---
 
@@ -25,7 +25,7 @@ In every AI vendor demo, I'll now ask:
 
 ERP people already know when each field gets filled in. That's the skill this needs.
 
-Lab write-up: https://github.com/vbalaga2019/cpmai-lab
+Happy to share the write-up on request.
 
 #CPMAI #ERP #AIProjectManagement
 
