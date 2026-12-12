@@ -12,6 +12,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import sys
 
 import joblib
 import pandas as pd
@@ -26,14 +27,23 @@ def fingerprint(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+def refuse(reason):
+    """Stop with one plain line and an error code, so an automated run still sees the stop.
+    Not assert: Python skips asserts in optimized mode (python -O), which would break the seal."""
+    sys.exit(f"REFUSED: {reason}")
+
+
 def main():
     # ---------- 1. Is it still sealed, and is everything exactly as frozen? ----------
-    assert not (SEALED / "opened.json").exists(), "Already opened. Any further use is development, not a final test"
+    if (SEALED / "opened.json").exists():
+        refuse("already opened. Any further use is development, not a final test")
     manifest = json.loads((SEALED / "manifest.json").read_text(encoding="utf-8"))
     for name, digest in manifest["files"].items():
-        assert fingerprint(SEALED / name) == digest, f"{name} changed after sealing"
+        if fingerprint(SEALED / name) != digest:
+            refuse(f"{name} changed after sealing")
     for name, digest in manifest["frozen_contenders"].items():
-        assert fingerprint(ROOT / name) == digest, f"{name} changed after sealing: it needs a new sealed batch"
+        if fingerprint(ROOT / name) != digest:
+            refuse(f"{name} changed after sealing: it needs a new sealed batch")
 
     # ---------- 2. Flag with the frozen contenders, BEFORE reading the answers ----------
     spec = importlib.util.spec_from_file_location("clf", ROOT / "notebooks" / "12_classifier.py")

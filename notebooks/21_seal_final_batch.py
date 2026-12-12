@@ -17,6 +17,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import sys
 
 SEALED_SEED = 3141    # chosen before any result, never used before (Week 1 = 42, new batch = 2026)
 DIAL = 0.0            # same conditions as the claim being tested: the Week 1 data
@@ -32,8 +33,15 @@ def fingerprint(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+def refuse(reason):
+    """Stop with one plain line and an error code, so an automated run still sees the stop.
+    Not assert: Python skips asserts in optimized mode (python -O), which would break the seal."""
+    sys.exit(f"REFUSED: {reason}")
+
+
 def main():
-    assert not OUT.exists(), "A sealed batch already exists. Making another would let you pick the one you like"
+    if OUT.exists():
+        refuse("a sealed batch already exists. Making another would let you pick the one you like")
 
     # Build the batch exactly like the stress test does, in a temporary folder
     spec = importlib.util.spec_from_file_location("stress", ROOT / "notebooks" / "20_stress_the_verdict.py")
