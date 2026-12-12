@@ -1,0 +1,14 @@
+{
+  "sealed_on": "2026-12-12",
+  "seed": 3141,
+  "realism_dial": 0.0,
+  "invoices": 5000,
+  "files": {
+    "invoices.csv": "316a94f76c8a182bfa14d6725cdf4d1f767aa2f64588beb9f086332fc4055001",
+    "answer_key.csv": "d1b263bf6f12a8fe4690a604e3840e93bfb99d66163416c41fc4a593272149b2"
+  },
+  "frozen_contenders": {
+    "notebooks/ap_match.py": "a9f19420356e6bd57b3f288a921e86950350d3cca9dbc02aa619e8a5d592cec9",
+    "models/classifier_v0.1.joblib": "b7d7bbe189472ea4dfc57cd9c796a15db42af4877c47f0246eff5055b74c5fec"
+  }
+}
