@@ -998,3 +998,26 @@ The assistant summarizes and drafts; a clerk approves every email and every rele
 | One-time build and yearly running cost for the assistant | $40,000 build, $12,000 a year | $40,000 build, $15,200 a year | **$3,200 low on running cost: the yearly control tests. The build estimate was written after my guess, so it may be anchored** |
 | Does it pay back within three years? | No | Never: the running cost is more than the benefit | None |
 | Phase I decision | No-go | No-go on the assistant; go on the free tools and fixes. Reopen at about 14,000 exceptions a year, 7.7 net minutes saved, or a bought-in assistant under about $6,800 a year | **None on the decision. Did not name the conditions that would reopen it** |
+
+## Day 6
+
+**Skeptical data owner drill, Phases II to IV** (role-play, 8 questions, no code or data)
+
+An AI played the Director of Enterprise Data at a large manufacturer and asked 8 hard questions about my invoice triage project: 3 on Phase II, 3 on Phase III, 2 on Phase IV. It graded each phase A to F.
+
+- **Cite my own numbers, every answer.** My reasoning held up, but I used lab evidence only when the question handed it to me. The one answer with numbers is the one the data owner said they believed.
+- **Keep thresholds consistent with my own documents.** I said kappa 0.70; my labeling plan says target 0.8, stop under 0.6. A skeptic who has read the plan will catch it.
+- **Judge fairness on the harmful error, not overall accuracy.** Compare, for each supplier size band, how often the model wrongly says "clears on its own", because that is the error that makes a small supplier wait.
+- **Leave out data the model does not need.** Keeping sole traders' bank details out of the extract shrinks the privacy question before Legal sees it.
+- **Compare a model and the rules on the same invoices.** 899 of 900 and 139 of 192 came from different test sets, so they cannot be compared.
+- **A miss caused by information the data does not contain is not a model problem.** No model, ours or a vendor's, can tell a resent bill from a genuine second bill when nothing on the bill shows which delivery it covers.
+
+| Phase | Grade | Strongest point | Gap |
+|---|---|---|---|
+| II, Data Understanding | B | Small masked sample, a contamination rate on 50 "automatic" releases, "paused, not killed" with four tests for reopening | **No own numbers (kappa 0.14, $27,000 trigger, $79,000 baseline); kappa 0.70 contradicts my plan; the "still open on day 3" fallback is also distorted by chasing** |
+| III, Data Preparation | A- | Leakage test plan, field snapshots and column auditing; failed invoices fall back to today's AP queue; three named data team commitments | **Fairness judged on accuracy, not miss rate per group; no data minimization; did not cite 68% to 89% leak lift or 146 of 146 checks** |
+| IV, Model Development | A- | 99.7% treated as a warning sign; missing-information argument and a blind test for vendors | **Compared results from different test sets; proposed a new duplicate rule that would hold monthly fees instead of citing my own fix (check every bill on the PO)** |
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How would a skeptical data owner grade my Phases II to IV? | Not predicted | II = B, III = A-, IV = A- | **Concepts A-grade, evidence C-grade unless the question supplied it** |
