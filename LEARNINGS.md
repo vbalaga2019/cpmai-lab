@@ -899,3 +899,93 @@ The recommendation held: rules only. What changed is how much we can claim.
 - **Finding exceptions and working them are different costs.** Clerks spend about $79,000 a year of time on reviews (estimate). A tool that finds the same exceptions leaves the same reviews, so ask vendors for minutes saved per exception, not only accuracy.
 - **The strongest challenge was about our test, not our answer.** Tidy synthetic data favors the rules. The fix is a month of real invoices, with the rules and any vendor judged on the same ones.
 - **Give the strongest critic a next step to own.** Procurement sends two or three vendors the same six questions, with no commitment to buy.
+
+## Day 6
+
+New Phase I: can AI cut the time a clerk spends *working* each exception? Synthetic data, and I chose the step times myself, so the results test the method, not real AP work.
+
+**Where a clerk's 15 minutes go** (`notebooks/15_exception_work_time.py`, assumed step times scaled to the 15-minute baseline)
+
+| Step | Minutes | Share | Cost a year |
+|---|---|---|---|
+| 1 Open and read the hold | 1.8 | 12% | $9,300 |
+| 2 Review bills and deliveries on the PO | 4.3 | 29% | $22,600 |
+| 3 Write to supplier, buyer or Receiving | 2.9 | 19% | $15,200 |
+| 4 Read replies and chase again | 2.5 | 17% | $13,200 |
+| 5 Decide | 1.2 | 8% | $6,600 |
+| 6 Release and document | 2.4 | 16% | $12,500 |
+
+- **How you group the steps can decide the answer.** PO review is the biggest single step, but writing and chasing together take more (36%).
+- **A breakdown built on assumptions shows structure, not findings.** The numbers need a stopwatch study of 30 real exceptions: about a day's work, and the most important data request of this Phase I.
+- **About two-thirds of the clerk's time is reading and writing text,** the kind of work generative AI suits. Deciding is only 8%.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Which step takes the most clerk time per exception? | Reviewing the PO | Reviewing the PO as a single step (4.3 minutes, 29%). Writing and chasing together take more (5.4 minutes, 36%) | **Half right: it depends on whether "contacting" counts as one step or two, and the times are assumptions** |
+
+**What the free options save** (`notebooks/16_free_alternatives.py`, assumed savings and estimated costs)
+
+| Option | Minutes saved per exception | Saved a year | One-time cost |
+|---|---|---|---|
+| PO history screen | 2.1 | $11,300 | $4,000 |
+| Email templates | 1.2 | $6,100 | $1,500 |
+| Release picklist | 0.9 | $5,000 | $800 |
+| Same-day receipt posting (at most) | Removes exceptions | $12,700 | $0 |
+| Pass price differences up to $50 (at most) | Removes exceptions | $4,400 | $0 |
+
+Minutes per exception fall from 15.0 to 10.8, exceptions worked from 7,043 to about 4,940 a year, and clerk cost from $79,400 to about $40,000.
+
+- **Removing an exception beats speeding it up.** Same-day posting saves every minute of each hold it prevents, at no software cost, just as the receiving fix competed with the hold model.
+- **About $6,300 of one-time work saves about $39,000 a year** (estimates). Any AI proposal is judged against that, not against today.
+- **What is left is a ceiling, not a saving.** AI can only shorten parts of the 10.8 minutes left. Chasing replies (2.5 minutes) is the biggest step no free tool touches.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Minutes per exception the three free tools save, of 15 | 4 | 4.2 | None |
+| Free option that saves the most a year | PO history screen | Same-day receipt posting, $12,700 at most, against $11,300 | **Best tool right, but a process fix that removes exceptions beats it if the dock check confirms late posting** |
+| Yearly clerk cost left for AI to go after, of about $79,000 | $45,000 | About $40,000 | **$5,000 high: the tools and the fixes work together** |
+
+**What an AI assistant adds after the free options** (`notebooks/17_ai_assistant_savings.py`, assumed savings)
+
+The assistant summarizes and drafts; a clerk approves every email and every release. It saves 3.7 of the 10.8 minutes left, the clerk spends 1.0 checking its work, so the net saving is 2.7 minutes. On about 4,940 exceptions that is 222 hours a year, 0.13 of a full-time clerk, worth about $10,000 before any AI costs (estimates). The biggest single saving is reading replies and chasing again (1.2 minutes).
+
+- **Subtract the time to check the AI's work.** It took a quarter of the gross saving here. Ask every vendor whether their "minutes saved" includes review.
+- **Not saving on "decide" is a control choice, not a limit of AI.** It belongs in the risk register, signed by the AP Manager.
+- **A fraction of a clerk is capacity, not cash.** Name what the freed hours will do, or the saving is not real.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Minutes AI saves of the 10.8 left after the free options | 4 | 3.7 before checking, 2.7 after the clerk checks its work | **Right on the gross, 1.3 high on the net: I left out review time** |
+| Which step can AI not speed up? (asked before step 1) | Deciding | No saving claimed on deciding, but because we keep the decision with a person, not because AI cannot help | **Right step, wrong reason: it is a control choice** |
+
+**Risks and controls** (`pm-artifacts/06-ai-assistant-risks-and-controls.md`, judgment, no data)
+
+- **Auditors test whether a control operates, not whether it exists.** A clerk's approval is what makes wrong amounts, wrong addresses and bank-detail requests acceptable. If clerks stop reading, all of them fail together.
+- **Test the human check the way I tested the data checks: plant errors.** Ten drafts a month with a known mistake; stop the pilot if clerks catch fewer than 9 of 10 two months running.
+- **An AI that reads supplier email opens a door for bank-detail fraud.** It must flag and route any remittance or bank change request, never reply to it.
+- **Let Oracle write the numbers.** The AI writes the wording; an automatic check blocks any draft whose figures do not match Oracle.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Which risk would worry an auditor most: wrong amounts, supplier data sent to an AI provider, or clerks approving without reading? | Clerks approving without reading | Clerks approving without reading: it defeats the control that covers the other risks | **None. Missed a risk that was not offered: bank-detail fraud through supplier email** |
+
+**Business case and Phase I decision** (`notebooks/18_assistant_business_case.py`, `pm-artifacts/06-phase-1-assistant-go-no-go.md`, estimates)
+
+| | Amount |
+|---|---|
+| One-time build | $40,000 |
+| Running cost a year, including control tests | $15,200 |
+| Benefit a year, clerk time valued generously | $10,000 |
+| **Net a year** | **About -$5,200: never pays back** |
+
+- **The running cost decides the case, not the build.** The assistant loses money every year even if it were built for free.
+- **Controls belong in the ROI.** The planted-error tests and senior reviews that make the assistant acceptable to an auditor are $3,200 a year, a fifth of the running cost.
+- **Scale decides an AI assistant.** At 2.7 minutes saved, payback in three years needs about 14,000 exceptions a year, 2.9 times our volume. That is a shared service center case, or a feature bought inside an AP product, not a build for one team.
+- **Process fixes do not rescue the AI case.** Without them the net is still about -$900 a year.
+- **Both no-gos rest on numbers I did not measure.** Here I set every step time and saving; the time study of 30 real exceptions is the one action that turns this into a real decision.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| One-time build and yearly running cost for the assistant | $40,000 build, $12,000 a year | $40,000 build, $15,200 a year | **$3,200 low on running cost: the yearly control tests. The build estimate was written after my guess, so it may be anchored** |
+| Does it pay back within three years? | No | Never: the running cost is more than the benefit | None |
+| Phase I decision | No-go | No-go on the assistant; go on the free tools and fixes. Reopen at about 14,000 exceptions a year, 7.7 net minutes saved, or a bought-in assistant under about $6,800 a year | **None on the decision. Did not name the conditions that would reopen it** |
