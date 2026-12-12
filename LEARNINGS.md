@@ -1099,3 +1099,9 @@ Disagreements: 0. Decision, by the rule fixed before opening: keep the match rul
 | On the sealed 5,000 invoices, how many invoices will the rules and classifier v0.1 disagree on? | 0 | 0 | None |
 | Decision: keep the rules or replace them? | Keep the rules | Keep the rules | None |
 | Could this test ever change the decision? | No, the model copies the rules | In principle yes, or it would not be a test; in practice almost impossible under Week 1 conditions | **Right in practice; a test that cannot fail adds proof, not information** |
+
+**Week 1 retrospective**
+
+- **What worked:** predicting before every result, then testing my own conclusions: the stress test, a sealed final batch and a clean rerun of every script. Two no-go decisions avoided about $90,000 of builds (estimate).
+- **What didn't:** my synthetic data built the "rules win" verdict in, I reused a test batch I had called final, and in the drill and teach-back I cited my own numbers only when the question supplied them.
+- **What to change in Week 2:** put one lab number in every answer; before building, seal the test batch and write the decision rule, including what each mistake costs, for the Finance Controller to set; and give Track 3 data a signal the rules do not use.
