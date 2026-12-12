@@ -1021,3 +1021,23 @@ An AI played the Director of Enterprise Data at a large manufacturer and asked 8
 | Question | My prediction | Answer | Gap |
 |---|---|---|---|
 | How would a skeptical data owner grade my Phases II to IV? | Not predicted | II = B, III = A-, IV = A- | **Concepts A-grade, evidence C-grade unless the question supplied it** |
+
+**Weakest piece: the model's evaluation** (`notebooks/19_model_scorecard.py`, synthetic data)
+
+The drill showed I had compared the rules and the model on different tests and judged fairness on accuracy. This scorecard runs both on the same 5,000 new invoices (900 real exceptions) and splits mistakes by supplier size, which is not a model input.
+
+| | Missed | False alarms | Small / Medium / Large wrongly held |
+|---|---|---|---|
+| Match rules | 1 ($11,779) | 1 ($11,779) | 0 / 0 / 1 |
+| Classifier v0.1 | 1 ($11,779) | 1 ($11,779) | 0 / 0 / 1 |
+
+- **Classifier v0.1 is the match rules relearned.** It agrees with them on all 5,000 invoices: no added value, one more thing to maintain and audit.
+- **"Held more" is not "wrongly held more".** Small suppliers have more real exceptions (22% of invoices against 16% for large), so they are held more, but wrongly held 0 times. Only wrongful holds are bias. The data is synthetic with problems spread evenly by size, so real data could differ.
+- **A fairness test needs enough errors to measure.** With one false alarm in total, a rate per group means nothing. A shadow run must run long enough to collect errors before a size comparison counts.
+- **The one miss and the one false alarm are the same mistake.** On PO101653 the resent bill was paid and the genuine bill a few days later was held as the "duplicate". Checking every bill on the PO before releasing a quantity hold catches this; no model does.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| On the same 5,000 invoices, which has fewer false alarms: the rules or classifier v0.1? | The rules | A tie, 1 each, on the same invoice; they agree on all 5,000 | **Wrong: the model is a copy of the rules** |
+| Are small suppliers wrongly held more often? | Yes | No: 0 wrongful holds for small suppliers. They are held more because they have more real exceptions | **Half right: confused "held more" with "wrongly held more"** |
+| If small suppliers are held more, whose fault is it: the model's or the data's? | The data's | Not applicable: no unfair pattern, and one error is too few to test | **Answered a question the data did not raise** |
