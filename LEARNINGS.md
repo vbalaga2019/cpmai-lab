@@ -10,9 +10,17 @@ All figures come from synthetic practice data or estimates.
 
 **Phase IV, Model Development (end of Day 4 and Day 5).** This phase builds candidate models and compares them with the cheapest alternative, not just with each other. I built a decision tree (99.7%, tied with the match rules), a leakage demo (100% in test, catching nothing on the day an invoice arrives), classifier v0.1 tested on 5,000 new invoices, logistic regression (missed 53 of 192 exceptions), Claude prompts with and without AP's policy, a messy-invoice stress test, and a four-way comparison. Every miss traced back to one resent bill that no model could detect, because nothing on the bill says which delivery it covers. The phase ends with a build, buy, prompt or keep-the-rules decision. Mine was **rules only: the $50,000 stays unspent, two gaps get process fixes (invoices with no PO go to a person; check every bill on the PO before releasing a quantity hold), and the rules get tested on a month of real invoices** before anything else is bought.
 
-## Project status (December 11, 2026)
+## Project status (updated December 11, 2026, after Day 6)
 
-**No AI is being built. Every phase so far has recommended against spending the $50,000 build budget, and the matching rules we already have stay in charge.** This is a lab on synthetic data, so "status" means where the practice project stands, not a real deployment.
+**No AI is funded. Both business cases ended in a no-go, and the matching rules we already have stay in charge.** This is a lab on synthetic data, so "status" means where the practice projects stand, not a real deployment. The plan for Days 7 to 12, mapped to the PMI-CPMAI exam domains, is in `STUDY-PLAN.md`.
+
+| Track | Status | Reopens if |
+|---|---|---|
+| 1. Hold triage model (real project) | Closed at Phase II; rules only after Phase IV practice | The payment terms report shows at least $27,000 a year of recoverable discounts, or the rules fail on a month of real invoices |
+| 2. AI assistant for working exceptions (real project) | Phase I no-go; fund the free tools and fixes instead (`pm-artifacts/06-phase-1-assistant-go-no-go.md`) | About 14,000 exceptions a year, a time study showing about 7.7 net minutes saved, or a bought-in assistant under about $6,800 a year |
+| 3. Harder-data model (**practice only**) | Not started. Days 7 to 10 take it through Phases I to VI | Not applicable: it teaches the method and cannot overturn tracks 1 and 2, because its data is designed so AI can win |
+
+**Track 1 by phase**
 
 | Phase | Outcome |
 |---|---|
@@ -37,8 +45,9 @@ All figures come from synthetic practice data or estimates.
   - Check every bill on the PO before releasing a quantity hold.
 - **Vendor question:** Procurement sends two or three vendors the same six questions, with no commitment to buy.
 - **Real data:** every result so far comes from tidy synthetic data. The first real Oracle extract still needs privacy approval, decisions on what one record is and which holds and invoice types to include, and a check that its totals match Oracle's own records.
+- **Track 2 actions:** time 30 real exceptions against the six steps; build the PO history screen, email templates and release picklist (about $6,300 once, estimate); get the go/no-go memo signed.
 
-**For a sponsor:** Phases I to IV cost about $10,000 (estimate) and avoided a $50,000 build that would not have paid back. The next spending decision depends on the payment terms report and a month of real invoices, not on more modeling.
+**For a sponsor:** two AI cases have cost about $10,000 of analysis (estimate) and avoided $90,000 of builds that would not have paid back ($50,000 for the hold model, $40,000 for the assistant). The next spending decisions depend on the payment terms report, a month of real invoices and a 30-exception time study, not on more modeling.
 
 **Where the final go/no-go comes:** at the end of Phase V, Model Evaluation, before a model goes into live use.
 
