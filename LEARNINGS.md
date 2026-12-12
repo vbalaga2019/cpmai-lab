@@ -1105,7 +1105,7 @@ Disagreements: 0. Decision, by the rule fixed before opening: keep the match rul
 | Topic | Grade | Gap | What closes it |
 |---|---|---|---|
 | 1. Data leakage | **Pass, with a correction** | I said a later, date-based holdout would catch a leak. It cannot when the leaked field is in the holdout too: the Day 4 date split scored 100% with the cause column in both halves. I also cited no lab numbers | Rebuild test data as it stood on the invoice day; blank the top input and rescore; forward-test on new invoices with predictions locked first |
-| 2. Label agreement and kappa | Pending | | |
+| 2. Label agreement and kappa | **Pass** | My definition, in my own words: "Percent agreement tells you how often two people matched. Kappa tells you whether that matching means anything." It took a second try: the first was pasted text with numbers that were not mine. I cited no lab numbers, and quoted a 0.70 target that contradicts my own plan | Say it with my evidence: 54% agreement was a kappa of 0.14, close to guessing, while labeling everything clean scored 76%. Use my plan's thresholds: target 0.8, stop under 0.6 |
 | 3. Splitting by date | Not answered | | |
 | 4. Why each gate ended where it did | Not started | | |
 
