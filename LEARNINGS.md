@@ -10,6 +10,36 @@ All figures come from synthetic practice data or estimates.
 
 **Phase IV, Model Development (end of Day 4 and Day 5).** This phase builds candidate models and compares them with the cheapest alternative, not just with each other. I built a decision tree (99.7%, tied with the match rules), a leakage demo (100% in test, catching nothing on the day an invoice arrives), classifier v0.1 tested on 5,000 new invoices, logistic regression (missed 53 of 192 exceptions), Claude prompts with and without AP's policy, a messy-invoice stress test, and a four-way comparison. Every miss traced back to one resent bill that no model could detect, because nothing on the bill says which delivery it covers. The phase ends with a build, buy, prompt or keep-the-rules decision. Mine was **rules only: the $50,000 stays unspent, two gaps get process fixes (invoices with no PO go to a person; check every bill on the PO before releasing a quantity hold), and the rules get tested on a month of real invoices** before anything else is bought.
 
+## Project status (December 11, 2026)
+
+**No AI is being built. Every phase so far has recommended against spending the $50,000 build budget, and the matching rules we already have stay in charge.** This is a lab on synthetic data, so "status" means where the practice project stands, not a real deployment.
+
+| Phase | Outcome |
+|---|---|
+| I, Business Understanding | Conditional go: $10,000 for Phase II only. The $50,000 build budget was held back |
+| II, Data Understanding | Close the model that predicts which holds clear on their own. Oracle never records whether a hold was chased, and the free receiving fix removes the same holds the model would target |
+| III, Data Preparation | The real project goes back to Phase II. Practice modeling on synthetic data was allowed |
+| IV, Model Development | Keep the rules only. No model, vendor tool or AI prompt beat the 3-way match |
+| V, Evaluation and VI, Operationalization | Not reached. There is nothing to evaluate or deploy |
+
+**Still open**
+
+- **Sign-offs:** the decision memos are still marked "Draft for sponsor decision", and their sign-off tables are empty. None of the decisions above has been formally approved.
+- **Cheap checks that could reopen or end the case:**
+  - The week 1 payment terms report from Oracle. The model case reopens only if it shows at least $27,000 a year of recoverable discounts.
+  - The dock check on 30 late receipts.
+  - Running the match rules on a month of real invoices.
+- **Process fixes that need no AI:**
+  - Post receipts on the day goods arrive.
+  - Correct PO prices at source, and test letting anything up to $50 over the PO price through, with the Finance Controller's approval.
+  - Log every chase.
+  - Send invoices with no PO to a person.
+  - Check every bill on the PO before releasing a quantity hold.
+- **Vendor question:** Procurement sends two or three vendors the same six questions, with no commitment to buy.
+- **Real data:** every result so far comes from tidy synthetic data. The first real Oracle extract still needs privacy approval, decisions on what one record is and which holds and invoice types to include, and a check that its totals match Oracle's own records.
+
+**For a sponsor:** Phases I to IV cost about $10,000 (estimate) and avoided a $50,000 build that would not have paid back. The next spending decision depends on the payment terms report and a month of real invoices, not on more modeling.
+
 ## Day 1
 
 - **Rules decide, machine learning predicts, generative AI drafts, agents act.** The 3-way match stays a rule in Oracle; AI helps with the exceptions after the hold is placed.
