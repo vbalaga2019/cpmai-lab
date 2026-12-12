@@ -1076,3 +1076,26 @@ The 2% price tolerance was typed into five scripts, and two of them (the Day 2 b
 |---|---|---|---|
 | Of 11 re-run scripts, how many print different numbers after moving the rules to one place? | 0 | 0; no data or model file changed | None |
 | Why? | No invoice in the data is underbilled by more than 2% | Right: 0 in the Week 1 data and 0 in the new batch | **None. The same pattern as weakness #1: synthetic data hid the bug** |
+
+**Fixing weakness #2: a sealed final test batch** (`notebooks/21_seal_final_batch.py`, `notebooks/22_open_sealed_batch.py`, `data/sealed/`, synthetic data)
+
+The new batch was meant to be scored once, but the rules were fixed against it (the no-PO rule) and scripts 13, 14, 19 and 20 reused it, so it is now a development batch. I sealed a third batch: 5,000 invoices, seed 3141, Week 1 conditions, questions and answers in separate files. Its fingerprints cover the batch, the rules file and the saved model, and `data/sealed/RULES.md` holds the rules for opening, including the decision rule: the model replaces the rules only if it misses fewer real exceptions and holds no more clean bills. The seal was committed (`661c9bf`) before the batch was opened once.
+
+| | Missed | False alarms |
+|---|---|---|
+| Match rules | 0 | 1 |
+| Classifier v0.1 | 0 | 1 |
+
+Disagreements: 0. Decision, by the rule fixed before opening: keep the match rules.
+
+- **Commit the test plan before the test.** The commit date proves to an auditor that the rules came before the results, as with UAT scripts signed off before UAT starts.
+- **Freeze the contenders, not just the data.** The script refuses to run if the rules or the model changed after the seal. A changed contender needs a new sealed batch.
+- **A test whose result is certain adds proof, not information.** The sealed batch told us nothing new, but "rules only" now has a chain of custody. The same lesson as weakness #1: the outcome was built in.
+- **One clean batch does not close a known gap.** The resent bill did not come up this time. Checking every bill on the PO before releasing a quantity hold is still needed.
+- **A sealed batch is spent once opened.** The next final test needs a new seal.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| On the sealed 5,000 invoices, how many invoices will the rules and classifier v0.1 disagree on? | 0 | 0 | None |
+| Decision: keep the rules or replace them? | Keep the rules | Keep the rules | None |
+| Could this test ever change the decision? | No, the model copies the rules | In principle yes, or it would not be a test; in practice almost impossible under Week 1 conditions | **Right in practice; a test that cannot fail adds proof, not information** |

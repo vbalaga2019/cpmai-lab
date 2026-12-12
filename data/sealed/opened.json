@@ -1,0 +1,16 @@
+{
+  "opened_on": "2026-12-12",
+  "invoices": 5000,
+  "real_exceptions": 900,
+  "result": {
+    "Match rules": {
+      "missed": 0,
+      "false_alarms": 1
+    },
+    "Classifier v0.1": {
+      "missed": 0,
+      "false_alarms": 1
+    }
+  },
+  "decision": "Keep the match rules"
+}
