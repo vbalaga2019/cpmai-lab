@@ -1227,3 +1227,25 @@ How the $200 was built, from the Week 1 synthetic data (475 overpriced invoices,
 - **For a sponsor:** ask how much money today's process leaves on the table before asking how good the model is.
 
 ![Net savings by threshold](pm-artifacts/08-savings-by-threshold.png)
+
+**Track 3: what today's match rules miss on harder invoices** (December 17, 2026, practice only, `notebooks/23_harder_batch.py`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Out of 100 of each harder problem, how many do the match rules miss? | Not predicted | Disguised duplicates 1, wrong PO 2, freight or unit errors 0, steady overcharges 100 | **The blind spot is one problem type, not "harder data" in general** |
+
+I added 100 of each problem to a copy of the 5,000-invoice batch, picked at random, with the settings fixed before the run.
+
+| Type | Missed | In 10 other random picks | Why |
+|---|---|---|---|
+| A: disguised duplicate | 1 | 1 to 4 | A new invoice number does not help: the order is now billed for more than was received |
+| B: wrong PO | 2 | 0 to 5 | The other order's receipts or price do not fit the bill |
+| C: freight or unit error | 0 | 0 to 1 | Freight of 2% to 8% breaks the price tolerance; unit errors break price or quantity |
+| D: steady overcharge | 100 | 98 to 100 | Every bill is 1.0% to 1.7% over, inside the 2% tolerance |
+
+- **D is a blind spot in the rule, not a mistake.** Each bill is allowed on its own. The problem only shows across a supplier's bills.
+- **D is small per bill:** a median of $15, and $4,970 across all 100. That is far below the $200 agreed for a missed exception, so the case depends on catching the supplier, not the single invoice.
+- **Side effect:** good invoices held by mistake rose from 1 to 29. A duplicate or wrong-PO bill uses up an order's quantity, so later good bills are held.
+- **Limits:** D's result is built in, because I set the overcharge below the tolerance. A, B and C may look too easy, because receipts in this synthetic data are very tidy.
+- **Proposed next step:** focus Track 3 on D, and test a simple report first (suppliers averaging more than 1% over the PO price). Any model has to beat that report.
+- **For a sponsor:** our controls catch most odd invoices. What they cannot see is a supplier who stays just under the limit every time.
