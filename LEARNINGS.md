@@ -1149,3 +1149,30 @@ Logistic regression on the 1,000 test invoices from Day 5:
 - **The trade has a break-even.** The 201 extra reviews caught 49 more problems, so the change pays off if a missed problem costs more than about $46 on average (estimate).
 - **Two limits.** Spending $11.25 to find a $5 overcharge loses money, and too many false alarms lead clerks to release holds without reading them.
 - **For a sponsor:** which error is worse is a business decision. The Finance Controller sets the cost of each before any models are compared.
+
+**Thresholds and UAT for probabilities** (concept review, costs are estimates)
+
+The model estimates how likely a problem is. The threshold decides what AP does about it. A review costs about $11.25, so it pays off when the chance of a problem times the money at risk is more than that:
+
+| Money at risk | Hold when the chance is above |
+|---|---|
+| $22.50 | 50% |
+| $46 (the break-even above) | About 24% |
+| $682 (a resent bill in the lab) | About 2% |
+
+- **The threshold is a business decision.** It trades money lost against clerk time, like a match tolerance. The data scientist shows the options; the Finance Controller picks one and signs for it.
+- **50% is a common default, not a neutral choice.** Here it only makes sense if a typical miss costs $22.50.
+- **Changing the threshold changes who gets held without retraining the model.** AP's review capacity also limits how low it can go.
+
+**How to run UAT when the output is a probability:** accept rates over a batch, not individual answers. One wrong answer is not a defect.
+
+1. Agree the pass marks first, such as the share of exceptions caught, false alarms per hold, and beating the match rules on the same invoices.
+2. Freeze the model and threshold, and seal the test batch.
+3. Include enough real exceptions. My 50-invoice test had only 5, so one miss moved the result by 20 points.
+4. Run it once and compare with the pass marks, broken down by supplier size and problem type.
+5. Check that the probabilities mean something: of 100 invoices scored at 80%, about 80 should be real problems.
+6. Have AP clerks work real cases: can they understand a hold, act on it and override it?
+7. Keep pass/fail scripts for interfaces, security, the audit trail and the fallback to the rules.
+
+- **Acceptance continues after go-live.** Suppliers and prices change, so run alongside the current process first, then check the rates monthly.
+- **For a sponsor:** you are not signing that the model is always right. You are signing the error rates you can live with, and what happens when it exceeds them.
