@@ -1202,3 +1202,28 @@ How the $200 was built, from the Week 1 synthetic data (475 overpriced invoices,
 - **Small steady overcharges barely pay one bill at a time.** At 1.5% on a typical $2,116 invoice, that is $32, or $16 after recovery. The case depends on catching the supplier's pattern.
 - **Weakest number:** the 50% recovery is a guess. Test whether the winner changes at $710, and confirm the share with the Finance Controller in a real project.
 - **Left out:** short deliveries, because many are timing and the goods arrive later.
+
+**Savings by threshold: the Day 5 model against today's rules** (December 17, 2026, `notebooks/08_evaluate.py`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Which threshold from 0.10 to 0.90 saves the most, and how much a year? | Not predicted | None: net savings are -$15,000 a year at all 17 thresholds, before the $50,000 build | **A model can be 99.9% accurate on both measures and still not be worth buying** |
+
+5,000 invoices, scaled to 60,000 a year. The model and the rules have identical counts:
+
+| Cell | Invoices | Cost each | Cost a year |
+|---|---|---|---|
+| Caught exception | 899 | $7.31 ($11.25 x the 65% worked) | $78,887 |
+| Missed exception | 1 | $200 | $2,400 |
+| False alarm | 1 | $11.25 | $135 |
+| Good invoice passed | 4,099 | $0 | $0 |
+| **Total** | **5,000** | | **$81,422** |
+
+- **Recommendation: keep the rules.** If a threshold had to be set, 0.10 is the tie-break, because it is nearest the break-even of about 0.06. Precision and recall there are both 99.9%.
+- **Why the line is flat:** the tree relearned the match rules. It scores every invoice at 0.003 or below, or at 0.903 or above, so moving the threshold changes no decisions.
+- **There is almost nothing left to save.** Even a perfect model would save only $2,535 a year, or $8,655 at the $710 stress value, against a running cost of $15,000 (estimate).
+- **Baseline used:** the Day 2 rules on these same invoices at the same prices. The Day 2 figure of $79,238 covers review time only, so it leaves out the cost of misses and false alarms.
+- **Not a final test:** these synthetic invoices were already used on Days 5 and 6.
+- **For a sponsor:** ask how much money today's process leaves on the table before asking how good the model is.
+
+![Net savings by threshold](pm-artifacts/08-savings-by-threshold.png)
