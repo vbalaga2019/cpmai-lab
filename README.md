@@ -30,6 +30,14 @@ In an Oracle-style procure-to-pay process, invoices that fail the 3-way match (P
 
 Two no-go decisions avoided about **$90,000 of builds** for about $10,000 of analysis (estimates).
 
+## Is the model worth paying for?
+
+![Net annual savings of the Day 5 model by threshold: a flat line at -$15,000, below today's match rules at $0](pm-artifacts/08-savings-by-threshold.png)
+
+**No, at any threshold.** The model makes the same decisions as today's match rules, so it saves nothing and costs an estimated $15,000 a year to run. The $50,000 build is not in the chart. Moving the threshold from 0.10 to 0.90 changes no decisions, so the line is flat; 0.10 is marked only as a tie-break.
+
+**A model can be 99.9% accurate and still not be worth buying.**
+
 ## The leakage lesson
 
 A small model scored 99.7%. I then added, on purpose, a column AP only knows after investigating: the cause of the problem. The score rose to **100%**. On the day an invoice arrives that column is blank, and the same model **missed all 175 problem invoices**. A date-based split did not catch it.

@@ -1132,6 +1132,16 @@ Disagreements: 0. Decision, by the rule fixed before opening: keep the match rul
 - **Report exceptions caught and false alarms, then put a cost on each.** For AP a miss is usually worse: one resent bill was $11,779, against about $11.25 for a needless review (estimate).
 - **Finance owns the threshold, and UAT accepts rates, not single answers.** Agree the pass marks before the test, and keep checking them after go-live.
 
+**Day 7 result in brief: threshold, dollars and the CFO's decision** (Day 5 model, synthetic data; details below)
+
+| | Result |
+|---|---|
+| **Threshold** | 0.10, only as a tie-break: all 17 thresholds from 0.10 to 0.90 gave the same decisions. Precision and recall are both 99.9% |
+| **Dollar savings** | $0 a year against today's match rules, so -$15,000 a year after running costs, and -$65,000 in year one with the $50,000 build (costs are estimates) |
+| **CFO's decision** (role play) | **Pilot rejected.** The model makes the same decisions as the rules, and nothing has been tested on real invoices. I brought it back with no new evidence, withdrew it, and it was rejected again |
+| **Approved instead** | A test of the price limit on one month of real invoices: up to 120 hours ($5,400), nothing held, four conditions |
+| **What would reopen it** | That test shows a loss on real invoices that a change to the rules cannot fix |
+
 **Confusion matrix, precision and recall** (concept review with Week 1 numbers, synthetic data)
 
 Logistic regression on the 1,000 test invoices from Day 5:

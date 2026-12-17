@@ -115,7 +115,9 @@ def main():
     ax.plot(table["threshold"], table["net"], color=BLUE, linewidth=2, marker="o", markersize=5)
     ax.plot(best["threshold"], best["net"], "o", color=BLUE, markersize=10, markeredgecolor="white", markeredgewidth=2)
     label = f"-${-best['net']:,.0f}" if best["net"] < 0 else f"${best['net']:,.0f}"
-    ax.annotate(f"Recommended {best['threshold']:.2f}: {label} a year", (best["threshold"], best["net"]),
+    # If even the best threshold loses money, say so: "Recommended" would read as advice to accept a loss
+    lead = "No threshold pays" if best["net"] < 0 else f"Recommended {best['threshold']:.2f}"
+    ax.annotate(f"{lead}: {label} a year", (best["threshold"], best["net"]),
                 xytext=(0, 12), textcoords="offset points", color=INK, fontsize=10)
     low, high = min(table["net"].min(), 0), max(table["net"].max(), 0)
     room = max(high - low, 1) * 0.25
