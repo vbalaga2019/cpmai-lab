@@ -1340,3 +1340,44 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **What it could mean for the model:** option 2 cuts the early loss from 48% to 17%, which beats the 24% target proposed for the model in the [draft scope statement](pm-artifacts/07-track-3-scope-statement.md). Under its stop rule, the report would stand alone.
 - **Not proven:** I tried several settings on data already seen and picked the best. In the other picks the loss ranged from 14% to 31%, so it did not always meet the target. Test it on a fresh batch on Day 8, with the 5 bills and 20% fixed beforehand.
 - **For a sponsor:** fairness does not always cost money. The rule was unfair because it measured the wrong thing.
+
+**CFO challenge: should we pilot the Day 5 model?** (December 17, 2026, role play: Claude as CFO, 8 questions, synthetic data)
+
+| Request | CFO decision |
+|---|---|
+| Pilot the model ($50,000 to build, $15,000 a year to run, estimates) | **Rejected.** I withdrew the request myself |
+| Test the price limit on one month of invoices (up to 120 hours, $5,400, nothing held) | **Approved, with four conditions** |
+
+**Why the model was rejected:** it makes the same decisions as the rules, a stricter limit in the rules matches it where it did better, and there is no evidence from real invoices.
+
+**Conditions on the test:**
+
+1. Use the actual overcharge on each invoice, not $200.
+2. Also test 1.0%, on a random sample to stay within 120 hours.
+3. Use the PO price as it was on the invoice date. If it is not available, stop.
+4. Agree names and dates first. January 4 is in the middle of year-end close.
+
+**Stop rules I offered:** savings under $5,400 a year, reviewer agreement (kappa) below 0.6 after one retry, or more than a quarter of the invoices marked "can't tell".
+
+| Question | Grade | Why |
+|---|---|---|
+| 1. First-year value | Strong | One honest number: $65,000 worse off |
+| 2. Where the $200 came from | Strong | Named it as my weakest number |
+| 3. What the evidence proves | Strong | "Nothing" about real invoices |
+| 4. Who won the 25% stress test | Strong | Turned mistakes into dollars |
+| 5. The 10% row I did not show | Good | Honest, but conceded too much |
+| 6. Change the limit on Monday? | **Weakest** | Skipped what could go wrong |
+| 7. Who judges the real invoices | Strong | Separate reviewers, written evidence and a stop line |
+| 8. The exact ask | Strong | Cost, date and stop rules |
+
+**What I missed** (checked afterwards with a quick calculation, no script saved), at the 10% stress level:
+
+| Against today's 2% rule, a year | At $200 a miss | At half of each actual overcharge |
+|---|---|---|
+| The model, before its $15,000 running cost | About $32,000 | About $10,500 |
+| A 1.5% limit in the rules | About $33,000 | About $11,400 |
+
+- **The model did not really win that row.** The 15 extra invoices were small overcharges, with a median of $103, so $200 each was too much. At their real value, the gain does not cover the running cost.
+- **The 1.5% result is partly built in.** Nearly all good invoices in the synthetic data are priced within about 1.5% of the PO. Real prices may vary more, and the extra holds could swamp AP.
+- **Habit to keep:** give the bad news before being asked.
+- **Habit to build:** when the situation changes, check that the price per mistake still fits.
