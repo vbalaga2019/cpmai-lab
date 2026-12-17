@@ -1271,3 +1271,54 @@ Three versions, all fixed before the run, on 100 suppliers (5 overcharging, 95 h
 - **Limits:** each overcharging supplier got 20 such bills, twice the cutoff, and one with fewer than 10 would be missed. The 10 repeats use the same underlying invoices, so they are not fully independent.
 - **A listing is not proof.** Someone checks the contract before challenging a supplier.
 - **For a sponsor:** the blind spot is real, and a standard report closes it. We do not need to buy AI to find it.
+
+**Track 3: how much is overpaid before the supplier report lists each supplier?** (December 17, 2026, practice only, `notebooks/25_speed_test.py`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How much of the $4,970 is gone by the time the report lists the 5 suppliers, and does that justify a model? | Not predicted | $2,404 (48%), after 3 to 7 months. Not enough to justify a model | **A report can find everyone and still find them late** |
+
+- **The case for a model is closer than it looked.** Scaled to 60,000 invoices, $2,404 becomes $28,849 a year, above the $15,000 running cost (estimate).
+- **But that is a best case.** It needs a model that spots every supplier on the first bill. With the agreed 50% recovery (a guess), the loss is about $14,400, before the $50,000 build.
+- **A lower cutoff is faster and free to build, but lists more honest suppliers:**
+
+| Suspicious bills before listing | Gone before listing | Honest suppliers listed (of 95) |
+|---|---|---|
+| 10 | $2,404 | 3 |
+| 7 | $1,327 | 11 |
+| 5 | $834 | 19 |
+| 3 | $499 | 37 |
+
+- **Limits:** the 2% share of overcharged bills is made up, and one supplier (V099) is two-thirds of the money. In 10 other random picks, the loss before listing ran from $513 to $7,740, so a model could look worthwhile at the high end.
+- **For a sponsor:** improve the report first. Consider AI only if the remaining loss is worth more than the model costs.
+
+**Are small vendors flagged unfairly often?** (December 17, 2026, `notebooks/26_vendor_fairness.py`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| At threshold 0.10, do false alarm and miss rates differ by vendor size? | Not predicted | Small vendors are not flagged unfairly. The bias found was against large vendors, in the supplier report | **A higher flag rate is not unfair by itself. Compare how often GOOD invoices are held** |
+
+The Day 5 model at threshold 0.10:
+
+| Size | Held, first batch | Really bad, first batch | False alarms, harder batch | Misses, harder batch |
+|---|---|---|---|---|
+| Small | 22.5% | 22.5% | 0.35% (3 of 869) | 11.3% (42 of 371) |
+| Medium | 16.9% | 16.9% | 0.69% (10 of 1,441) | 9.6% (45 of 470) |
+| Large | 16.2% | 16.2% | 1.07% (16 of 1,490) | 5.7% (26 of 459) |
+
+- **The first batch cannot prove fairness either way:** it had one false alarm and one miss in total, both on large vendors.
+- **In the harder batch, small vendors had the lowest false alarm rate.** The counts are small and the ranges overlap. The match rules gave the same false alarms.
+- **The higher miss rate for small vendors costs us, not them.** It mostly reflects where I put the steady overcharges (40 bills on small vendors, 20 on large).
+
+The supplier report, honest suppliers wrongly listed:
+
+| Size | Cutoff of 5 bills | Cutoff of 10 bills | Typical bills per supplier |
+|---|---|---|---|
+| Small | 0 of 47 | 0 of 47 | 25 |
+| Medium | 5 of 32 | 1 of 32 | 58 |
+| **Large** | **14 of 16** | **2 of 16** | 118 |
+
+- **Why:** 5% to 6% of honest suppliers' bills look suspicious at every size, so large vendors reach a fixed count just by sending more invoices.
+- **Decision for now (proposed by Claude):** keep the cutoff at 10. Next, test a cutoff based on the share of a supplier's bills instead of the count.
+- **Limits:** the data generator gives small vendors more short deliveries and duplicates, so this says nothing about real vendors. A held invoice may also hurt a small vendor more, because it has less cash to wait with.
+- **For a sponsor:** small vendors are held more because they make more errors, not because the system is harder on them. The bias came from a simple report, so fairness checks are not only for AI.
