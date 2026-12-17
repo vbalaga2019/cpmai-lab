@@ -1124,3 +1124,28 @@ Disagreements: 0. Decision, by the rule fixed before opening: keep the match rul
 - **What worked:** predicting before every result, then testing my own conclusions: the stress test, a sealed final batch and a clean rerun of every script. Two no-go decisions avoided about $90,000 of builds (estimate).
 - **What didn't:** my synthetic data built the "rules win" verdict in, I reused a test batch I had called final, and in the drill and teach-back I cited my own numbers only when the question supplied them.
 - **What to change in Week 2:** put one lab number in every answer; before building, seal the test batch and write the decision rule, including what each mistake costs, for the Finance Controller to set; and give Track 3 data a signal the rules do not use.
+
+## Day 7
+
+**Confusion matrix, precision and recall** (concept review with Week 1 numbers, synthetic data)
+
+Logistic regression on the 1,000 test invoices from Day 5:
+
+| | Really an exception | Really clean |
+|---|---|---|
+| **Tool held it** | 139 caught | 1 false alarm |
+| **Tool let it through** | 53 missed | 807 correctly paid |
+
+- **Recall: of the real problems, how many did we catch?** 139 of 192, or 72%. Low recall means bad invoices get paid.
+- **Precision: of the invoices we held, how many were real problems?** 139 of 140, or 99%. Low precision means clerks chase nothing.
+- **The two pull against each other.** Adding "no PO means a person looks" to the rules, on 5,000 messy invoices with 900 real exceptions, traded false alarms for catches:
+
+| Match rules | Missed | False alarms | Recall | Precision |
+|---|---|---|---|---|
+| Before | 52 | 306 | 94% | 73% |
+| After | 3 | 507 | 99.7% | 64% |
+
+- **For AP, a missed exception is usually worse than a false alarm.** A false alarm costs about $11.25 (15 minutes at $45 an hour, estimate), plus a possible late payment. A miss costs the amount overpaid: one resent bill was $11,779, about 1,000 false alarms.
+- **The trade has a break-even.** The 201 extra reviews caught 49 more problems, so the change pays off if a missed problem costs more than about $46 on average (estimate).
+- **Two limits.** Spending $11.25 to find a $5 overcharge loses money, and too many false alarms lead clerks to release holds without reading them.
+- **For a sponsor:** which error is worse is a business decision. The Finance Controller sets the cost of each before any models are compared.
