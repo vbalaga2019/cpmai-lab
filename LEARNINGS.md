@@ -1249,3 +1249,25 @@ I added 100 of each problem to a copy of the 5,000-invoice batch, picked at rand
 - **Limits:** D's result is built in, because I set the overcharge below the tolerance. A, B and C may look too easy, because receipts in this synthetic data are very tidy.
 - **Proposed next step:** focus Track 3 on D, and test a simple report first (suppliers averaging more than 1% over the PO price). Any model has to beat that report.
 - **For a sponsor:** our controls catch most odd invoices. What they cannot see is a supplier who stays just under the limit every time.
+
+**Track 3: can a simple supplier report find the steady overcharges, with no AI?** (December 17, 2026, practice only, `notebooks/24_supplier_report.py`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How many of the 5 overcharging suppliers does a simple report find, and how many honest ones does it wrongly list? | Not predicted | The average price report first proposed: 3 found, 50 wrongly listed. Counting suspicious bills: all 5 found, 3 wrongly listed | **How the report is written matters more than whether it uses AI** |
+
+Three versions, all fixed before the run, on 100 suppliers (5 overcharging, 95 honest):
+
+| Version | Found (of 5) | Honest suppliers listed | In 10 other random picks |
+|---|---|---|---|
+| 1: all bills, average more than 1% over the PO | 3 | 50 | 2 to 4 found, 40 to 52 listed |
+| 2: passed bills only, same average | 1 | 0 | 0 to 3 found, 0 listed |
+| **3: 10 or more passed bills at 1% to 2% over** | **5** | **3** | **5 found every time, 2 to 4 listed** |
+
+- **Why the averages failed:** a few large overcharges, which the rules already hold, push honest suppliers over the line. Without them, normal bills hide the pattern: V099 had 20 overcharged bills among 82, so its average was only 0.40%.
+- **Why counting works:** it looks for repeated behavior, so neither one big error nor many normal bills affects it.
+- **No case for a model yet on accuracy.** The report finds all 5, so a model could only save checking about 3 extra suppliers.
+- **Speed is the open question.** The report needs 10 suspicious bills before it lists a supplier. What is overpaid before then is the most a faster model could save. Not tested yet.
+- **Limits:** each overcharging supplier got 20 such bills, twice the cutoff, and one with fewer than 10 would be missed. The 10 repeats use the same underlying invoices, so they are not fully independent.
+- **A listing is not proof.** Someone checks the contract before challenging a supplier.
+- **For a sponsor:** the blind spot is real, and a standard report closes it. We do not need to buy AI to find it.
