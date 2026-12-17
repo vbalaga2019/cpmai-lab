@@ -10,15 +10,15 @@ All figures come from synthetic practice data or estimates.
 
 **Phase IV, Model Development (end of Day 4 and Day 5).** This phase builds candidate models and compares them with the cheapest alternative, not just with each other. I built a decision tree (99.7%, tied with the match rules), a leakage demo (100% in test, catching nothing on the day an invoice arrives), classifier v0.1 tested on 5,000 new invoices, logistic regression (missed 53 of 192 exceptions), Claude prompts with and without AP's policy, a messy-invoice stress test, and a four-way comparison. Every miss traced back to one resent bill that no model could detect, because nothing on the bill says which delivery it covers. The phase ends with a build, buy, prompt or keep-the-rules decision. Mine was **rules only: the $50,000 stays unspent, two gaps get process fixes (invoices with no PO go to a person; check every bill on the PO before releasing a quantity hold), and the rules get tested on a month of real invoices** before anything else is bought.
 
-## Project status (updated December 11, 2026, after Day 6)
+## Project status (updated December 17, 2026, after Day 7)
 
-**No AI is funded. Both business cases ended in a no-go, and the matching rules we already have stay in charge.** This is a lab on synthetic data, so "status" means where the practice projects stand, not a real deployment. The plan for Days 7 to 12, mapped to the PMI-CPMAI exam domains, is in `STUDY-PLAN.md`.
+**No AI is funded. Both business cases ended in a no-go, and the matching rules we already have stay in charge.** This is a lab on synthetic data, so "status" means where the practice projects stand, not a real deployment. The plan for Days 8 to 12, mapped to the PMI-CPMAI exam domains, is in `STUDY-PLAN.md`.
 
 | Track | Status | Reopens if |
 |---|---|---|
 | 1. Hold triage model (real project) | Closed at Phase II; rules only after Phase IV practice | The payment terms report shows at least $27,000 a year of recoverable discounts, or the rules fail on a month of real invoices |
 | 2. AI assistant for working exceptions (real project) | Phase I no-go; fund the free tools and fixes instead (`pm-artifacts/06-phase-1-assistant-go-no-go.md`) | About 14,000 exceptions a year, a time study showing about 7.7 net minutes saved, or a bought-in assistant under about $6,800 a year |
-| 3. Harder-data model (**practice only**) | Not started. Days 7 to 10 take it through Phases I to VI | Not applicable: it teaches the method and cannot overturn tracks 1 and 2, because its data is designed so AI can win |
+| 3. Steady supplier overcharges (**practice only**) | Phase I and II gates approved December 17. Supplier report, no AI: go, with conditions before real use. Model: no-go for funding, practice only (`pm-artifacts/07-track-3-phase-1-2-gates.md`) | Overcharges left after an improved report are clearly worth more than $15,000 a year on real data, with at least 50 confirmed overcharging suppliers to learn from. It cannot overturn tracks 1 and 2 |
 
 **Track 1 by phase**
 
@@ -32,17 +32,18 @@ All figures come from synthetic practice data or estimates.
 
 **Still open**
 
-- **Sign-offs:** the decision memos are still marked "Draft for sponsor decision", and their sign-off tables are empty. None of the decisions above has been formally approved.
+- **Sign-offs:** the decision memos are still marked "Draft for sponsor decision", and their sign-off tables are empty. None of the track 1 and 2 decisions has been formally approved. The track 3 scope, data settings and gates were approved by me as sponsor (practice role) on December 17.
 - **Cheap checks that could reopen or end the case:**
   - The week 1 payment terms report from Oracle. The model case reopens only if it shows at least $27,000 a year of recoverable discounts.
   - The dock check on 30 late receipts.
-  - Running the match rules on a month of real invoices.
+  - Running the match rules on a month of real invoices, at price limits of 2%, 1.5% and 1.0%. The CFO approved this test in the Day 7 role play, with four conditions.
 - **Process fixes that need no AI:**
   - Post receipts on the day goods arrive.
   - Correct PO prices at source, and test letting anything up to $50 over the PO price through, with the Finance Controller's approval.
   - Log every chase.
   - Send invoices with no PO to a person.
   - Check every bill on the PO before releasing a quantity hold.
+- **Track 3 on Day 8, in this order:** make new batches with the approved settings, lock the sealed batch, test the share-based report (5 bills and 20%), and only then build the practice model. If the report meets the targets, the stop rule applies.
 - **Vendor question:** Procurement sends two or three vendors the same six questions, with no commitment to buy.
 - **Real data:** every result so far comes from tidy synthetic data. The first real Oracle extract still needs privacy approval, decisions on what one record is and which holds and invoice types to include, and a check that its totals match Oracle's own records.
 - **Track 2 actions:** time 30 real exceptions against the six steps; build the PO history screen, email templates and release picklist (about $6,300 once, estimate); get the go/no-go memo signed.
@@ -1381,3 +1382,17 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **The 1.5% result is partly built in.** Nearly all good invoices in the synthetic data are priced within about 1.5% of the PO. Real prices may vary more, and the extra holds could swamp AP.
 - **Habit to keep:** give the bad news before being asked.
 - **Habit to build:** when the situation changes, check that the price per mistake still fits.
+
+**Track 3 gates: Phases I and II** (December 17, 2026, practice only, approved by me as sponsor, `pm-artifacts/07-track-3-phase-1-2-gates.md`)
+
+| Gate | Supplier report (no AI) | Model |
+|---|---|---|
+| Phase I: is it worth doing? | Go | No-go for funding; go as practice only |
+| Phase II: is the data good enough? | Conditional go | Conditional go as practice only |
+
+- **The report looks worth doing:** about $11,100 a year after analyst time, before setup and upkeep. It rests on two unproven estimates: 2% of bills overcharged, and half the money recovered anyway.
+- **The model does not pay.** Even a perfect one would save about $14,400 a year, against $15,000 to run and $50,000 to build (estimates).
+- **Conditions before real use of the report:** 48 of 50 PO prices agree with signed contracts, the PO price on the invoice date can be captured, unit of measure is added, and an AP analyst is named.
+- **Volume stops the model.** The decision is about suppliers, not invoices, and only 5 of 100 suppliers overcharge. The sealed test and training need about 70.
+- **The targets were set before any model exists:** find every overcharging supplier, cut the early loss from 48% to 24% or less, and wrongly list no more than 3% of honest suppliers.
+- **For a sponsor:** one project can get different answers for different parts. Splitting the decision lets the useful part go ahead without funding the part that does not pay.
