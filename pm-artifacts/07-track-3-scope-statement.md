@@ -2,12 +2,12 @@
 
 **Methodology:** CPMAI Phase I, Business Understanding
 **Date:** 2026-12-17
-**Status:** Draft for sponsor review
+**Status:** Approved by the sponsor on 2026-12-17 (practice role). Confirmations from the AP Manager and Finance Controller are still open
 **Evidence:** [LEARNINGS.md, Day 7](../LEARNINGS.md)
 
 > **Practice case.** The company is fictional and the data is synthetic. This track practices the method. It does not reopen the no-go decisions on hold triage (Track 1) or the AI assistant (Track 2).
 
-**Labels:** **[Practice data]** is counted from synthetic invoices. **[Estimate]** is an assumption to confirm with the named owner. **[Proposed]** needs approval.
+**Labels:** **[Practice data]** is counted from synthetic invoices. **[Estimate]** is an assumption to confirm with the named owner.
 
 ## The problem
 
@@ -38,7 +38,7 @@ Deliver a supplier report, with no AI, that lists suppliers who repeatedly bill 
 | Evaluation on data neither has seen, with a go/no-go | Day 9 |
 | Deployment, monitoring and fallback plan, if Day 9 is a go | Day 10 |
 
-## Success criteria [Proposed]
+## Success criteria (approved by the sponsor; Finance Controller to confirm)
 
 The supplier report is the bar. Today it finds all 5 overcharging suppliers **[Practice data]**.
 
@@ -77,8 +77,8 @@ The supplier report is the bar. Today it finds all 5 overcharging suppliers **[P
 | Large suppliers are listed for sending more bills | Test the share-based cutoff and report results by vendor size |
 | An honest supplier is accused | A person checks the contract first |
 
-## Decisions needed
+## Decisions
 
-1. **Sponsor:** approve the scope, including a practice model that may never be used.
+1. **Sponsor:** approve the scope, including a practice model that may never be used. **Approved 2026-12-17.**
 2. **AP Manager:** confirm the cutoff of 10 bills, and how many suppliers AP can check each month.
 3. **Finance Controller:** approve the success criteria and the 50% recovery assumption.
