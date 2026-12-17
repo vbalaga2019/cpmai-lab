@@ -2,7 +2,7 @@
 
 **Methodology:** CPMAI Phase V, Model Evaluation
 **Date:** 2026-12-17
-**Status:** Draft for sponsor decision
+**Status:** Approved by the sponsor on 2026-12-17 (practice role): no-go
 **Model:** Classifier v0.1, the Day 5 decision tree (Track 1)
 **Follows:** [Phase IV decision memo](05-build-buy-prompt-decision.md)
 
@@ -10,7 +10,7 @@
 
 **Labels:** **[Practice data]** is counted from synthetic invoices. **[Estimate]** is an assumption to confirm with the named owner.
 
-## Recommendation
+## Decision
 
 **No-go. Do not pilot or deploy the model. Keep the match rules.**
 
@@ -49,6 +49,7 @@ Criteria 2 to 5 use a batch that had already been used in earlier tests. Criteri
 | December 11 | Phase IV: keep the rules |
 | December 12 | Sealed test opened once: keep the rules |
 | December 17 | CFO challenge (role play): pilot rejected. One test of the price limit approved instead |
+| December 17 | Phase V gate: no-go, approved by the sponsor |
 
 ## What happens next
 
@@ -67,5 +68,5 @@ All three would be needed:
 
 | Decision | Recommended | Sponsor's decision | Date |
 |---|---|---|---|
-| Deploy or pilot classifier v0.1 | No-go | | |
-| Use these criteria, set in advance, for any future model | Approve | | |
+| Deploy or pilot classifier v0.1 | No-go | Approved: no-go | 2026-12-17 |
+| Use these criteria, set in advance, for any future model | Approve | Approved | 2026-12-17 |
