@@ -1322,3 +1322,21 @@ The supplier report, honest suppliers wrongly listed:
 - **Decision for now (proposed by Claude):** keep the cutoff at 10. Next, test a cutoff based on the share of a supplier's bills instead of the count.
 - **Limits:** the data generator gives small vendors more short deliveries and duplicates, so this says nothing about real vendors. A held invoice may also hurt a small vendor more, because it has less cash to wait with.
 - **For a sponsor:** small vendors are held more because they make more errors, not because the system is harder on them. The bias came from a simple report, so fairness checks are not only for AI.
+
+**Two ways to close the vendor size gap in the supplier report** (December 17, 2026, practice only; a quick calculation, no script saved. Not fixed yet, by choice)
+
+The gap: the report wrongly lists 2 of 16 honest large suppliers and no small ones.
+
+| | Honest large suppliers listed (of 16) | All honest suppliers listed (of 95) | Overpaid before listing | Effect on savings a year |
+|---|---|---|---|---|
+| Today: 10 suspicious bills for everyone | 2 | 3 | $2,404 | - |
+| 1. Higher cutoff for large suppliers: 15 bills | 0 | 1 | $2,774 | Costs about $2,200 |
+| 2. Share of bills: at least 5 suspicious, and 20% or more of the supplier's bills so far | 0 | 2 | $834 | Gains about $9,400 |
+
+Savings are scaled to 60,000 invoices with half of any overpayment recovered later (both estimates). Both options still found all 5 overcharging suppliers, here and in 10 other random picks.
+
+- **Trade-off of option 1:** easy to explain, but a large supplier who really overcharges goes unnoticed for longer, and AP must justify treating suppliers differently by size.
+- **Trade-off of option 2:** one rule for everyone, but a supplier who overcharges on fewer than 20% of their bills is never listed. The $9,400 leaves out that risk, because no supplier in this data behaves that way.
+- **What it could mean for the model:** option 2 cuts the early loss from 48% to 17%, which beats the 24% target proposed for the model in the [draft scope statement](pm-artifacts/07-track-3-scope-statement.md). Under its stop rule, the report would stand alone.
+- **Not proven:** I tried several settings on data already seen and picked the best. In the other picks the loss ranged from 14% to 31%, so it did not always meet the target. Test it on a fresh batch on Day 8, with the 5 bills and 20% fixed beforehand.
+- **For a sponsor:** fairness does not always cost money. The rule was unfair because it measured the wrong thing.
