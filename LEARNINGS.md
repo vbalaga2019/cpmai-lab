@@ -28,11 +28,12 @@ All figures come from synthetic practice data or estimates.
 | II, Data Understanding | Close the model that predicts which holds clear on their own. Oracle never records whether a hold was chased, and the free receiving fix removes the same holds the model would target |
 | III, Data Preparation | The real project goes back to Phase II. Practice modeling on synthetic data was allowed |
 | IV, Model Development | Keep the rules only. No model, vendor tool or AI prompt beat the 3-way match on synthetic data built so the 2% rule could not lose. With 25% or more overlap the decision tree makes fewer total mistakes, but misses more; the real-invoice month decides which world we are in (Day 6 stress test) |
-| V, Evaluation and VI, Operationalization | Not reached. There is nothing to evaluate or deploy |
+| V, Model Evaluation | Practice gate on December 17: no-go for classifier v0.1, approved by me as sponsor (practice role). It ties with the rules on the sealed test and loses $15,000 a year (estimate) (`pm-artifacts/08-phase-5-evaluation-gate.md`) |
+| VI, Operationalization | Not reached. There is nothing to deploy |
 
 **Still open**
 
-- **Sign-offs:** the decision memos are still marked "Draft for sponsor decision", and their sign-off tables are empty. None of the track 1 and 2 decisions has been formally approved. The track 3 scope, data settings and gates were approved by me as sponsor (practice role) on December 17.
+- **Sign-offs:** the decision memos are still marked "Draft for sponsor decision", and their sign-off tables are empty. None of the track 1 and 2 decisions from Phases I to IV has been formally approved. The track 3 scope, data settings and gates were approved by me as sponsor (practice role) on December 17.
 - **Cheap checks that could reopen or end the case:**
   - The week 1 payment terms report from Oracle. The model case reopens only if it shows at least $27,000 a year of recoverable discounts.
   - The dock check on 30 late receipts.
@@ -1406,3 +1407,20 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **Volume stops the model.** The decision is about suppliers, not invoices, and only 5 of 100 suppliers overcharge. The sealed test and training need about 70.
 - **The targets were set before any model exists:** find every overcharging supplier, cut the early loss from 48% to 24% or less, and wrongly list no more than 3% of honest suppliers.
 - **For a sponsor:** one project can get different answers for different parts. Splitting the decision lets the useful part go ahead without funding the part that does not pay.
+
+**Phase V gate: no-go for the Day 5 model** (December 17, 2026, practice only, approved by me as sponsor, `pm-artifacts/08-phase-5-evaluation-gate.md`)
+
+| Criterion | Result | Met? |
+|---|---|---|
+| 1. Beats the rules on sealed data | Tie: both missed 0 and wrongly held 1 of 5,000 | **No** |
+| 2. Pays for itself | -$15,000 a year at every threshold (estimate) | **No** |
+| 3. Catches 99% of exceptions | 99.9% | Yes |
+| 4. 99% of holds are real problems | 99.9% | Yes |
+| 5. Fair to small vendors | 0 wrongly held, but too few errors to tell | **Not proven** |
+| 6. Holds up on messy invoices | About $7,900 worse than the rules per 5,000 invoices (estimate) | **No** |
+| 7. Works on real invoices | Not tested | **No** |
+
+- **Only criterion 1 was set before its test** (committed December 12, before the sealed batch was opened). The others were written after the results, so they explain the decision but are weaker evidence. The no-go stands on criterion 1 alone.
+- **A model can pass on accuracy and fail the gate.** Accuracy shows it works, not that it is worth buying.
+- **Approved for next time:** these criteria apply to any future model, and must be set before testing.
+- **For a sponsor:** agree the acceptance criteria, including what each mistake costs, before seeing any results.

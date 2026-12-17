@@ -19,6 +19,7 @@ In an Oracle-style procure-to-pay process, invoices that fail the 3-way match (P
 | II, Data Understanding | Feasibility check, 11-check quality scorecard (146 of 146 planted problems caught), labeling exercise | Close the hold triage model: Oracle never records whether a hold was chased, so the label does not exist |
 | III, Data Preparation | Repeatable pipeline, date-based split, leakage, privacy and bias checks | Real project back to Phase II; practice modeling allowed |
 | IV, Model Development | Decision tree, logistic regression, Claude prompts, messy-invoice test, all against the rules | Keep the rules; the $50,000 stays unspent |
+| V, Model Evaluation | Seven acceptance criteria, a sealed test, savings by threshold, vendor size check, CFO challenge (role play) | No-go: the model ties with the rules and would lose about $15,000 a year (estimate) |
 
 ## Week 1 results
 
