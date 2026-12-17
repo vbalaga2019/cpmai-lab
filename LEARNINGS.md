@@ -1127,6 +1127,10 @@ Disagreements: 0. Decision, by the rule fixed before opening: keep the match rul
 
 ## Day 7
 
+- **Accuracy hides misses when problems are rare.** Paying everything unchecked scored 80.8% on my 1,000 test invoices. Logistic regression scored 94.6% and still missed 53 of 192 exceptions.
+- **Report exceptions caught and false alarms, then put a cost on each.** For AP a miss is usually worse: one resent bill was $11,779, against about $11.25 for a needless review (estimate).
+- **Finance owns the threshold, and UAT accepts rates, not single answers.** Agree the pass marks before the test, and keep checking them after go-live.
+
 **Confusion matrix, precision and recall** (concept review with Week 1 numbers, synthetic data)
 
 Logistic regression on the 1,000 test invoices from Day 5:
