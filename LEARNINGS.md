@@ -1180,3 +1180,25 @@ The model estimates how likely a problem is. The threshold decides what AP does 
 
 - **Acceptance continues after go-live.** Suppliers and prices change, so run alongside the current process first, then check the rates monthly.
 - **For a sponsor:** you are not signing that the model is always right. You are signing the error rates you can live with, and what happens when it exceeds them.
+
+**Dollar values for Track 3, agreed December 17, 2026, before any model or new data** (practice only; proposed by Claude, accepted by me)
+
+| Item | Value | Basis |
+|---|---|---|
+| Missed exception | **$200** | Typical loss on an overpriced or duplicate invoice, assuming half is recovered later (estimate) |
+| False alarm | **$11.25** | 15 minutes at $45 an hour (estimate) |
+| Good invoice auto-passes | **$0 extra** | The match rules already pass almost all of them |
+
+How the $200 was built, from the Week 1 synthetic data (475 overpriced invoices, 40 duplicates):
+
+| If the invoice were simply paid | Median | Average |
+|---|---|---|
+| Overpriced: amount overpaid | $330 | $1,071 |
+| Duplicate: full amount | $1,478 | $5,506 |
+| Blended, half recovered | About $210 | About $710 |
+
+- **What the values mean:** accept up to about 17 false alarms to catch one more exception, and hold an invoice when the chance of a problem is above about 6%.
+- **Do not count the same 15 minutes twice.** Auto-passing a good invoice saves a review only if someone would otherwise have done one, and a false alarm already carries that cost.
+- **Small steady overcharges barely pay one bill at a time.** At 1.5% on a typical $2,116 invoice, that is $32, or $16 after recovery. The case depends on catching the supplier's pattern.
+- **Weakest number:** the 50% recovery is a guess. Test whether the winner changes at $710, and confirm the share with the Finance Controller in a real project.
+- **Left out:** short deliveries, because many are timing and the goods arrive later.
