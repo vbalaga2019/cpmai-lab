@@ -1,12 +1,51 @@
 // AP review queue (practice app, synthetic data).
-// Loads queue.json, lists flagged invoices highest risk first, and records each decision in this browser.
+// Loads queue.json, lists flagged invoices with the most money at risk first, shows the PO and receipt
+// figures, and records each decision, with a reason code, in this browser.
 //
 // Decisions are kept as a log that is only ever added to: an Undo adds an "undo" row rather than
 // erasing the earlier decision. That keeps a full audit trail, as the human-in-the-loop design asks.
 
-const STORAGE_KEY = "cpmai-ap-decisions-v1";
+// v2: "reject" now means return the invoice to the supplier, and every decision has a reason code.
+// v1 decisions meant something different, so they are kept apart (still in the browser, not shown here).
+const STORAGE_KEY = "cpmai-ap-decisions-v2";
+
+// The three actions a clerk can take, and the reason codes allowed for each
+const ACTIONS = {
+  approve: {
+    label: "Approve",
+    meaning: "release the hold and pay",
+    reasons: {
+      PRICE_AGREED: "Buyer confirmed the new price",
+      RECEIPT_POSTED: "Goods now received in full",
+      WITHIN_POLICY: "Within policy after review",
+      OTHER: "Other",
+    },
+  },
+  buyer: {
+    label: "Send to buyer",
+    meaning: "keep on hold and ask the buyer",
+    reasons: {
+      CONFIRM_PRICE: "Confirm price or amend the PO",
+      CONFIRM_RECEIPT: "Confirm goods received",
+      CONFIRM_BOTH: "Confirm price and receipt",
+      OTHER: "Other",
+    },
+  },
+  reject: {
+    label: "Reject",
+    meaning: "return the invoice to the supplier",
+    reasons: {
+      CREDIT_NEEDED: "Wrong price: request a credit or corrected invoice",
+      NOT_DELIVERED: "Billed for goods not delivered",
+      DUPLICATE: "Duplicate invoice",
+      NO_PO: "No valid PO",
+      OTHER: "Other",
+    },
+  },
+};
+
 let queue = null;            // the contents of queue.json
-let log = loadLog();         // [{invoice_id, decision, decided_at, model, threshold}, ...]
+let log = loadLog();         // [{invoice_id, decision, reason_code, reason, decided_at, model, threshold}, ...]
 
 // ---------- Saving and reading the decision log in this browser ----------
 function loadLog() {
@@ -31,11 +70,13 @@ function currentDecision(invoiceId) {
   return null;
 }
 
-function record(invoice, decision) {
+function record(invoice, decision, reasonCode) {
   log.push({
     invoice_id: invoice.invoice_id,
-    decision: decision,                       // "approve", "reject" or "undo"
-    decided_at: new Date().toISOString(),     // UTC time, for example 2026-12-17T14:03:22.104Z
+    decision: decision,                                         // "approve", "buyer", "reject" or "undo"
+    reason_code: reasonCode || "",
+    reason: reasonCode ? ACTIONS[decision].reasons[reasonCode] : "",
+    decided_at: new Date().toISOString(),                       // UTC time, for example 2026-12-17T14:03:22.104Z
     model: queue.model,
     threshold: queue.threshold,
   });
@@ -44,28 +85,72 @@ function record(invoice, decision) {
 
 // ---------- Drawing the page ----------
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const count = new Intl.NumberFormat("en-US");
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null) node.textContent = text;   // textContent, never innerHTML
+  if (className) node.className = className;
+  return node;
+}
 
 function cell(row, text, className) {
-  const td = document.createElement("td");
-  td.textContent = text;                      // textContent, never innerHTML: data is shown, not run
-  if (className) td.className = className;
+  const td = el("td", text, className);
   row.appendChild(td);
   return td;
 }
 
+// A small table: PO, receipts and this bill, with any mismatch in red
+function evidence(invoice) {
+  const box = el("table", null, "evidence");
+  const show = (v, fmt) => (v === null || v === undefined ? "none" : fmt(v));
+  const priceOver = invoice.po_unit_price !== null && invoice.invoice_unit_price > invoice.po_unit_price;
+  const shortThen = invoice.billed_to_date > invoice.received_to_date;   // short when the bill arrived
+  const shortNow = invoice.billed_to_date > invoice.received_now;        // still short today
+
+  const priceRow = el("tr");
+  priceRow.append(el("th", "Unit price"),
+    el("td", `PO ${show(invoice.po_unit_price, money.format)}`),
+    el("td", `Billed ${money.format(invoice.invoice_unit_price)}`, priceOver ? "mismatch" : ""));
+
+  const qtyRow = el("tr");
+  qtyRow.append(el("th", "Units on PO"),
+    el("td", `Ordered ${show(invoice.po_quantity, count.format)}`),
+    el("td", `Billed ${count.format(invoice.billed_to_date)}`, shortNow ? "mismatch" : ""),
+    el("td", `Received by invoice date ${count.format(invoice.received_to_date)}`, shortThen ? "mismatch" : ""),
+    el("td", `Received now ${count.format(invoice.received_now)}`, shortNow ? "mismatch" : "ok"));
+
+  const rows = [priceRow, qtyRow];
+  if (shortThen && !shortNow) {
+    // The model flagged a shortage that later receipts have covered: likely ready to release
+    const resolved = el("tr");
+    const text = el("td", "Goods have arrived since the invoice: the quantity problem is resolved.", "ok");
+    text.colSpan = 5;
+    resolved.append(text);
+    rows.push(resolved);
+  }
+  const note = el("tr");
+  const noteCell = el("td", `This invoice: ${count.format(invoice.invoice_quantity)} units. ` +
+    "Billed and received are totals on the PO.", "small");
+  noteCell.colSpan = 5;
+  note.append(noteCell);
+  rows.push(note);
+
+  box.append(...rows);
+  return box;
+}
+
 function drawRow(invoice, rank) {
-  const row = document.createElement("tr");
+  const row = el("tr");
   row.dataset.id = invoice.invoice_id;
 
   cell(row, rank);
 
   const inv = cell(row, invoice.invoice_number);
-  const detail = document.createElement("div");
-  detail.className = "small";
-  detail.textContent = `${invoice.invoice_id} · ${invoice.po_number || "no PO"} · ${invoice.invoice_date}`;
-  inv.appendChild(detail);
+  inv.appendChild(el("div", `${invoice.invoice_id} · ${invoice.po_number || "no PO"} · ${invoice.invoice_date}`, "small"));
 
   cell(row, invoice.vendor_name || invoice.vendor_id);
+  cell(row, money.format(invoice.at_risk), "num risk");
   cell(row, money.format(invoice.amount), "num");
   cell(row, invoice.score.toFixed(3), "num");
 
@@ -74,68 +159,73 @@ function drawRow(invoice, rank) {
     why.textContent = "No single check stood out";
     why.className = "none";
   } else {
-    const list = document.createElement("ol");
-    for (const reason of invoice.reasons) {
-      const li = document.createElement("li");
-      li.textContent = reason;
-      list.appendChild(li);
-    }
+    const list = el("ol");
+    for (const reason of invoice.reasons) list.appendChild(el("li", reason));
     why.appendChild(list);
-    if (invoice.reasons.length === 1) {
-      const only = document.createElement("div");
-      only.className = "small";
-      only.textContent = "Only one check drove this flag";
-      why.appendChild(only);
-    }
   }
+  why.appendChild(evidence(invoice));
 
-  drawDecision(cell(row, ""), row, invoice);
+  drawDecision(cell(row, "", "decision"), row, invoice);
   return row;
 }
 
-// The last column: two buttons, or the decision already made with an Undo button
-function drawDecision(td, row, invoice) {
+// The last column: the three actions, a reason picker, or the decision already made
+function drawDecision(td, row, invoice, pending) {
   td.replaceChildren();
   const done = currentDecision(invoice.invoice_id);
   row.classList.toggle("decided", Boolean(done));
 
   if (done) {
-    const status = document.createElement("div");
-    status.className = done.decision === "approve" ? "status-approve" : "status-reject";
-    status.textContent = done.decision === "approve" ? "Approved" : "Rejected";
-    const when = document.createElement("div");
-    when.className = "small";
-    when.textContent = new Date(done.decided_at).toLocaleString();
-    td.append(status, when, button("Undo", "", () => decide(td, row, invoice, "undo")));
+    // Already decided: show it, with an Undo
+    td.append(el("div", ACTIONS[done.decision].label, `status-${done.decision}`),
+      el("div", done.reason, "small"),
+      el("div", new Date(done.decided_at).toLocaleString(), "small"),
+      button("Undo", "", () => decide(td, row, invoice, "undo")));
+  } else if (pending) {
+    // An action was chosen: the clerk must pick a reason before it is recorded
+    const action = ACTIONS[pending];
+    const pick = el("select");
+    pick.append(el("option", `Reason to ${action.meaning}…`));
+    pick.firstChild.value = "";
+    for (const [code, text] of Object.entries(action.reasons)) {
+      const option = el("option", text);
+      option.value = code;
+      pick.append(option);
+    }
+    const confirm = button(`Confirm: ${action.label}`, pending, () => decide(td, row, invoice, pending, pick.value));
+    confirm.disabled = true;
+    pick.addEventListener("change", () => { confirm.disabled = !pick.value; });
+    td.append(pick, el("br"), confirm, button("Cancel", "", () => drawDecision(td, row, invoice)));
   } else {
-    td.append(
-      button("Approve", "approve", () => decide(td, row, invoice, "approve")),
-      button("Reject", "reject", () => decide(td, row, invoice, "reject")),
-    );
+    // Not decided yet: the three actions
+    for (const [key, action] of Object.entries(ACTIONS)) {
+      const b = button(action.label, key, () => drawDecision(td, row, invoice, key));
+      b.title = action.meaning;
+      td.append(b);
+    }
   }
 }
 
 function button(label, className, onClick) {
-  const b = document.createElement("button");
+  const b = el("button", label, className);
   b.type = "button";
-  b.textContent = label;
-  if (className) b.className = className;
   b.addEventListener("click", onClick);
   return b;
 }
 
-function decide(td, row, invoice, decision) {
-  record(invoice, decision);
+function decide(td, row, invoice, decision, reasonCode) {
+  record(invoice, decision, reasonCode);
   drawDecision(td, row, invoice);
   drawSummary();
 }
 
 function drawSummary() {
   const decided = queue.invoices.filter((inv) => currentDecision(inv.invoice_id)).length;
+  const atRisk = queue.invoices.reduce((sum, inv) => sum + (inv.at_risk || 0), 0);
   document.getElementById("summary").textContent =
     `${queue.flagged.toLocaleString()} of ${queue.invoices_scored.toLocaleString()} invoices flagged by ` +
-    `${queue.model} at threshold ${queue.threshold}. Decided: ${decided.toLocaleString()}. ` +
-    `Highest score first; equal scores show the larger amount first.`;
+    `${queue.model} at threshold ${queue.threshold}, ${money.format(atRisk)} at risk. ` +
+    `Decided: ${decided.toLocaleString()}. Most money at risk first.`;
 }
 
 // ---------- Download the decision log as CSV ----------
@@ -146,13 +236,14 @@ function csvValue(value) {
 
 function downloadCsv() {
   const byId = new Map(queue.invoices.map((inv) => [inv.invoice_id, inv]));
-  const header = ["invoice_id", "invoice_number", "vendor_id", "vendor_name", "amount", "score",
-                  "decision", "decided_at", "model", "threshold"];
+  const header = ["invoice_id", "invoice_number", "vendor_id", "vendor_name", "amount", "at_risk", "score",
+                  "decision", "reason_code", "reason", "decided_at", "model", "threshold"];
   const lines = [header.join(",")];
   for (const entry of log) {
     const inv = byId.get(entry.invoice_id) || {};
-    lines.push([entry.invoice_id, inv.invoice_number, inv.vendor_id, inv.vendor_name, inv.amount, inv.score,
-                entry.decision, entry.decided_at, entry.model, entry.threshold].map(csvValue).join(","));
+    lines.push([entry.invoice_id, inv.invoice_number, inv.vendor_id, inv.vendor_name, inv.amount, inv.at_risk,
+                inv.score, entry.decision, entry.reason_code, entry.reason, entry.decided_at, entry.model,
+                entry.threshold].map(csvValue).join(","));
   }
   const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
   const link = document.createElement("a");

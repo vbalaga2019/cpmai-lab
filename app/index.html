@@ -12,8 +12,10 @@
     <p class="note">Practice app on synthetic data. Not a real system.</p>
     <p id="summary">Loading queue.json…</p>
     <p class="legend">
-      <strong>Approve</strong> = release the hold and approve the invoice for payment.
-      <strong>Reject</strong> = keep it on hold and reject the invoice.
+      <strong>Approve</strong> = release the hold and pay.
+      <strong>Send to buyer</strong> = keep on hold and ask the buyer to confirm the price or the receipt.
+      <strong>Reject</strong> = return the invoice to the supplier.
+      Every decision needs a reason. <strong>At risk</strong> = dollars billed beyond what the PO price and the receipts posted by now support.
     </p>
     <button id="download" type="button">Download decisions (CSV)</button>
   </header>
@@ -26,9 +28,10 @@
           <th>#</th>
           <th>Invoice</th>
           <th>Vendor</th>
+          <th class="num">At risk</th>
           <th class="num">Amount</th>
           <th class="num">Score</th>
-          <th>Top reasons</th>
+          <th>Top reasons and evidence</th>
           <th>Decision</th>
         </tr>
       </thead>

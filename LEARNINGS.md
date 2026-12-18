@@ -1497,6 +1497,22 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **The decision log only grows:** Undo adds a row instead of erasing, so the CSV is an audit trail. The answer key never reaches the page.
 - **For a sponsor:** a screen requirement such as "show the top 2 reasons" depends on the kind of model. Check that the model can meet it honestly before it goes into a specification.
 
+**Clerk app fixes: Send to buyer, PO and receipt figures, sort by dollars at risk** (December 17, 2026, `app/score_queue.py` and `app/app.js`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Of the 10 price holds on top before, how many stay in the top 10? | 3 | 3 (ranks 4, 7 and 9) | None |
+| How many of 900 show $0 at risk? | 300 | 288 | Close |
+| Total dollars at risk across the queue? | $40,000 | $1,009,863 | **25 times too low. A few large items carry the total: the top 10 rows hold 41% of it, the top 50 hold 66%** |
+
+- **What makes up the $1.0 million:** price above the PO on 475 invoices ($535,000; median only $313) and goods still not received on 72 invoices ($471,000). "At risk" means billed beyond what the PO and receipts support, not money lost: buyers will confirm some prices.
+- **A third of the queue needs no investigation.** 353 of 425 quantity holds had their goods arrive after the invoice, and 288 rows show $0 at risk. That is the Phase II receiving-fix finding, visible on the clerk's screen.
+- **Measure "at risk" with what the clerk can see now, not what the model saw.** Sorting by receipts on the invoice date put resolved holds at the top. Leakage rules limit model inputs, not a person's evidence.
+- **Two buttons forced a wrong record.** "Send to buyer" with a reason code separates "waiting on the buyer" from a true rejection, which is the label a future model would need.
+- **When a button's meaning changes, version the log.** Old "reject" decisions are kept apart, not mixed with the new meaning.
+- **The model's reason can name the wrong problem.** 40 flagged invoices bill more units than the PO ordered, for example 43,000 against 21,500, which looks like a resent bill. The screen says "billed more than received" because the tree never uses the duplicate check.
+- **For a sponsor:** sorting by dollars at risk puts two-thirds of the money in the first 50 of 900 rows. A good sort can be worth more than a better model.
+
 ## Day 8
 
 - **Before any model, use only the approved settings.** Make the new practice batches with the Day 8 data settings approved on December 17, then lock the sealed batch before it is opened. Changing a setting needs a new approval and a recorded reason.

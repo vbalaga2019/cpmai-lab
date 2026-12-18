@@ -3,7 +3,8 @@ Practice app: score the test invoices and write the clerk's review queue (synthe
 
 Uses the chosen model and threshold below, keeps only the invoices the model flags, and writes
 app/queue.json for the browser page. Each flagged invoice gets up to 2 plain-English reasons, read
-from the checks the decision tree actually made on that invoice.
+from the checks the decision tree actually made on that invoice, plus the PO and receipt figures
+the clerk needs to check them. The queue is sorted by dollars at risk, most first.
 
 The answer key is NOT written to the queue: a clerk must not see the right answer.
 Uses the development batch (data/new_batch). The sealed final batch is never touched.
@@ -84,10 +85,47 @@ def reasons(model, X):
     return out
 
 
+def add_evidence(df):
+    """Add the PO and receipt figures a clerk needs to check a flag, and the dollars at risk.
+    Received and billed quantities are totals on the PO as of the invoice date: the same rule as
+    05_prepare.py, so the screen shows exactly what the model saw."""
+    invoices = pd.read_csv(BATCH / "invoices.csv")[["invoice_id", "invoice_number", "invoice_quantity",
+                                                     "invoice_unit_price"]]
+    orders = pd.read_csv(BATCH / "purchase_orders.csv")[["po_number", "po_quantity", "po_unit_price"]]
+    receipts = pd.concat([pd.read_csv(BATCH / name) for name in ["goods_receipts.csv", "late_receipts.csv"]])
+    df = df.merge(invoices, on="invoice_id", how="left").merge(orders, on="po_number", how="left")
+
+    # Units received on the PO up to the invoice date: what the MODEL saw (later receipts were not known yet)
+    seen = df[["invoice_id", "po_number", "invoice_date"]].merge(receipts, on="po_number")
+    seen = seen[seen["receipt_date"] <= seen["invoice_date"]]
+    df["received_to_date"] = df["invoice_id"].map(seen.groupby("invoice_id")["received_quantity"].sum()).fillna(0)
+
+    # Units received on the PO by now: what the CLERK can see when working the hold.
+    # Leakage rules limit what a model learns from, not what a person checks. Many goods arrive after the bill
+    df["received_now"] = df["po_number"].map(receipts.groupby("po_number")["received_quantity"].sum()).fillna(0)
+
+    # Units billed on the PO so far, this invoice included
+    df = df.sort_values(["invoice_date", "invoice_id"])
+    df["billed_to_date"] = df.groupby("po_number")["invoice_quantity"].cumsum()
+
+    # Dollars at risk today = what is billed beyond what the PO price and the receipts posted by now support:
+    #   price above the PO on every unit billed, plus units billed but still not received, at the agreed price.
+    #   Counted this way, an invoice with both problems is not charged twice.
+    over_price = (df["invoice_unit_price"] - df["po_unit_price"]).clip(lower=0) * df["invoice_quantity"]
+    not_received = (df["billed_to_date"] - df["received_now"]).clip(lower=0).clip(upper=df["invoice_quantity"])
+    df["at_risk"] = over_price + not_received * df[["invoice_unit_price", "po_unit_price"]].min(axis=1)
+    df.loc[df["po_unit_price"].isna(), "at_risk"] = df["invoice_amount"]     # no PO: the whole bill is unsupported
+    return df
+
+
+def number(value, places=2):
+    """A plain number for the JSON file, or None when the value is blank (for example, no PO)."""
+    return None if pd.isna(value) else round(float(value), places)
+
+
 def main():
-    # ---------- 1. Load the invoices, with vendor names and invoice numbers for the screen ----------
-    df = pd.read_csv(BATCH / "prepared.csv")
-    df = df.merge(pd.read_csv(BATCH / "invoices.csv")[["invoice_id", "invoice_number"]], on="invoice_id", how="left")
+    # ---------- 1. Load the invoices, with vendor names, PO and receipt figures for the screen ----------
+    df = add_evidence(pd.read_csv(BATCH / "prepared.csv"))
     df = df.merge(pd.read_csv(ROOT / "data" / "vendors.csv")[["vendor_id", "vendor_name"]], on="vendor_id", how="left")
 
     # ---------- 2. Score every invoice, keep those at or above the threshold ----------
@@ -96,8 +134,9 @@ def main():
     flagged = df[df["score"] >= THRESHOLD].copy()
     flagged["reasons"] = reasons(model, flagged[FEATURES])
 
-    # Highest risk first. Many invoices share a score, so the bigger amount goes first on a tie
-    flagged = flagged.sort_values(["score", "invoice_amount", "invoice_id"], ascending=[False, False, True])
+    # Most money at risk first: the model's scores are nearly all tied, so they cannot order the work.
+    # Score breaks a tie, then invoice id so reruns give the same order
+    flagged = flagged.sort_values(["at_risk", "score", "invoice_id"], ascending=[False, False, True])
 
     # ---------- 3. Write the queue: only what a clerk should see, no answer key ----------
     queue = {
@@ -109,7 +148,13 @@ def main():
         "invoices": [
             {"invoice_id": r.invoice_id, "invoice_number": str(r.invoice_number), "po_number": r.po_number,
              "invoice_date": r.invoice_date, "vendor_id": r.vendor_id, "vendor_name": r.vendor_name,
-             "amount": round(float(r.invoice_amount), 2), "score": round(float(r.score), 3), "reasons": r.reasons}
+             "amount": round(float(r.invoice_amount), 2), "at_risk": number(r.at_risk),
+             "score": round(float(r.score), 3), "reasons": r.reasons,
+             # Evidence for the clerk: PO, receipts and this bill
+             "po_unit_price": number(r.po_unit_price), "invoice_unit_price": number(r.invoice_unit_price),
+             "po_quantity": number(r.po_quantity, 0), "received_to_date": number(r.received_to_date, 0),
+             "received_now": number(r.received_now, 0),
+             "billed_to_date": number(r.billed_to_date, 0), "invoice_quantity": number(r.invoice_quantity, 0)}
             for r in flagged.itertuples()
         ],
     }
