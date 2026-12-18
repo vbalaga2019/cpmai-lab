@@ -370,7 +370,62 @@ function drawList() {
   if (document.getElementById("group").checked) drawGrouped(body); else drawFlat(body);
 }
 
+// ---------- v10: today's tiles ----------
+// Hours saved are MEASURED, not assumed: for each decision made today and still standing,
+// saved = baseline minutes [Estimate] minus the minutes actually spent on it.
+// Minutes spent = the gap since the clerk's previous action in this log, capped at the baseline,
+// so a break never counts as work and no decision can save less than nothing.
+// The first action of the day has no previous one to measure from, so it is counted as saving nothing.
+const sameLocalDay = (iso, today) => new Date(iso).toDateString() === today.toDateString();
+
+function todayCounts() {
+  const today = new Date();
+  const counts = { approve: 0, buyer: 0, reject: 0 };
+  let savedMinutes = 0;
+  const cap = queue.baseline_minutes;
+  const todays = log.filter((e) => sameLocalDay(e.decided_at, today));   // log order = time order
+  todays.forEach((entry, i) => {
+    if (entry.decision === "undo") return;
+    if (currentDecision(entry.invoice_id) !== entry) return;             // undone or replaced later: not counted
+    counts[entry.decision] += 1;
+    if (i === 0) return;                                                 // nothing to measure from
+    const spent = (new Date(entry.decided_at) - new Date(todays[i - 1].decided_at)) / 60000;
+    savedMinutes += cap - Math.min(spent, cap);
+  });
+  return { counts, savedHours: savedMinutes / 60 };
+}
+
+function tile(value, label, title) {
+  const box = el("div", null, "tile");
+  box.append(el("div", value, "value"));
+  const lab = el("div", null, "label");
+  lab.append(label);
+  box.append(lab);
+  if (title) box.title = title;
+  return box;
+}
+
+function drawToday() {
+  const { counts, savedHours } = todayCounts();
+  const left = queue.invoices.filter((inv) => !currentDecision(inv.invoice_id)).length;
+  const estimate = el("span");
+  estimate.append("Est. hours saved today ", el("em", "[Estimate, practice timing]"));
+  const box = document.getElementById("today");
+  box.replaceChildren(
+    tile(`${left.toLocaleString()} of ${queue.invoices.length.toLocaleString()}`, "In queue, left to decide"),
+    tile(counts.approve.toLocaleString(), "Approved today"),
+    tile(counts.buyer.toLocaleString(), "Sent to buyer today"),
+    tile(counts.reject.toLocaleString(), "Rejected today"),
+    tile(savedHours.toFixed(1), estimate,
+      `For each decision today: ${queue.baseline_minutes} baseline minutes per exception [Estimate, config/baseline_cost.toml] ` +
+      `minus the minutes actually spent, measured as the gap since the previous action, capped at ${queue.baseline_minutes}. ` +
+      "The first action of the day counts as no saving. Fast practice clicks overstate it: not a business figure."),
+  );
+  box.hidden = false;
+}
+
 function drawSummary() {
+  drawToday();
   const decided = queue.invoices.filter((inv) => currentDecision(inv.invoice_id)).length;
   const atRisk = queue.invoices.reduce((sum, inv) => sum + (inv.at_risk || 0), 0);
   const a = queue.agreement;

@@ -20,6 +20,8 @@ import json
 import sys
 from pathlib import Path
 
+import tomllib
+
 import joblib
 import pandas as pd
 
@@ -231,6 +233,8 @@ def main():
     queue = {
         "model": MODEL_NAME,
         "threshold": THRESHOLD,
+        # v10: minutes per exception before this screen [Estimate], from the baseline config, written once
+        "baseline_minutes": tomllib.loads((ROOT / "config" / "baseline_cost.toml").read_text())["minutes_per_exception"],
         "price_tolerance_pct": PRICE_TOLERANCE * 100,   # v9: the page greys gaps the rule allows (from ap_match, written once)
         "batch": "data/new_batch (development batch, synthetic)",
         "invoices_scored": len(df),

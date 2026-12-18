@@ -1,6 +1,7 @@
 {
  "model": "classifier v0.1",
  "threshold": 0.1,
+ "baseline_minutes": 15,
  "price_tolerance_pct": 2.0,
  "batch": "data/new_batch (development batch, synthetic)",
  "invoices_scored": 5000,

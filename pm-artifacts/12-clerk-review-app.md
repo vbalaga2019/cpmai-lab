@@ -1,6 +1,6 @@
 # Practice Clerk Review App: What It Shows and What It Is Missing
 
-**Status:** Practice prototype on synthetic data, version 9. Not a production design. No model is funded.
+**Status:** Practice prototype on synthetic data, version 10. Not a production design. No model is funded.
 **Data:** Synthetic development batch (`data/new_batch`, 5,000 invoices). The sealed final batch is not used. Vendor names are fictional.
 **Code:** `app/score_queue.py` (scoring job), `app/index.html`, `app/app.js`, `app/style.css` (clerk screen)
 **Related:** [Human-in-the-loop design](09-hitl-design-invoice-triage.md), [MLOps and change management](10-mlops-and-change-management.md), [Clerk screen design](11-clerk-screen-design.md), [Phase V evaluation gate](08-phase-5-evaluation-gate.md)
@@ -189,9 +189,23 @@ Two confusions found by reading the screen against its own data, fixed in wordin
 - **Colour carries meaning.** Red for a gap the policy allows made 82 rows look like overcharges.
 - **Open question for the Finance Controller:** dollars at risk still count every cent above the PO price, including the $5,282 on the 82 grey rows. Whether allowed gaps belong in "at risk" is a policy definition, so it was not changed.
 
+## Results, version 10: today's header **[Practice data]**
+
+A row of tiles under the title: invoices left to decide (of 900), approved today, sent to buyer today, rejected today, and estimated hours saved today. "Sent to buyer" was added so the counts add up to the queue. "Today" is the clerk's local date. Undone decisions drop out.
+
+**How hours saved is measured, not assumed.** For each decision made today and still standing: 15 baseline minutes per exception **[Estimate]**, read from `config/baseline_cost.toml`, minus the minutes actually spent. Minutes spent is the gap since the clerk's previous action, capped at 15 so a break never counts as work. The first action of the day has nothing to measure from, so it counts as no saving. The tile is labelled "[Estimate, practice timing]", and its hover note says it is not a business figure.
+
+| Question | Predicted | Result |
+|---|---|---|
+| Hours saved for 10 decisions in about 5 minutes (30 seconds apart) | 2.4 | 2.2: 9 measured decisions × 14.5 minutes; the first counts as no saving |
+
+- **The arithmetic is right, but the inputs are weak.** The 15 minutes is unconfirmed, and fast practice clicks are not a clerk checking evidence.
+- **A number on a header becomes a target.** The quickest way to raise "hours saved" is to stop reading the evidence, which is rubber-stamping.
+- **Before it is reported:** the AP Manager confirms the baseline minutes, and real clerk timing replaces practice clicks.
+
 ## Gaps against the clerk screen design (artifact 11)
 
-| Design element | In version 9? |
+| Design element | In version 10? |
 |---|---|
 | Plain reason tied to the documents | Yes: reason plus PO price, billed price and the gap, ordered, billed and received units; rule breaks in red, gaps the rule allows in grey |
 | Track record instead of a raw score | Yes: band and past record with counts; raw score kept only in the file and CSV |

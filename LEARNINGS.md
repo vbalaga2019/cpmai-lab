@@ -1672,3 +1672,15 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **Colour carries meaning.** Red is kept for rule breaks (475); the 82 gaps the rule allows are grey and say so.
 - **Open for the Finance Controller:** dollars at risk still include the $5,282 of allowed gaps on those 82 rows. That is a policy definition, not a display fix.
 - **For a sponsor:** a screen that disagrees with itself teaches clerks to ignore it, and that leads straight back to rubber-stamping.
+
+**Practice clerk app, version 10: today's header** (December 17, 2026, `app/app.js`, `app/index.html`, `app/style.css`, `app/score_queue.py`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Hours saved for 10 decisions in about 5 minutes | 2.4 | 2.2 | **Close: I counted all 10 at 14.5 minutes, but the first decision of the day has nothing to measure from and saves nothing** |
+
+- **"Saved" needs a "compared with what."** The header uses the 15-minute baseline [Estimate] minus the measured gap between decisions, capped at 15 minutes.
+- **Add the count that makes the numbers add up:** "sent to buyer" was not asked for, but without it the tiles do not sum to the queue.
+- **5 minutes of clicking showed 2.2 hours saved.** The arithmetic is right; the inputs are weak (an unconfirmed baseline, practice clicks).
+- **A number on a header becomes a target,** and the fastest way to raise "hours saved" is to stop reading the evidence.
+- **For a sponsor:** do not report hours saved until the AP Manager confirms the baseline and real clerk timing replaces practice clicks.
