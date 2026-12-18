@@ -1,6 +1,6 @@
 # Practice Clerk Review App: What It Shows and What It Is Missing
 
-**Status:** Practice prototype on synthetic data, version 7. Not a production design. No model is funded.
+**Status:** Practice prototype on synthetic data, version 8. Not a production design. No model is funded.
 **Data:** Synthetic development batch (`data/new_batch`, 5,000 invoices). The sealed final batch is not used. Vendor names are fictional.
 **Code:** `app/score_queue.py` (scoring job), `app/index.html`, `app/app.js`, `app/style.css` (clerk screen)
 **Related:** [Human-in-the-loop design](09-hitl-design-invoice-triage.md), [MLOps and change management](10-mlops-and-change-management.md), [Clerk screen design](11-clerk-screen-design.md), [Phase V evaluation gate](08-phase-5-evaluation-gate.md)
@@ -42,7 +42,7 @@ None. This prototype is evidence for six points the sponsor should know before a
 
 **Model vs rules column (version 5).** Each row shows a tag (Both, Model only or Rules only), the model's call and the match rules the invoice breaks: price over 2%, billed more than received, possible duplicate, no PO. The queue includes every invoice either one flags; keeping only the model's flags would hide anything the rules catch and the model misses. The summary line and the supplier headers count disagreements.
 
-**Track record instead of a raw score (version 6).** Each row shows a band (High: score 0.95 and up; Medium: 0.10 to 0.95; Rules only: the model passed it) and how flags in that band turned out on past invoices, for example "757 of 763 past flags were real problems (99%)". The history is the original 5,000 invoices, whose outcomes are known, scored with the Day 5 test: the same model recipe trained on earlier invoices flags later ones it has not seen, over 5 time slices. The answer key of the batch being scored is never used. The raw score stays in `queue.json` and the CSV for audit. A band with no history says "No past flags in this band yet".
+**Track record instead of a raw score (version 6).** Each row shows a band (High: score 0.95 and up; Medium: 0.10 to 0.95; Rules only: the model passed it) and how flags in that band turned out on past invoices, for example "757 of 763 past flags were real problems (99%)". The history is the original 5,000 invoices, whose outcomes are known, scored with the Day 5 test: the same model recipe trained on earlier invoices flags later ones it has not seen, over 5 time slices. The answer key of the batch being scored is never used. The raw score stays in `queue.json` and the CSV for audit. A band with no history says "No past flags in this band yet". Since version 8, a band with fewer than 30 past flags **[Judgment]** also shows "Too few past cases to judge" in orange: on today's queue, all 31 Medium rows (7 of 7 past flags) carry it, and no High row does.
 
 **One clock for audit, the clerk's clock beside it (version 7).** UTC is the official audit time, because it never shifts with daylight saving or location. Each decision also records the clerk's local time with its offset and time zone at the moment of deciding, so a clerk who travels still gets the right times. The screen shows local time with the zone name (for example 11:04:37 PM EST); the CSV has `decided_at_utc`, `decided_at_local` and `time_zone`; the CSV file is named by the clerk's local date. Tested with a late-evening decision: the screen and the local column match, and both point to the same moment as the UTC time.
 
@@ -166,11 +166,11 @@ Version 2 fixed the first three. Version 3 fixed the fourth. Version 4 added the
 
 - **A band's name comes from the score; its record comes from history.** Here they disagree: "Medium" sounds less risky, yet every past Medium flag was a real problem.
 - **A band can be common now and rare in the past.** Today has 31 Medium invoices; the history had 7. The record is thinnest exactly when the clerk needs it.
-- **Possible next step:** when a band has fewer than about 30 past flags, add "too few past cases to judge".
+- **Done in version 8:** when a band has fewer than 30 past flags, the screen adds "Too few past cases to judge".
 
 ## Gaps against the clerk screen design (artifact 11)
 
-| Design element | In version 7? |
+| Design element | In version 8? |
 |---|---|
 | Plain reason tied to the documents | Yes: reason plus PO price, billed price, ordered, billed and received units, mismatches in red |
 | Track record instead of a raw score | Yes: band and past record with counts; raw score kept only in the file and CSV |
@@ -189,7 +189,7 @@ Version 2 fixed the first three. Version 3 fixed the fourth. Version 4 added the
 3. Receipts refreshed at each nightly run, so "received now" and dollars at risk stay current.
 4. Supplier history: how past holds with the same supplier ended, and who resolved them.
 5. Invoice numbers compared by their digits at entry, so retyped duplicates are stopped before they reach the queue.
-6. A track record built from real logged outcomes and refreshed each month, with a warning when a band has too few past cases.
+6. A track record built from real logged outcomes and refreshed each month, keeping the too-few-cases warning.
 7. The official UTC time stamped by the server, not the clerk's computer, so a wrong or changed PC clock cannot alter the audit trail.
 8. A model that can give more than one meaningful reason, if two reasons stay a requirement.
 

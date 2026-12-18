@@ -46,6 +46,9 @@ const ACTIONS = {
   },
 };
 
+// A track record built on fewer past flags than this gets a warning. [Judgment] 30 is a common rule of thumb
+const MIN_PAST_CASES = 30;
+
 let queue = null;            // the contents of queue.json
 let log = loadLog();         // [{invoice_id, decision, reason_code, reason, decided_at, model, threshold}, ...]
 
@@ -183,6 +186,10 @@ function drawRow(invoice, rank) {
   record.append(el("div", past && past.flags
     ? `${count.format(past.real)} of ${count.format(past.flags)} past flags were real problems (${Math.round(100 * past.real / past.flags)}%)`
     : "No past flags in this band yet", "small"));
+  if (past && past.flags > 0 && past.flags < MIN_PAST_CASES) {
+    // 7 of 7 looks like 100%, but on so few cases the true rate could be anywhere from about 60% to 100%
+    record.append(el("div", `Too few past cases to judge (fewer than ${MIN_PAST_CASES})`, "few"));
+  }
 
   // Model vs today's match rules: does the model add anything the free rules do not already catch?
   const compare = cell(row, "", "compare");
