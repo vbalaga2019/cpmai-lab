@@ -154,7 +154,13 @@ function drawRow(invoice, rank) {
   cell(row, invoice.vendor_name || invoice.vendor_id);
   cell(row, money.format(invoice.at_risk), "num risk");
   cell(row, money.format(invoice.amount), "num");
-  cell(row, invoice.score.toFixed(3), "num");
+  // Track record instead of a raw score: how flags in this band turned out on past invoices
+  const past = queue.track_record[invoice.band];
+  const record = cell(row, "", "record");
+  record.append(el("div", invoice.band, `band band-${invoice.band.replace(" ", "-").toLowerCase()}`));
+  record.append(el("div", past && past.flags
+    ? `${count.format(past.real)} of ${count.format(past.flags)} past flags were real problems (${Math.round(100 * past.real / past.flags)}%)`
+    : "No past flags in this band yet", "small"));
 
   // Model vs today's match rules: does the model add anything the free rules do not already catch?
   const compare = cell(row, "", "compare");

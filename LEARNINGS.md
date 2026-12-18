@@ -1552,6 +1552,19 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **The rules on screen come from `ap_match.py`, and the scoring job stops if its breakdown ever disagrees.** One source of truth for the benchmark, as on Day 5.
 - **For a sponsor:** put the free alternative next to the model on the same screen. If the model never disagrees with the rules, it is not adding anything.
 
+**Clerk app: track record instead of a raw score** (December 17, 2026, `app/score_queue.py` and `app/app.js`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Share of past High flags that were real problems? | 99% | 99% (757 of 763) | None |
+| Medium band: better or worse than High, and on how many past flags? | Worse, about 30 | Better on paper: 7 of 7 (100%), on only 7 flags | **A band's name comes from the score; its record comes from history. On 7 flags, 100% means anything from 59% to 100%** |
+
+- **The track record must come from past outcomes, never this batch's answer key.** It uses the original 5,000 invoices and the Day 5 test: train on earlier invoices, flag later ones, count how the flags turned out.
+- **Small samples make confident-looking numbers.** 757 of 763 pins the rate between 98% and 100%. 7 of 7 only says it is somewhere between 59% and 100%, so "Medium" may be better or much worse than "High".
+- **Today's batch has 31 Medium invoices; the history had 7.** A band can be common now and rare in the past, so its record is thin exactly when the clerk needs it.
+- **The raw score stays in the file and the CSV for audit,** but the clerk sees the band and the record.
+- **For a sponsor:** always show how many past cases sit behind a track record. A percentage without its count can mislead as much as a raw score.
+
 ## Day 8
 
 - **Before any model, use only the approved settings.** Make the new practice batches with the Day 8 data settings approved on December 17, then lock the sealed batch before it is opened. Changing a setting needs a new approval and a recorded reason.

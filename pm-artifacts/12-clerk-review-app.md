@@ -1,26 +1,27 @@
 # Practice Clerk Review App: What It Shows and What It Is Missing
 
-**Status:** Practice prototype on synthetic data, version 5. Not a production design. No model is funded.
+**Status:** Practice prototype on synthetic data, version 6. Not a production design. No model is funded.
 **Data:** Synthetic development batch (`data/new_batch`, 5,000 invoices). The sealed final batch is not used. Vendor names are fictional.
 **Code:** `app/score_queue.py` (scoring job), `app/index.html`, `app/app.js`, `app/style.css` (clerk screen)
 **Related:** [Human-in-the-loop design](09-hitl-design-invoice-triage.md), [MLOps and change management](10-mlops-and-change-management.md), [Clerk screen design](11-clerk-screen-design.md), [Phase V evaluation gate](08-phase-5-evaluation-gate.md)
 
 ## Decision requested
 
-None. This prototype is evidence for five points the sponsor should know before any screen is specified:
+None. This prototype is evidence for six points the sponsor should know before any screen is specified:
 
 1. **Screen requirements depend on the kind of model.** "Show the top 2 reasons" could not be met honestly by classifier v0.1.
 2. **The prototype shows the Phase V result on the page:** every flag is a match rule in other words, and the model-versus-rules column reads "Both" on all 900 rows.
 3. **The sort, the evidence, the supplier view and the duplicate rule did more for the clerk than the model did.** Sorting by dollars at risk puts two-thirds of the money in the first 50 of 900 rows, the PO and receipt figures let a clerk decide without leaving the screen, grouping by supplier shows that 20 of 100 suppliers hold 86% of the money, and the duplicate rule names 40 possible duplicates the model labeled as quantity problems. None of these needs a model.
 4. **A free setup change at invoice entry would stop 22 of the 40 possible duplicates.** All 22 differ from the earlier bill only in number format (INV53942 against INV-53942), so an exact-match duplicate check lets them through. Comparing invoice numbers by their digits would not.
 5. **Put the free alternative next to the model on the same screen.** If the two never disagree, the model adds nothing. A threshold moved outside the approved range shows up at once as "Rules only" rows: at 0.95, 31 real holds worth $84,302 would be missed by the model and caught only by the rules.
+6. **Show how many past cases sit behind every track record.** The Medium band's record is 7 of 7 (100%), which on 7 cases means anything from 59% to 100%. A percentage without its count can mislead as much as a raw score.
 
 ## What the prototype does
 
 | Part | Plays the role of | What it does |
 |---|---|---|
 | `score_queue.py` | The overnight batch job | Scores all 5,000 invoices with classifier v0.1 at threshold 0.10 and with today's match rules, keeps those either one flags, adds up to 2 plain-English reasons, the PO and receipt figures and the dollars at risk, and writes `app/queue.json` |
-| The browser page | The clerk's screen | Lists flagged invoices with the most money at risk first. Each row shows vendor, dollars at risk, amount, score, reasons and the PO and receipt figures, with mismatches in red. A **Group by supplier** switch shows one header per supplier instead |
+| The browser page | The clerk's screen | Lists flagged invoices with the most money at risk first. Each row shows vendor, dollars at risk, amount, a risk band with its track record, reasons and the PO and receipt figures, with mismatches in red. A **Group by supplier** switch shows one header per supplier instead |
 | The decision log | The audit trail | Each decision stores the invoice, action, reason code, UTC time, model and threshold. Undo adds a row instead of erasing. **Download decisions (CSV)** exports the log |
 
 **Actions.** Every decision needs a reason code; Confirm stays disabled until one is picked.
@@ -40,6 +41,8 @@ None. This prototype is evidence for five points the sponsor should know before 
 **Duplicate check (version 4).** The pipeline's duplicate rule (`05_prepare.py`, unchanged) marks an invoice when the same supplier bills either the same amount within 60 days with the PO now billed beyond its order, or the same invoice-number digits. For each one, the scoring job names the earlier invoice it seems to copy, searching all 5,000 invoices. The screen shows it in its own box above the model's reasons, labeled "Duplicate check (rule, not the model)", because the model never uses this check. Supplier headers count possible duplicates.
 
 **Model vs rules column (version 5).** Each row shows a tag (Both, Model only or Rules only), the model's call and the match rules the invoice breaks: price over 2%, billed more than received, possible duplicate, no PO. The queue includes every invoice either one flags; keeping only the model's flags would hide anything the rules catch and the model misses. The summary line and the supplier headers count disagreements.
+
+**Track record instead of a raw score (version 6).** Each row shows a band (High: score 0.95 and up; Medium: 0.10 to 0.95; Rules only: the model passed it) and how flags in that band turned out on past invoices, for example "757 of 763 past flags were real problems (99%)". The history is the original 5,000 invoices, whose outcomes are known, scored with the Day 5 test: the same model recipe trained on earlier invoices flags later ones it has not seen, over 5 time slices. The answer key of the batch being scored is never used. The raw score stays in `queue.json` and the CSV for audit. A band with no history says "No past flags in this band yet".
 
 **Controls built in:**
 - The answer key and vendor size never reach the page.
@@ -75,7 +78,7 @@ Ten invoices were worked as a clerk would, from the top of the queue. All ten we
 4. The same suppliers kept appearing (Falcon Group 3 times in 10) with no grouping.
 5. The score was 1.000 on every row and gave no help.
 
-Version 2 fixed the first three. Version 3 fixed the fourth. Version 4 added the duplicate check, found while testing version 2. Version 5 added the model-versus-rules column.
+Version 2 fixed the first three. Version 3 fixed the fourth. Version 4 added the duplicate check, found while testing version 2. Version 5 added the model-versus-rules column. Version 6 replaced the raw score with a track record, fixing the fifth.
 
 ## Results, version 2 **[Practice data]**
 
@@ -146,12 +149,29 @@ Version 2 fixed the first three. Version 3 fixed the fourth. Version 4 added the
 - **The Day 7 flat line has a cliff just past the tested range.** From 0.10 to 0.90 the model and the rules make the same calls. At 0.95 the model drops the 31 quantity holds billed more than 56 days after the PO.
 - **The column is an early warning for threshold changes.** Orange "Rules only" rows would appear the first morning after a bad change, the signal the MLOps stop rules (artifact 10) need.
 
+## Results, version 6: track record **[Practice data]**
+
+| Question | Predicted | Result |
+|---|---|---|
+| Share of past High flags that were real problems | 99% | 99% (757 of 763) |
+| Medium band: better or worse than High, on how many flags | Worse, about 30 | Better on paper: 7 of 7 (100%), on only 7 flags |
+
+| Band | Invoices on today's queue | Past record | Plausible true rate (95%) |
+|---|---|---|---|
+| High | 869 | 757 of 763 | 98.3% to 99.7% |
+| Medium | 31 | 7 of 7 | 59% to 100% |
+| Rules only | 0 | No past flags | — |
+
+- **A band's name comes from the score; its record comes from history.** Here they disagree: "Medium" sounds less risky, yet every past Medium flag was a real problem.
+- **A band can be common now and rare in the past.** Today has 31 Medium invoices; the history had 7. The record is thinnest exactly when the clerk needs it.
+- **Possible next step:** when a band has fewer than about 30 past flags, add "too few past cases to judge".
+
 ## Gaps against the clerk screen design (artifact 11)
 
-| Design element | In version 5? |
+| Design element | In version 6? |
 |---|---|
 | Plain reason tied to the documents | Yes: reason plus PO price, billed price, ordered, billed and received units, mismatches in red |
-| Track record instead of a raw score | No: raw score shown, as requested for the prototype |
+| Track record instead of a raw score | Yes: band and past record with counts; raw score kept only in the file and CSV |
 | Rules compared with the model | Yes: a tag and the rules broken on every row, with disagreements counted |
 | Supplier context | Partly: invoices grouped by supplier with totals, but no history of how past holds ended |
 | What the model does not know (model version, scoring time) | Partly: model and threshold in the header, no scoring time (left out so reruns are identical) |
@@ -167,7 +187,7 @@ Version 2 fixed the first three. Version 3 fixed the fourth. Version 4 added the
 3. Receipts refreshed at each nightly run, so "received now" and dollars at risk stay current.
 4. Supplier history: how past holds with the same supplier ended, and who resolved them.
 5. Invoice numbers compared by their digits at entry, so retyped duplicates are stopped before they reach the queue.
-6. A track record per risk band, in place of the raw score.
+6. A track record built from real logged outcomes and refreshed each month, with a warning when a band has too few past cases.
 7. One time zone for the screen and the CSV. Today the screen shows local time and the CSV records UTC, which can fall on the next day.
 8. A model that can give more than one meaningful reason, if two reasons stay a requirement.
 

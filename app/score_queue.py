@@ -28,12 +28,16 @@ sys.path.insert(0, str(ROOT / "notebooks"))
 FEATURES = importlib.import_module("12_classifier").FEATURES     # the same facts the model was trained on
 DUPLICATE_WINDOW_DAYS = importlib.import_module("05_prepare").DUPLICATE_WINDOW_DAYS   # the pipeline's 60 days
 from ap_match import PRICE_TOLERANCE, match_rules     # today's match rules, written once for every script
+from sklearn.base import clone
+from sklearn.model_selection import TimeSeriesSplit
 
 # ---------- Choices ----------
 MODEL_FILE = ROOT / "models" / "classifier_v0.1.joblib"   # the Day 5 decision tree
 MODEL_NAME = "classifier v0.1"
 THRESHOLD = 0.10            # Day 7: every threshold gave the same decisions; 0.10 was the tie-break
 MIN_RISE = 0.05             # a check counts as a reason only if it raised the risk by 5 points or more
+HIGH_BAND = 0.95            # scores at or above this are the High band; from THRESHOLD up to here, Medium
+PAST = ROOT / "data" / "prepared"   # the original 5,000 invoices, outcomes known: the history for the track record
 BATCH = ROOT / "data" / "new_batch"
 OUT = ROOT / "app" / "queue.json"
 
@@ -160,6 +164,38 @@ def rule_hits(df):
     return hits
 
 
+def band(score, model_flag):
+    """The risk band a clerk sees instead of the raw score."""
+    if not model_flag:
+        return "Rules only"
+    return "High" if score >= HIGH_BAND else "Medium"
+
+
+def track_record():
+    """How flags in each band turned out on PAST invoices the model had not seen yet.
+    Uses the original 5,000 invoices, whose outcomes are known, and the Day 5 test: train the same
+    recipe on earlier invoices, flag the later ones, repeat over 5 time slices. The answer key of the
+    batch being scored is never used, so the screen cannot leak the answers.
+    Returns {band: {"flags": n, "real": n}}."""
+    past = pd.concat([pd.read_csv(PAST / f) for f in ["train.csv", "test.csv"]])
+    past = past.sort_values(["invoice_date", "invoice_id"]).reset_index(drop=True)
+    recipe = importlib.import_module("12_classifier").MODELS["Decision tree"]   # the recipe behind v0.1
+    target = importlib.import_module("12_classifier").TARGET
+    bands = pd.Series(None, index=past.index, dtype=object)
+    for earlier, later in TimeSeriesSplit(n_splits=5).split(past):
+        m = clone(recipe).fit(past.loc[earlier, FEATURES], past.loc[earlier, target])
+        scores = m.predict_proba(past.loc[later, FEATURES])[:, list(m.classes_).index(1)]
+        bands.loc[later] = [band(s, True) if s >= THRESHOLD else None for s in scores]   # None = model passed it
+        # Invoices the model passed but the rules flag belong to the Rules only band
+        rules_only = match_rules(past.loc[later]) & (scores < THRESHOLD)
+        bands.loc[later[rules_only.to_numpy()]] = "Rules only"
+    record = {}
+    for name in ["High", "Medium", "Rules only"]:
+        chosen = bands == name
+        record[name] = {"flags": int(chosen.sum()), "real": int(past.loc[chosen, target].sum())}
+    return record
+
+
 def number(value, places=2):
     """A plain number for the JSON file, or None when the value is blank (for example, no PO)."""
     return None if pd.isna(value) else round(float(value), places)
@@ -179,6 +215,7 @@ def main():
     df["agreement"] = [("Both" if m else "Rules only") if r else ("Model only" if m else "Neither")
                        for m, r in zip(df["model_flag"], df["rules"])]
     flagged = df[df["agreement"] != "Neither"].copy()
+    flagged["band"] = [band(s, m) for s, m in zip(flagged["score"], flagged["model_flag"])]
     flagged["reasons"] = reasons(model, flagged[FEATURES])
     duplicates = duplicate_checks(df)              # looks across ALL invoices, flagged or not, for the earlier bill
     flagged["duplicate"] = flagged["invoice_id"].map(duplicates)
@@ -195,11 +232,14 @@ def main():
         "invoices_scored": len(df),
         "flagged": len(flagged),
         "agreement": {k: int((flagged["agreement"] == k).sum()) for k in ["Both", "Model only", "Rules only"]},
+        "track_record": track_record(),
+        "track_record_source": "original 5,000 invoices, each flagged by a model trained only on earlier invoices",
         "invoices": [
             {"invoice_id": r.invoice_id, "invoice_number": str(r.invoice_number), "po_number": r.po_number,
              "invoice_date": r.invoice_date, "vendor_id": r.vendor_id, "vendor_name": r.vendor_name,
              "amount": round(float(r.invoice_amount), 2), "at_risk": number(r.at_risk),
-             "score": round(float(r.score), 3), "model_flag": bool(r.model_flag), "reasons": r.reasons,
+             "score": round(float(r.score), 3), "band": r.band,     # score kept for audit; the screen shows the band
+             "model_flag": bool(r.model_flag), "reasons": r.reasons,
              "rules": r.rules, "agreement": r.agreement,
              "duplicate": r.duplicate if isinstance(r.duplicate, str) else None,   # the rule's finding, or none
              # Evidence for the clerk: PO, receipts and this bill

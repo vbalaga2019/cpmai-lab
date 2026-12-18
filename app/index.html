@@ -16,6 +16,7 @@
       <strong>Send to buyer</strong> = keep on hold and ask the buyer to confirm the price or the receipt.
       <strong>Reject</strong> = return the invoice to the supplier.
       Every decision needs a reason. <strong>At risk</strong> = dollars billed beyond what the PO price and the receipts posted by now support.
+      <strong>Track record</strong> = how flags in the same risk band turned out on past invoices the model had not seen.
     </p>
     <button id="download" type="button">Download decisions (CSV)</button>
     <label class="toggle"><input id="group" type="checkbox"> Group by supplier</label>
@@ -31,7 +32,7 @@
           <th>Vendor</th>
           <th class="num">At risk</th>
           <th class="num">Amount</th>
-          <th class="num">Score</th>
+          <th>Track record</th>
           <th>Model vs rules</th>
           <th>Top reasons and evidence</th>
           <th>Decision</th>

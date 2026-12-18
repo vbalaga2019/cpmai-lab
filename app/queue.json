@@ -9,6 +9,21 @@
   "Model only": 0,
   "Rules only": 0
  },
+ "track_record": {
+  "High": {
+   "flags": 763,
+   "real": 757
+  },
+  "Medium": {
+   "flags": 7,
+   "real": 7
+  },
+  "Rules only": {
+   "flags": 0,
+   "real": 0
+  }
+ },
+ "track_record_source": "original 5,000 invoices, each flagged by a model trained only on earlier invoices",
  "invoices": [
   {
    "invoice_id": "I00554",
@@ -20,6 +35,7 @@
    "amount": 106002.0,
    "at_risk": 106002.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 23400 more units than were received"
@@ -47,6 +63,7 @@
    "amount": 62350.0,
    "at_risk": 62350.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 21500 more units than were received"
@@ -75,6 +92,7 @@
    "amount": 53251.0,
    "at_risk": 53251.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 10300 more units than were received"
@@ -102,6 +120,7 @@
    "amount": 374969.2,
    "at_risk": 48759.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.9% above the PO price (model's limit 2.3%)"
@@ -129,6 +148,7 @@
    "amount": 47223.0,
    "at_risk": 47223.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5300 more units than were received"
@@ -156,6 +176,7 @@
    "amount": 41038.0,
    "at_risk": 41038.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 850 more units than were received"
@@ -183,6 +204,7 @@
    "amount": 215208.0,
    "at_risk": 16934.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.5% above the PO price (model's limit 2.3%)"
@@ -210,6 +232,7 @@
    "amount": 39410.0,
    "at_risk": 16144.4,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1404 more units than were received"
@@ -237,6 +260,7 @@
    "amount": 135367.4,
    "at_risk": 14830.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.3% above the PO price (model's limit 2.3%)"
@@ -264,6 +288,7 @@
    "amount": 11779.2,
    "at_risk": 11779.2,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 720 more units than were received"
@@ -292,6 +317,7 @@
    "amount": 105554.6,
    "at_risk": 11097.3,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.7% above the PO price (model's limit 2.3%)"
@@ -319,6 +345,7 @@
    "amount": 101520.3,
    "at_risk": 10718.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.8% above the PO price (model's limit 2.3%)"
@@ -346,6 +373,7 @@
    "amount": 109168.5,
    "at_risk": 10453.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.6% above the PO price (model's limit 2.3%)"
@@ -373,6 +401,7 @@
    "amount": 9672.0,
    "at_risk": 9672.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3100 more units than were received"
@@ -400,6 +429,7 @@
    "amount": 137440.2,
    "at_risk": 9241.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.2% above the PO price (model's limit 2.3%)"
@@ -427,6 +457,7 @@
    "amount": 8716.1,
    "at_risk": 8716.1,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 430 more units than were received"
@@ -454,6 +485,7 @@
    "amount": 86888.8,
    "at_risk": 8605.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.0% above the PO price (model's limit 2.3%)"
@@ -481,6 +513,7 @@
    "amount": 72266.7,
    "at_risk": 8077.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.6% above the PO price (model's limit 2.3%)"
@@ -508,6 +541,7 @@
    "amount": 17893.2,
    "at_risk": 7823.1,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 645 more units than were received"
@@ -535,6 +569,7 @@
    "amount": 26865.0,
    "at_risk": 7758.92,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3752 more units than were received"
@@ -562,6 +597,7 @@
    "amount": 66118.6,
    "at_risk": 7557.3,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.9% above the PO price (model's limit 2.3%)"
@@ -589,6 +625,7 @@
    "amount": 73743.8,
    "at_risk": 7429.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.2% above the PO price (model's limit 2.3%)"
@@ -616,6 +653,7 @@
    "amount": 85802.6,
    "at_risk": 6816.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.6% above the PO price (model's limit 2.3%)"
@@ -643,6 +681,7 @@
    "amount": 6755.3,
    "at_risk": 6755.3,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 5 more units than were received"
@@ -671,6 +710,7 @@
    "amount": 6571.2,
    "at_risk": 6571.2,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 480 more units than were received"
@@ -699,6 +739,7 @@
    "amount": 80007.2,
    "at_risk": 6490.38,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 318 more units than were received"
@@ -726,6 +767,7 @@
    "amount": 6458.35,
    "at_risk": 6458.35,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5 more units than were received"
@@ -754,6 +796,7 @@
    "amount": 51687.9,
    "at_risk": 6415.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.2% above the PO price (model's limit 2.3%)"
@@ -781,6 +824,7 @@
    "amount": 49977.6,
    "at_risk": 6055.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.8% above the PO price (model's limit 2.3%)"
@@ -808,6 +852,7 @@
    "amount": 93427.18,
    "at_risk": 5561.71,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.3% above the PO price (model's limit 2.3%)"
@@ -835,6 +880,7 @@
    "amount": 167568.0,
    "at_risk": 5184.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.2% above the PO price (model's limit 2.3%)"
@@ -862,6 +908,7 @@
    "amount": 41426.0,
    "at_risk": 5112.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.1% above the PO price (model's limit 2.3%)"
@@ -889,6 +936,7 @@
    "amount": 49003.8,
    "at_risk": 4995.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.4% above the PO price (model's limit 2.3%)"
@@ -916,6 +964,7 @@
    "amount": 47196.0,
    "at_risk": 4924.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.7% above the PO price (model's limit 2.3%)"
@@ -943,6 +992,7 @@
    "amount": 45458.0,
    "at_risk": 4879.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.0% above the PO price (model's limit 2.3%)"
@@ -970,6 +1020,7 @@
    "amount": 4755.52,
    "at_risk": 4755.52,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 7 more units than were received"
@@ -998,6 +1049,7 @@
    "amount": 42900.0,
    "at_risk": 4669.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.2% above the PO price (model's limit 2.3%)"
@@ -1025,6 +1077,7 @@
    "amount": 49155.0,
    "at_risk": 4633.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.4% above the PO price (model's limit 2.3%)"
@@ -1052,6 +1105,7 @@
    "amount": 98829.0,
    "at_risk": 4582.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.9% above the PO price (model's limit 2.3%)"
@@ -1079,6 +1133,7 @@
    "amount": 37969.2,
    "at_risk": 4515.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.5% above the PO price (model's limit 2.3%)"
@@ -1106,6 +1161,7 @@
    "amount": 49798.8,
    "at_risk": 4515.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.0% above the PO price (model's limit 2.3%)"
@@ -1133,6 +1189,7 @@
    "amount": 38329.2,
    "at_risk": 4384.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.9% above the PO price (model's limit 2.3%)"
@@ -1160,6 +1217,7 @@
    "amount": 41296.0,
    "at_risk": 4240.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.4% above the PO price (model's limit 2.3%)"
@@ -1187,6 +1245,7 @@
    "amount": 4172.72,
    "at_risk": 4172.72,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -1215,6 +1274,7 @@
    "amount": 34755.0,
    "at_risk": 4112.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.4% above the PO price (model's limit 2.3%)"
@@ -1242,6 +1302,7 @@
    "amount": 3998.8,
    "at_risk": 3998.8,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 520 more units than were received"
@@ -1270,6 +1331,7 @@
    "amount": 88305.3,
    "at_risk": 3982.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.7% above the PO price (model's limit 2.3%)"
@@ -1297,6 +1359,7 @@
    "amount": 48239.7,
    "at_risk": 3932.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.9% above the PO price (model's limit 2.3%)"
@@ -1324,6 +1387,7 @@
    "amount": 42720.0,
    "at_risk": 3844.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.9% above the PO price (model's limit 2.3%)"
@@ -1351,6 +1415,7 @@
    "amount": 38739.0,
    "at_risk": 3839.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.0% above the PO price (model's limit 2.3%)"
@@ -1378,6 +1443,7 @@
    "amount": 45470.2,
    "at_risk": 3838.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.2% above the PO price (model's limit 2.3%)"
@@ -1405,6 +1471,7 @@
    "amount": 56259.0,
    "at_risk": 3807.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.3% above the PO price (model's limit 2.3%)"
@@ -1432,6 +1499,7 @@
    "amount": 3724.8,
    "at_risk": 3724.8,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1920 more units than were received"
@@ -1460,6 +1528,7 @@
    "amount": 41708.7,
    "at_risk": 3654.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.6% above the PO price (model's limit 2.3%)"
@@ -1487,6 +1556,7 @@
    "amount": 29128.1,
    "at_risk": 3627.61,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.2% above the PO price (model's limit 2.3%)"
@@ -1514,6 +1584,7 @@
    "amount": 39663.0,
    "at_risk": 3593.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.0% above the PO price (model's limit 2.3%)"
@@ -1541,6 +1612,7 @@
    "amount": 8403.68,
    "at_risk": 3587.42,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 362 more units than were received"
@@ -1568,6 +1640,7 @@
    "amount": 28860.0,
    "at_risk": 3510.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.8% above the PO price (model's limit 2.3%)"
@@ -1595,6 +1668,7 @@
    "amount": 30851.28,
    "at_risk": 3497.76,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.8% above the PO price (model's limit 2.3%)"
@@ -1622,6 +1696,7 @@
    "amount": 26615.16,
    "at_risk": 3434.76,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.8% above the PO price (model's limit 2.3%)"
@@ -1649,6 +1724,7 @@
    "amount": 3432.24,
    "at_risk": 3432.24,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -1677,6 +1753,7 @@
    "amount": 45634.4,
    "at_risk": 3410.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.1% above the PO price (model's limit 2.3%)"
@@ -1704,6 +1781,7 @@
    "amount": 29859.0,
    "at_risk": 3348.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.6% above the PO price (model's limit 2.3%)"
@@ -1731,6 +1809,7 @@
    "amount": 47632.8,
    "at_risk": 3239.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.3% above the PO price (model's limit 2.3%)"
@@ -1758,6 +1837,7 @@
    "amount": 25764.4,
    "at_risk": 3198.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.2% above the PO price (model's limit 2.3%)"
@@ -1785,6 +1865,7 @@
    "amount": 3183.6,
    "at_risk": 3183.6,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 840 more units than were received"
@@ -1813,6 +1894,7 @@
    "amount": 3182.2,
    "at_risk": 3182.2,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 70 more units than were received"
@@ -1841,6 +1923,7 @@
    "amount": 31344.67,
    "at_risk": 3159.47,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.2% above the PO price (model's limit 2.3%)"
@@ -1868,6 +1951,7 @@
    "amount": 31307.25,
    "at_risk": 3075.15,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.9% above the PO price (model's limit 2.3%)"
@@ -1895,6 +1979,7 @@
    "amount": 83759.0,
    "at_risk": 3032.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.8% above the PO price (model's limit 2.3%)"
@@ -1922,6 +2007,7 @@
    "amount": 3028.34,
    "at_risk": 3028.34,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 14 more units than were received"
@@ -1950,6 +2036,7 @@
    "amount": 26990.46,
    "at_risk": 3027.15,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.6% above the PO price (model's limit 2.3%)"
@@ -1977,6 +2064,7 @@
    "amount": 3025.0,
    "at_risk": 3025.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2500 more units than were received"
@@ -2005,6 +2093,7 @@
    "amount": 54856.8,
    "at_risk": 3009.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.8% above the PO price (model's limit 2.3%)"
@@ -2032,6 +2121,7 @@
    "amount": 2986.92,
    "at_risk": 2986.92,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -2060,6 +2150,7 @@
    "amount": 45581.0,
    "at_risk": 2907.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.8% above the PO price (model's limit 2.3%)"
@@ -2087,6 +2178,7 @@
    "amount": 24125.6,
    "at_risk": 2862.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.5% above the PO price (model's limit 2.3%)"
@@ -2114,6 +2206,7 @@
    "amount": 28401.6,
    "at_risk": 2832.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.1% above the PO price (model's limit 2.3%)"
@@ -2141,6 +2234,7 @@
    "amount": 2828.0,
    "at_risk": 2828.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 400 more units than were received"
@@ -2168,6 +2262,7 @@
    "amount": 22811.2,
    "at_risk": 2766.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.8% above the PO price (model's limit 2.3%)"
@@ -2195,6 +2290,7 @@
    "amount": 40929.3,
    "at_risk": 2706.3,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.1% above the PO price (model's limit 2.3%)"
@@ -2222,6 +2318,7 @@
    "amount": 21551.2,
    "at_risk": 2653.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.0% above the PO price (model's limit 2.3%)"
@@ -2249,6 +2346,7 @@
    "amount": 26594.9,
    "at_risk": 2573.7,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.7% above the PO price (model's limit 2.3%)"
@@ -2276,6 +2374,7 @@
    "amount": 2573.32,
    "at_risk": 2573.32,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -2303,6 +2402,7 @@
    "amount": 43352.1,
    "at_risk": 2520.1,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.2% above the PO price (model's limit 2.3%)"
@@ -2330,6 +2430,7 @@
    "amount": 13115.0,
    "at_risk": 2470.5,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 810 more units than were received"
@@ -2357,6 +2458,7 @@
    "amount": 18920.0,
    "at_risk": 2451.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.9% above the PO price (model's limit 2.3%)"
@@ -2384,6 +2486,7 @@
    "amount": 23940.0,
    "at_risk": 2400.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.1% above the PO price (model's limit 2.3%)"
@@ -2411,6 +2514,7 @@
    "amount": 18549.6,
    "at_risk": 2360.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.6% above the PO price (model's limit 2.3%)"
@@ -2438,6 +2542,7 @@
    "amount": 67567.5,
    "at_risk": 2340.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.6% above the PO price (model's limit 2.3%)"
@@ -2465,6 +2570,7 @@
    "amount": 19995.0,
    "at_risk": 2295.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.0% above the PO price (model's limit 2.3%)"
@@ -2492,6 +2598,7 @@
    "amount": 26350.0,
    "at_risk": 2281.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.5% above the PO price (model's limit 2.3%)"
@@ -2519,6 +2626,7 @@
    "amount": 27040.0,
    "at_risk": 2275.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.2% above the PO price (model's limit 2.3%)"
@@ -2546,6 +2654,7 @@
    "amount": 30772.95,
    "at_risk": 2235.35,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.8% above the PO price (model's limit 2.3%)"
@@ -2573,6 +2682,7 @@
    "amount": 18583.2,
    "at_risk": 2215.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.5% above the PO price (model's limit 2.3%)"
@@ -2600,6 +2710,7 @@
    "amount": 21447.2,
    "at_risk": 2157.64,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.2% above the PO price (model's limit 2.3%)"
@@ -2627,6 +2738,7 @@
    "amount": 17681.4,
    "at_risk": 2157.3,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.9% above the PO price (model's limit 2.3%)"
@@ -2654,6 +2766,7 @@
    "amount": 18226.0,
    "at_risk": 2106.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.1% above the PO price (model's limit 2.3%)"
@@ -2681,6 +2794,7 @@
    "amount": 17597.3,
    "at_risk": 2101.05,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.6% above the PO price (model's limit 2.3%)"
@@ -2708,6 +2822,7 @@
    "amount": 2063.47,
    "at_risk": 2063.47,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -2736,6 +2851,7 @@
    "amount": 19152.0,
    "at_risk": 2052.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.0% above the PO price (model's limit 2.3%)"
@@ -2763,6 +2879,7 @@
    "amount": 19494.8,
    "at_risk": 2021.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.6% above the PO price (model's limit 2.3%)"
@@ -2790,6 +2907,7 @@
    "amount": 17515.0,
    "at_risk": 2015.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.0% above the PO price (model's limit 2.3%)"
@@ -2817,6 +2935,7 @@
    "amount": 19433.1,
    "at_risk": 1983.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.4% above the PO price (model's limit 2.3%)"
@@ -2844,6 +2963,7 @@
    "amount": 23121.1,
    "at_risk": 1981.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.4% above the PO price (model's limit 2.3%)"
@@ -2871,6 +2991,7 @@
    "amount": 1908.36,
    "at_risk": 1908.36,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 19 more units than were received"
@@ -2898,6 +3019,7 @@
    "amount": 24210.4,
    "at_risk": 1908.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.6% above the PO price (model's limit 2.3%)"
@@ -2925,6 +3047,7 @@
    "amount": 20670.0,
    "at_risk": 1908.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.2% above the PO price (model's limit 2.3%)"
@@ -2952,6 +3075,7 @@
    "amount": 26615.04,
    "at_risk": 1823.52,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.4% above the PO price (model's limit 2.3%)"
@@ -2979,6 +3103,7 @@
    "amount": 16201.2,
    "at_risk": 1821.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.7% above the PO price (model's limit 2.3%)"
@@ -3006,6 +3131,7 @@
    "amount": 52151.1,
    "at_risk": 1807.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.6% above the PO price (model's limit 2.3%)"
@@ -3033,6 +3159,7 @@
    "amount": 1802.25,
    "at_risk": 1802.25,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5 more units than were received"
@@ -3061,6 +3188,7 @@
    "amount": 41089.5,
    "at_risk": 1782.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.5% above the PO price (model's limit 2.3%)"
@@ -3088,6 +3216,7 @@
    "amount": 29430.0,
    "at_risk": 1782.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.4% above the PO price (model's limit 2.3%)"
@@ -3115,6 +3244,7 @@
    "amount": 22193.7,
    "at_risk": 1774.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.7% above the PO price (model's limit 2.3%)"
@@ -3142,6 +3272,7 @@
    "amount": 20632.8,
    "at_risk": 1754.85,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.3% above the PO price (model's limit 2.3%)"
@@ -3169,6 +3300,7 @@
    "amount": 28750.0,
    "at_risk": 1725.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.4% above the PO price (model's limit 2.3%)"
@@ -3196,6 +3328,7 @@
    "amount": 16218.0,
    "at_risk": 1717.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.8% above the PO price (model's limit 2.3%)"
@@ -3223,6 +3356,7 @@
    "amount": 38899.44,
    "at_risk": 1712.16,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.6% above the PO price (model's limit 2.3%)"
@@ -3250,6 +3384,7 @@
    "amount": 14047.0,
    "at_risk": 1650.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.3% above the PO price (model's limit 2.3%)"
@@ -3277,6 +3412,7 @@
    "amount": 13224.0,
    "at_risk": 1644.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.2% above the PO price (model's limit 2.3%)"
@@ -3304,6 +3440,7 @@
    "amount": 1625.26,
    "at_risk": 1625.26,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 266 more units than were received"
@@ -3332,6 +3469,7 @@
    "amount": 22594.0,
    "at_risk": 1573.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.5% above the PO price (model's limit 2.3%)"
@@ -3359,6 +3497,7 @@
    "amount": 13939.95,
    "at_risk": 1572.1,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.7% above the PO price (model's limit 2.3%)"
@@ -3386,6 +3525,7 @@
    "amount": 14710.5,
    "at_risk": 1568.7,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.9% above the PO price (model's limit 2.3%)"
@@ -3413,6 +3553,7 @@
    "amount": 1539.72,
    "at_risk": 1539.72,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 36 more units than were received"
@@ -3441,6 +3582,7 @@
    "amount": 11866.4,
    "at_risk": 1539.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.9% above the PO price (model's limit 2.3%)"
@@ -3468,6 +3610,7 @@
    "amount": 4561.65,
    "at_risk": 1520.55,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -3495,6 +3638,7 @@
    "amount": 15456.0,
    "at_risk": 1518.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.9% above the PO price (model's limit 2.3%)"
@@ -3522,6 +3666,7 @@
    "amount": 13794.0,
    "at_risk": 1518.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.4% above the PO price (model's limit 2.3%)"
@@ -3549,6 +3694,7 @@
    "amount": 12716.1,
    "at_risk": 1492.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.3% above the PO price (model's limit 2.3%)"
@@ -3576,6 +3722,7 @@
    "amount": 14504.6,
    "at_risk": 1488.08,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.4% above the PO price (model's limit 2.3%)"
@@ -3603,6 +3750,7 @@
    "amount": 11810.4,
    "at_risk": 1487.7,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.4% above the PO price (model's limit 2.3%)"
@@ -3630,6 +3778,7 @@
    "amount": 24024.0,
    "at_risk": 1463.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.5% above the PO price (model's limit 2.3%)"
@@ -3657,6 +3806,7 @@
    "amount": 12185.6,
    "at_risk": 1421.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.2% above the PO price (model's limit 2.3%)"
@@ -3684,6 +3834,7 @@
    "amount": 20178.2,
    "at_risk": 1377.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.3% above the PO price (model's limit 2.3%)"
@@ -3711,6 +3862,7 @@
    "amount": 15405.0,
    "at_risk": 1365.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.7% above the PO price (model's limit 2.3%)"
@@ -3738,6 +3890,7 @@
    "amount": 1321.44,
    "at_risk": 1321.44,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -3765,6 +3918,7 @@
    "amount": 10697.5,
    "at_risk": 1276.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.5% above the PO price (model's limit 2.3%)"
@@ -3792,6 +3946,7 @@
    "amount": 19941.0,
    "at_risk": 1275.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.8% above the PO price (model's limit 2.3%)"
@@ -3819,6 +3974,7 @@
    "amount": 15272.0,
    "at_risk": 1274.88,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.1% above the PO price (model's limit 2.3%)"
@@ -3846,6 +4002,7 @@
    "amount": 15379.9,
    "at_risk": 1260.04,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.9% above the PO price (model's limit 2.3%)"
@@ -3873,6 +4030,7 @@
    "amount": 22787.4,
    "at_risk": 1255.1,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.8% above the PO price (model's limit 2.3%)"
@@ -3900,6 +4058,7 @@
    "amount": 14621.7,
    "at_risk": 1254.9,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.4% above the PO price (model's limit 2.3%)"
@@ -3927,6 +4086,7 @@
    "amount": 37506.0,
    "at_risk": 1254.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.5% above the PO price (model's limit 2.3%)"
@@ -3954,6 +4114,7 @@
    "amount": 11366.4,
    "at_risk": 1221.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.0% above the PO price (model's limit 2.3%)"
@@ -3981,6 +4142,7 @@
    "amount": 15216.4,
    "at_risk": 1186.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.5% above the PO price (model's limit 2.3%)"
@@ -4008,6 +4170,7 @@
    "amount": 118481.5,
    "at_risk": 1183.5,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4193 more units than were received"
@@ -4035,6 +4198,7 @@
    "amount": 11276.1,
    "at_risk": 1175.85,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.6% above the PO price (model's limit 2.3%)"
@@ -4062,6 +4226,7 @@
    "amount": 30912.0,
    "at_risk": 1162.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.9% above the PO price (model's limit 2.3%)"
@@ -4089,6 +4254,7 @@
    "amount": 9551.55,
    "at_risk": 1148.85,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.7% above the PO price (model's limit 2.3%)"
@@ -4116,6 +4282,7 @@
    "amount": 10498.0,
    "at_risk": 1131.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.1% above the PO price (model's limit 2.3%)"
@@ -4143,6 +4310,7 @@
    "amount": 11756.4,
    "at_risk": 1121.1,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.5% above the PO price (model's limit 2.3%)"
@@ -4170,6 +4338,7 @@
    "amount": 10676.76,
    "at_risk": 1084.66,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.3% above the PO price (model's limit 2.3%)"
@@ -4197,6 +4366,7 @@
    "amount": 12834.0,
    "at_risk": 1054.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.9% above the PO price (model's limit 2.3%)"
@@ -4224,6 +4394,7 @@
    "amount": 10150.0,
    "at_risk": 1047.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.5% above the PO price (model's limit 2.3%)"
@@ -4251,6 +4422,7 @@
    "amount": 31153.2,
    "at_risk": 1029.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.4% above the PO price (model's limit 2.3%)"
@@ -4278,6 +4450,7 @@
    "amount": 11740.0,
    "at_risk": 1020.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.5% above the PO price (model's limit 2.3%)"
@@ -4305,6 +4478,7 @@
    "amount": 16457.52,
    "at_risk": 1003.92,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.5% above the PO price (model's limit 2.3%)"
@@ -4332,6 +4506,7 @@
    "amount": 8658.0,
    "at_risk": 999.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.0% above the PO price (model's limit 2.3%)"
@@ -4359,6 +4534,7 @@
    "amount": 9362.0,
    "at_risk": 992.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.9% above the PO price (model's limit 2.3%)"
@@ -4386,6 +4562,7 @@
    "amount": 10345.0,
    "at_risk": 980.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.5% above the PO price (model's limit 2.3%)"
@@ -4413,6 +4590,7 @@
    "amount": 9973.8,
    "at_risk": 966.48,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.7% above the PO price (model's limit 2.3%)"
@@ -4440,6 +4618,7 @@
    "amount": 9541.8,
    "at_risk": 955.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.1% above the PO price (model's limit 2.3%)"
@@ -4467,6 +4646,7 @@
    "amount": 12534.9,
    "at_risk": 952.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.2% above the PO price (model's limit 2.3%)"
@@ -4494,6 +4674,7 @@
    "amount": 2376.0,
    "at_risk": 950.4,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 72 more units than were received"
@@ -4521,6 +4702,7 @@
    "amount": 30571.2,
    "at_risk": 950.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.2% above the PO price (model's limit 2.3%)"
@@ -4548,6 +4730,7 @@
    "amount": 940.8,
    "at_risk": 940.8,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 320 more units than were received"
@@ -4575,6 +4758,7 @@
    "amount": 9379.5,
    "at_risk": 929.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.0% above the PO price (model's limit 2.3%)"
@@ -4602,6 +4786,7 @@
    "amount": 7533.6,
    "at_risk": 928.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.1% above the PO price (model's limit 2.3%)"
@@ -4629,6 +4814,7 @@
    "amount": 25793.6,
    "at_risk": 921.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.7% above the PO price (model's limit 2.3%)"
@@ -4656,6 +4842,7 @@
    "amount": 18657.48,
    "at_risk": 912.24,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.1% above the PO price (model's limit 2.3%)"
@@ -4683,6 +4870,7 @@
    "amount": 11385.92,
    "at_risk": 905.28,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.6% above the PO price (model's limit 2.3%)"
@@ -4710,6 +4898,7 @@
    "amount": 7093.0,
    "at_risk": 902.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.6% above the PO price (model's limit 2.3%)"
@@ -4737,6 +4926,7 @@
    "amount": 9428.4,
    "at_risk": 900.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.6% above the PO price (model's limit 2.3%)"
@@ -4764,6 +4954,7 @@
    "amount": 19634.58,
    "at_risk": 897.54,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.8% above the PO price (model's limit 2.3%)"
@@ -4791,6 +4982,7 @@
    "amount": 28089.6,
    "at_risk": 893.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.3% above the PO price (model's limit 2.3%)"
@@ -4818,6 +5010,7 @@
    "amount": 21535.5,
    "at_risk": 882.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.3% above the PO price (model's limit 2.3%)"
@@ -4845,6 +5038,7 @@
    "amount": 23817.0,
    "at_risk": 867.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.8% above the PO price (model's limit 2.3%)"
@@ -4872,6 +5066,7 @@
    "amount": 8032.03,
    "at_risk": 834.08,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.6% above the PO price (model's limit 2.3%)"
@@ -4899,6 +5094,7 @@
    "amount": 7692.72,
    "at_risk": 829.04,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.1% above the PO price (model's limit 2.3%)"
@@ -4926,6 +5122,7 @@
    "amount": 16317.6,
    "at_risk": 826.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.3% above the PO price (model's limit 2.3%)"
@@ -4953,6 +5150,7 @@
    "amount": 818.4,
    "at_risk": 818.4,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 12 more units than were received"
@@ -4981,6 +5179,7 @@
    "amount": 11934.0,
    "at_risk": 816.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.3% above the PO price (model's limit 2.3%)"
@@ -5008,6 +5207,7 @@
    "amount": 806.4,
    "at_risk": 806.4,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 240 more units than were received"
@@ -5036,6 +5236,7 @@
    "amount": 10347.52,
    "at_risk": 804.96,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.4% above the PO price (model's limit 2.3%)"
@@ -5063,6 +5264,7 @@
    "amount": 26034.48,
    "at_risk": 802.44,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.2% above the PO price (model's limit 2.3%)"
@@ -5090,6 +5292,7 @@
    "amount": 9343.6,
    "at_risk": 800.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.4% above the PO price (model's limit 2.3%)"
@@ -5117,6 +5320,7 @@
    "amount": 788.0,
    "at_risk": 788.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 200 more units than were received"
@@ -5145,6 +5349,7 @@
    "amount": 10884.15,
    "at_risk": 783.9,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.8% above the PO price (model's limit 2.3%)"
@@ -5172,6 +5377,7 @@
    "amount": 6178.95,
    "at_risk": 783.15,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.5% above the PO price (model's limit 2.3%)"
@@ -5199,6 +5405,7 @@
    "amount": 14482.6,
    "at_risk": 783.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.7% above the PO price (model's limit 2.3%)"
@@ -5226,6 +5433,7 @@
    "amount": 16081.6,
    "at_risk": 754.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.9% above the PO price (model's limit 2.3%)"
@@ -5253,6 +5461,7 @@
    "amount": 8329.6,
    "at_risk": 752.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.9% above the PO price (model's limit 2.3%)"
@@ -5280,6 +5489,7 @@
    "amount": 5745.2,
    "at_risk": 726.1,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.5% above the PO price (model's limit 2.3%)"
@@ -5307,6 +5517,7 @@
    "amount": 7872.0,
    "at_risk": 697.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.7% above the PO price (model's limit 2.3%)"
@@ -5334,6 +5545,7 @@
    "amount": 11766.8,
    "at_risk": 680.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.1% above the PO price (model's limit 2.3%)"
@@ -5361,6 +5573,7 @@
    "amount": 10992.2,
    "at_risk": 678.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.6% above the PO price (model's limit 2.3%)"
@@ -5388,6 +5601,7 @@
    "amount": 10982.4,
    "at_risk": 673.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.5% above the PO price (model's limit 2.3%)"
@@ -5415,6 +5629,7 @@
    "amount": 663.44,
    "at_risk": 663.44,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -5443,6 +5658,7 @@
    "amount": 660.0,
    "at_risk": 660.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 200 more units than were received"
@@ -5470,6 +5686,7 @@
    "amount": 10822.0,
    "at_risk": 658.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.5% above the PO price (model's limit 2.3%)"
@@ -5497,6 +5714,7 @@
    "amount": 5294.64,
    "at_risk": 653.12,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.1% above the PO price (model's limit 2.3%)"
@@ -5524,6 +5742,7 @@
    "amount": 6154.65,
    "at_risk": 651.84,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.8% above the PO price (model's limit 2.3%)"
@@ -5551,6 +5770,7 @@
    "amount": 6454.0,
    "at_risk": 651.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.2% above the PO price (model's limit 2.3%)"
@@ -5578,6 +5798,7 @@
    "amount": 6631.0,
    "at_risk": 647.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.8% above the PO price (model's limit 2.3%)"
@@ -5605,6 +5826,7 @@
    "amount": 5246.0,
    "at_risk": 645.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.0% above the PO price (model's limit 2.3%)"
@@ -5632,6 +5854,7 @@
    "amount": 6583.5,
    "at_risk": 643.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.8% above the PO price (model's limit 2.3%)"
@@ -5659,6 +5882,7 @@
    "amount": 639.5,
    "at_risk": 639.5,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 25 more units than were received"
@@ -5687,6 +5911,7 @@
    "amount": 4881.24,
    "at_risk": 633.36,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.9% above the PO price (model's limit 2.3%)"
@@ -5714,6 +5939,7 @@
    "amount": 631.16,
    "at_risk": 631.16,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 31 more units than were received"
@@ -5742,6 +5968,7 @@
    "amount": 5222.0,
    "at_risk": 630.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.7% above the PO price (model's limit 2.3%)"
@@ -5769,6 +5996,7 @@
    "amount": 14835.37,
    "at_risk": 625.13,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.4% above the PO price (model's limit 2.3%)"
@@ -5796,6 +6024,7 @@
    "amount": 624.84,
    "at_risk": 624.84,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -5823,6 +6052,7 @@
    "amount": 7196.1,
    "at_risk": 622.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.5% above the PO price (model's limit 2.3%)"
@@ -5850,6 +6080,7 @@
    "amount": 6159.6,
    "at_risk": 601.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.8% above the PO price (model's limit 2.3%)"
@@ -5877,6 +6108,7 @@
    "amount": 4636.8,
    "at_risk": 601.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.9% above the PO price (model's limit 2.3%)"
@@ -5904,6 +6136,7 @@
    "amount": 13362.72,
    "at_risk": 600.24,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.7% above the PO price (model's limit 2.3%)"
@@ -5931,6 +6164,7 @@
    "amount": 5970.22,
    "at_risk": 597.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.1% above the PO price (model's limit 2.3%)"
@@ -5958,6 +6192,7 @@
    "amount": 5223.81,
    "at_risk": 580.97,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.5% above the PO price (model's limit 2.3%)"
@@ -5985,6 +6220,7 @@
    "amount": 17522.5,
    "at_risk": 580.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.4% above the PO price (model's limit 2.3%)"
@@ -6012,6 +6248,7 @@
    "amount": 4602.72,
    "at_risk": 577.92,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.4% above the PO price (model's limit 2.3%)"
@@ -6039,6 +6276,7 @@
    "amount": 4608.0,
    "at_risk": 576.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.3% above the PO price (model's limit 2.3%)"
@@ -6066,6 +6304,7 @@
    "amount": 12489.48,
    "at_risk": 572.58,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.8% above the PO price (model's limit 2.3%)"
@@ -6093,6 +6332,7 @@
    "amount": 12503.4,
    "at_risk": 572.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.8% above the PO price (model's limit 2.3%)"
@@ -6120,6 +6360,7 @@
    "amount": 5329.8,
    "at_risk": 564.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.8% above the PO price (model's limit 2.3%)"
@@ -6147,6 +6388,7 @@
    "amount": 557.71,
    "at_risk": 557.71,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 43 more units than were received"
@@ -6174,6 +6416,7 @@
    "amount": 7703.5,
    "at_risk": 549.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.7% above the PO price (model's limit 2.3%)"
@@ -6201,6 +6444,7 @@
    "amount": 5125.25,
    "at_risk": 533.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.6% above the PO price (model's limit 2.3%)"
@@ -6228,6 +6472,7 @@
    "amount": 4936.0,
    "at_risk": 532.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.1% above the PO price (model's limit 2.3%)"
@@ -6255,6 +6500,7 @@
    "amount": 5302.5,
    "at_risk": 525.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.0% above the PO price (model's limit 2.3%)"
@@ -6282,6 +6528,7 @@
    "amount": 4475.0,
    "at_risk": 525.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.3% above the PO price (model's limit 2.3%)"
@@ -6309,6 +6556,7 @@
    "amount": 1046.6,
    "at_risk": 523.3,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -6336,6 +6584,7 @@
    "amount": 4577.55,
    "at_risk": 521.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.8% above the PO price (model's limit 2.3%)"
@@ -6363,6 +6612,7 @@
    "amount": 5683.9,
    "at_risk": 519.75,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.1% above the PO price (model's limit 2.3%)"
@@ -6390,6 +6640,7 @@
    "amount": 5938.92,
    "at_risk": 517.32,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.5% above the PO price (model's limit 2.3%)"
@@ -6417,6 +6668,7 @@
    "amount": 8210.76,
    "at_risk": 515.16,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.7% above the PO price (model's limit 2.3%)"
@@ -6444,6 +6696,7 @@
    "amount": 5636.0,
    "at_risk": 505.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.8% above the PO price (model's limit 2.3%)"
@@ -6471,6 +6724,7 @@
    "amount": 8049.69,
    "at_risk": 503.37,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.7% above the PO price (model's limit 2.3%)"
@@ -6498,6 +6752,7 @@
    "amount": 4118.1,
    "at_risk": 500.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.8% above the PO price (model's limit 2.3%)"
@@ -6525,6 +6780,7 @@
    "amount": 6270.0,
    "at_risk": 495.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.6% above the PO price (model's limit 2.3%)"
@@ -6552,6 +6808,7 @@
    "amount": 490.75,
    "at_risk": 490.75,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 25 more units than were received"
@@ -6580,6 +6837,7 @@
    "amount": 4395.0,
    "at_risk": 480.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.3% above the PO price (model's limit 2.3%)"
@@ -6607,6 +6865,7 @@
    "amount": 478.44,
    "at_risk": 478.44,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 27 more units than were received"
@@ -6634,6 +6893,7 @@
    "amount": 7443.96,
    "at_risk": 472.59,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.8% above the PO price (model's limit 2.3%)"
@@ -6661,6 +6921,7 @@
    "amount": 3978.36,
    "at_risk": 470.52,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.4% above the PO price (model's limit 2.3%)"
@@ -6688,6 +6949,7 @@
    "amount": 8566.8,
    "at_risk": 462.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.7% above the PO price (model's limit 2.3%)"
@@ -6715,6 +6977,7 @@
    "amount": 10241.0,
    "at_risk": 462.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.7% above the PO price (model's limit 2.3%)"
@@ -6742,6 +7005,7 @@
    "amount": 10890.0,
    "at_risk": 462.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.4% above the PO price (model's limit 2.3%)"
@@ -6769,6 +7033,7 @@
    "amount": 7433.58,
    "at_risk": 457.38,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.6% above the PO price (model's limit 2.3%)"
@@ -6796,6 +7061,7 @@
    "amount": 8056.0,
    "at_risk": 456.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.0% above the PO price (model's limit 2.3%)"
@@ -6823,6 +7089,7 @@
    "amount": 8472.4,
    "at_risk": 448.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.6% above the PO price (model's limit 2.3%)"
@@ -6850,6 +7117,7 @@
    "amount": 5152.95,
    "at_risk": 445.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.5% above the PO price (model's limit 2.3%)"
@@ -6877,6 +7145,7 @@
    "amount": 6586.0,
    "at_risk": 444.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.2% above the PO price (model's limit 2.3%)"
@@ -6904,6 +7173,7 @@
    "amount": 6215.44,
    "at_risk": 443.52,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.7% above the PO price (model's limit 2.3%)"
@@ -6931,6 +7201,7 @@
    "amount": 7880.0,
    "at_risk": 440.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.9% above the PO price (model's limit 2.3%)"
@@ -6958,6 +7229,7 @@
    "amount": 10119.2,
    "at_risk": 436.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.5% above the PO price (model's limit 2.3%)"
@@ -6985,6 +7257,7 @@
    "amount": 6880.5,
    "at_risk": 429.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.6% above the PO price (model's limit 2.3%)"
@@ -7012,6 +7285,7 @@
    "amount": 3472.56,
    "at_risk": 428.61,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.1% above the PO price (model's limit 2.3%)"
@@ -7039,6 +7313,7 @@
    "amount": 7590.03,
    "at_risk": 426.93,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.0% above the PO price (model's limit 2.3%)"
@@ -7066,6 +7341,7 @@
    "amount": 3628.48,
    "at_risk": 418.14,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.0% above the PO price (model's limit 2.3%)"
@@ -7093,6 +7369,7 @@
    "amount": 3491.39,
    "at_risk": 414.26,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.5% above the PO price (model's limit 2.3%)"
@@ -7120,6 +7397,7 @@
    "amount": 10489.44,
    "at_risk": 410.41,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.1% above the PO price (model's limit 2.3%)"
@@ -7147,6 +7425,7 @@
    "amount": 4107.4,
    "at_risk": 409.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.1% above the PO price (model's limit 2.3%)"
@@ -7174,6 +7453,7 @@
    "amount": 3565.8,
    "at_risk": 409.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.0% above the PO price (model's limit 2.3%)"
@@ -7201,6 +7481,7 @@
    "amount": 404.32,
    "at_risk": 404.32,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 38 more units than were received"
@@ -7229,6 +7510,7 @@
    "amount": 4141.2,
    "at_risk": 401.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.7% above the PO price (model's limit 2.3%)"
@@ -7256,6 +7538,7 @@
    "amount": 396.44,
    "at_risk": 396.44,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 11 more units than were received"
@@ -7284,6 +7567,7 @@
    "amount": 3056.13,
    "at_risk": 392.7,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.7% above the PO price (model's limit 2.3%)"
@@ -7311,6 +7595,7 @@
    "amount": 9040.68,
    "at_risk": 392.04,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.5% above the PO price (model's limit 2.3%)"
@@ -7338,6 +7623,7 @@
    "amount": 387.66,
    "at_risk": 387.66,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 14 more units than were received"
@@ -7365,6 +7651,7 @@
    "amount": 4951.4,
    "at_risk": 383.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.4% above the PO price (model's limit 2.3%)"
@@ -7392,6 +7679,7 @@
    "amount": 382.8,
    "at_risk": 382.8,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 120 more units than were received"
@@ -7420,6 +7708,7 @@
    "amount": 4017.24,
    "at_risk": 379.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.4% above the PO price (model's limit 2.3%)"
@@ -7447,6 +7736,7 @@
    "amount": 7051.0,
    "at_risk": 374.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.6% above the PO price (model's limit 2.3%)"
@@ -7474,6 +7764,7 @@
    "amount": 6119.4,
    "at_risk": 372.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.5% above the PO price (model's limit 2.3%)"
@@ -7501,6 +7792,7 @@
    "amount": 3744.0,
    "at_risk": 369.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.9% above the PO price (model's limit 2.3%)"
@@ -7528,6 +7820,7 @@
    "amount": 736.74,
    "at_risk": 368.37,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -7555,6 +7848,7 @@
    "amount": 4242.0,
    "at_risk": 364.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.4% above the PO price (model's limit 2.3%)"
@@ -7582,6 +7876,7 @@
    "amount": 5656.12,
    "at_risk": 357.88,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.8% above the PO price (model's limit 2.3%)"
@@ -7609,6 +7904,7 @@
    "amount": 4228.8,
    "at_risk": 355.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.2% above the PO price (model's limit 2.3%)"
@@ -7636,6 +7932,7 @@
    "amount": 10833.92,
    "at_risk": 353.28,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.4% above the PO price (model's limit 2.3%)"
@@ -7663,6 +7960,7 @@
    "amount": 3005.6,
    "at_risk": 350.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.2% above the PO price (model's limit 2.3%)"
@@ -7690,6 +7988,7 @@
    "amount": 4023.88,
    "at_risk": 350.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.5% above the PO price (model's limit 2.3%)"
@@ -7717,6 +8016,7 @@
    "amount": 4048.0,
    "at_risk": 349.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.5% above the PO price (model's limit 2.3%)"
@@ -7744,6 +8044,7 @@
    "amount": 2776.32,
    "at_risk": 349.44,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.4% above the PO price (model's limit 2.3%)"
@@ -7771,6 +8072,7 @@
    "amount": 7161.0,
    "at_risk": 341.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.0% above the PO price (model's limit 2.3%)"
@@ -7798,6 +8100,7 @@
    "amount": 4311.36,
    "at_risk": 337.56,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.5% above the PO price (model's limit 2.3%)"
@@ -7825,6 +8128,7 @@
    "amount": 4003.72,
    "at_risk": 334.96,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.1% above the PO price (model's limit 2.3%)"
@@ -7852,6 +8156,7 @@
    "amount": 3292.2,
    "at_risk": 331.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.2% above the PO price (model's limit 2.3%)"
@@ -7879,6 +8184,7 @@
    "amount": 9353.5,
    "at_risk": 329.55,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.7% above the PO price (model's limit 2.3%)"
@@ -7906,6 +8212,7 @@
    "amount": 3705.22,
    "at_risk": 324.86,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.6% above the PO price (model's limit 2.3%)"
@@ -7933,6 +8240,7 @@
    "amount": 320.2,
    "at_risk": 320.2,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 10 more units than were received"
@@ -7961,6 +8269,7 @@
    "amount": 3574.2,
    "at_risk": 318.78,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.8% above the PO price (model's limit 2.3%)"
@@ -7988,6 +8297,7 @@
    "amount": 2713.8,
    "at_risk": 312.55,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.0% above the PO price (model's limit 2.3%)"
@@ -8015,6 +8325,7 @@
    "amount": 3618.52,
    "at_risk": 311.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.4% above the PO price (model's limit 2.3%)"
@@ -8042,6 +8353,7 @@
    "amount": 311.74,
    "at_risk": 311.74,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 13 more units than were received"
@@ -8070,6 +8382,7 @@
    "amount": 3108.45,
    "at_risk": 303.69,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.8% above the PO price (model's limit 2.3%)"
@@ -8097,6 +8410,7 @@
    "amount": 3611.0,
    "at_risk": 299.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.0% above the PO price (model's limit 2.3%)"
@@ -8124,6 +8438,7 @@
    "amount": 3247.72,
    "at_risk": 298.41,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.1% above the PO price (model's limit 2.3%)"
@@ -8151,6 +8466,7 @@
    "amount": 28608.0,
    "at_risk": 298.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1749 more units than were received"
@@ -8178,6 +8494,7 @@
    "amount": 296.75,
    "at_risk": 296.75,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 25 more units than were received"
@@ -8205,6 +8522,7 @@
    "amount": 3569.6,
    "at_risk": 286.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.7% above the PO price (model's limit 2.3%)"
@@ -8232,6 +8550,7 @@
    "amount": 2683.23,
    "at_risk": 284.79,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.9% above the PO price (model's limit 2.3%)"
@@ -8259,6 +8578,7 @@
    "amount": 3215.52,
    "at_risk": 281.88,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.6% above the PO price (model's limit 2.3%)"
@@ -8286,6 +8606,7 @@
    "amount": 2894.4,
    "at_risk": 280.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.7% above the PO price (model's limit 2.3%)"
@@ -8313,6 +8634,7 @@
    "amount": 3542.4,
    "at_risk": 280.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.6% above the PO price (model's limit 2.3%)"
@@ -8340,6 +8662,7 @@
    "amount": 4419.02,
    "at_risk": 274.74,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.6% above the PO price (model's limit 2.3%)"
@@ -8367,6 +8690,7 @@
    "amount": 3291.3,
    "at_risk": 271.17,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.0% above the PO price (model's limit 2.3%)"
@@ -8394,6 +8718,7 @@
    "amount": 2407.5,
    "at_risk": 270.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.6% above the PO price (model's limit 2.3%)"
@@ -8421,6 +8746,7 @@
    "amount": 266.82,
    "at_risk": 266.82,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 6 more units than were received"
@@ -8449,6 +8775,7 @@
    "amount": 5773.68,
    "at_risk": 265.32,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.8% above the PO price (model's limit 2.3%)"
@@ -8476,6 +8803,7 @@
    "amount": 3840.2,
    "at_risk": 262.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.3% above the PO price (model's limit 2.3%)"
@@ -8503,6 +8831,7 @@
    "amount": 7608.15,
    "at_risk": 262.35,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.6% above the PO price (model's limit 2.3%)"
@@ -8530,6 +8859,7 @@
    "amount": 7888.8,
    "at_risk": 262.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.4% above the PO price (model's limit 2.3%)"
@@ -8557,6 +8887,7 @@
    "amount": 2907.0,
    "at_risk": 261.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.9% above the PO price (model's limit 2.3%)"
@@ -8584,6 +8915,7 @@
    "amount": 2295.0,
    "at_risk": 255.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.5% above the PO price (model's limit 2.3%)"
@@ -8611,6 +8943,7 @@
    "amount": 6854.0,
    "at_risk": 253.3,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.8% above the PO price (model's limit 2.3%)"
@@ -8638,6 +8971,7 @@
    "amount": 2859.6,
    "at_risk": 253.16,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.7% above the PO price (model's limit 2.3%)"
@@ -8665,6 +8999,7 @@
    "amount": 2059.02,
    "at_risk": 252.36,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.0% above the PO price (model's limit 2.3%)"
@@ -8692,6 +9027,7 @@
    "amount": 6938.1,
    "at_risk": 251.64,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.8% above the PO price (model's limit 2.3%)"
@@ -8719,6 +9055,7 @@
    "amount": 2167.9,
    "at_risk": 248.15,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.9% above the PO price (model's limit 2.3%)"
@@ -8746,6 +9083,7 @@
    "amount": 1981.35,
    "at_risk": 247.05,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.2% above the PO price (model's limit 2.3%)"
@@ -8773,6 +9111,7 @@
    "amount": 2158.0,
    "at_risk": 247.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.9% above the PO price (model's limit 2.3%)"
@@ -8800,6 +9139,7 @@
    "amount": 2706.9,
    "at_risk": 245.7,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.0% above the PO price (model's limit 2.3%)"
@@ -8827,6 +9167,7 @@
    "amount": 4760.0,
    "at_risk": 238.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.3% above the PO price (model's limit 2.3%)"
@@ -8854,6 +9195,7 @@
    "amount": 3573.24,
    "at_risk": 237.36,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.1% above the PO price (model's limit 2.3%)"
@@ -8881,6 +9223,7 @@
    "amount": 2025.6,
    "at_risk": 234.21,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.1% above the PO price (model's limit 2.3%)"
@@ -8908,6 +9251,7 @@
    "amount": 1849.09,
    "at_risk": 231.37,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.3% above the PO price (model's limit 2.3%)"
@@ -8935,6 +9279,7 @@
    "amount": 462.24,
    "at_risk": 231.12,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8 more units than were received"
@@ -8962,6 +9307,7 @@
    "amount": 5557.86,
    "at_risk": 231.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.3% above the PO price (model's limit 2.3%)"
@@ -8989,6 +9335,7 @@
    "amount": 1999.8,
    "at_risk": 228.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.9% above the PO price (model's limit 2.3%)"
@@ -9016,6 +9363,7 @@
    "amount": 1862.0,
    "at_risk": 228.76,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.0% above the PO price (model's limit 2.3%)"
@@ -9043,6 +9391,7 @@
    "amount": 2835.0,
    "at_risk": 224.7,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.6% above the PO price (model's limit 2.3%)"
@@ -9070,6 +9419,7 @@
    "amount": 2273.17,
    "at_risk": 223.66,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.9% above the PO price (model's limit 2.3%)"
@@ -9097,6 +9447,7 @@
    "amount": 2640.0,
    "at_risk": 220.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.1% above the PO price (model's limit 2.3%)"
@@ -9124,6 +9475,7 @@
    "amount": 20548.0,
    "at_risk": 220.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 333 more units than were received"
@@ -9151,6 +9503,7 @@
    "amount": 2147.34,
    "at_risk": 218.01,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.3% above the PO price (model's limit 2.3%)"
@@ -9178,6 +9531,7 @@
    "amount": 5623.2,
    "at_risk": 217.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.0% above the PO price (model's limit 2.3%)"
@@ -9205,6 +9559,7 @@
    "amount": 864.8,
    "at_risk": 216.2,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5 more units than were received"
@@ -9232,6 +9587,7 @@
    "amount": 2292.48,
    "at_risk": 214.92,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 6 more units than were received"
@@ -9259,6 +9615,7 @@
    "amount": 2577.85,
    "at_risk": 212.85,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.0% above the PO price (model's limit 2.3%)"
@@ -9286,6 +9643,7 @@
    "amount": 2928.42,
    "at_risk": 210.54,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.7% above the PO price (model's limit 2.3%)"
@@ -9313,6 +9671,7 @@
    "amount": 1786.25,
    "at_risk": 209.95,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.3% above the PO price (model's limit 2.3%)"
@@ -9340,6 +9699,7 @@
    "amount": 1860.48,
    "at_risk": 208.24,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.6% above the PO price (model's limit 2.3%)"
@@ -9367,6 +9727,7 @@
    "amount": 206.52,
    "at_risk": 206.52,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 6 more units than were received"
@@ -9395,6 +9756,7 @@
    "amount": 1753.1,
    "at_risk": 201.94,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.0% above the PO price (model's limit 2.3%)"
@@ -9422,6 +9784,7 @@
    "amount": 1610.07,
    "at_risk": 196.35,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.9% above the PO price (model's limit 2.3%)"
@@ -9449,6 +9812,7 @@
    "amount": 2631.4,
    "at_risk": 196.05,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.1% above the PO price (model's limit 2.3%)"
@@ -9476,6 +9840,7 @@
    "amount": 1617.0,
    "at_risk": 195.36,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.7% above the PO price (model's limit 2.3%)"
@@ -9503,6 +9868,7 @@
    "amount": 5805.82,
    "at_risk": 186.18,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.3% above the PO price (model's limit 2.3%)"
@@ -9530,6 +9896,7 @@
    "amount": 3648.96,
    "at_risk": 185.76,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.4% above the PO price (model's limit 2.3%)"
@@ -9557,6 +9924,7 @@
    "amount": 5586.0,
    "at_risk": 179.55,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.3% above the PO price (model's limit 2.3%)"
@@ -9584,6 +9952,7 @@
    "amount": 3748.5,
    "at_risk": 174.25,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.9% above the PO price (model's limit 2.3%)"
@@ -9611,6 +9980,7 @@
    "amount": 1411.39,
    "at_risk": 173.84,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.0% above the PO price (model's limit 2.3%)"
@@ -9638,6 +10008,7 @@
    "amount": 170.5,
    "at_risk": 170.5,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 22 more units than were received"
@@ -9666,6 +10037,7 @@
    "amount": 1519.02,
    "at_risk": 169.02,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.5% above the PO price (model's limit 2.3%)"
@@ -9693,6 +10065,7 @@
    "amount": 2525.9,
    "at_risk": 168.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.1% above the PO price (model's limit 2.3%)"
@@ -9720,6 +10093,7 @@
    "amount": 1617.0,
    "at_risk": 168.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.6% above the PO price (model's limit 2.3%)"
@@ -9747,6 +10121,7 @@
    "amount": 46872.0,
    "at_risk": 168.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5600 more units than were received"
@@ -9774,6 +10149,7 @@
    "amount": 3245.22,
    "at_risk": 166.98,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.4% above the PO price (model's limit 2.3%)"
@@ -9801,6 +10177,7 @@
    "amount": 1332.0,
    "at_risk": 165.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.2% above the PO price (model's limit 2.3%)"
@@ -9828,6 +10205,7 @@
    "amount": 1809.0,
    "at_risk": 164.75,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.0% above the PO price (model's limit 2.3%)"
@@ -9855,6 +10233,7 @@
    "amount": 2918.52,
    "at_risk": 164.34,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.0% above the PO price (model's limit 2.3%)"
@@ -9882,6 +10261,7 @@
    "amount": 1728.36,
    "at_risk": 162.84,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.4% above the PO price (model's limit 2.3%)"
@@ -9909,6 +10289,7 @@
    "amount": 1438.64,
    "at_risk": 162.12,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.7% above the PO price (model's limit 2.3%)"
@@ -9936,6 +10317,7 @@
    "amount": 2473.64,
    "at_risk": 161.88,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.0% above the PO price (model's limit 2.3%)"
@@ -9963,6 +10345,7 @@
    "amount": 1531.2,
    "at_risk": 161.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.8% above the PO price (model's limit 2.3%)"
@@ -9990,6 +10373,7 @@
    "amount": 3684.8,
    "at_risk": 161.14,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.6% above the PO price (model's limit 2.3%)"
@@ -10017,6 +10401,7 @@
    "amount": 11360.0,
    "at_risk": 160.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 276 more units than were received"
@@ -10044,6 +10429,7 @@
    "amount": 1824.0,
    "at_risk": 160.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.6% above the PO price (model's limit 2.3%)"
@@ -10071,6 +10457,7 @@
    "amount": 1282.98,
    "at_risk": 159.51,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.2% above the PO price (model's limit 2.3%)"
@@ -10098,6 +10485,7 @@
    "amount": 2318.4,
    "at_risk": 159.36,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.4% above the PO price (model's limit 2.3%)"
@@ -10125,6 +10513,7 @@
    "amount": 4067.76,
    "at_risk": 159.12,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.1% above the PO price (model's limit 2.3%)"
@@ -10152,6 +10541,7 @@
    "amount": 4712.8,
    "at_risk": 159.1,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.5% above the PO price (model's limit 2.3%)"
@@ -10179,6 +10569,7 @@
    "amount": 3085.02,
    "at_risk": 158.76,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.4% above the PO price (model's limit 2.3%)"
@@ -10206,6 +10597,7 @@
    "amount": 4182.95,
    "at_risk": 157.7,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.9% above the PO price (model's limit 2.3%)"
@@ -10233,6 +10625,7 @@
    "amount": 2295.0,
    "at_risk": 157.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.4% above the PO price (model's limit 2.3%)"
@@ -10260,6 +10653,7 @@
    "amount": 1630.8,
    "at_risk": 156.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.6% above the PO price (model's limit 2.3%)"
@@ -10287,6 +10681,7 @@
    "amount": 2052.0,
    "at_risk": 156.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.2% above the PO price (model's limit 2.3%)"
@@ -10314,6 +10709,7 @@
    "amount": 1888.97,
    "at_risk": 155.97,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.0% above the PO price (model's limit 2.3%)"
@@ -10341,6 +10737,7 @@
    "amount": 1575.3,
    "at_risk": 155.75,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.0% above the PO price (model's limit 2.3%)"
@@ -10368,6 +10765,7 @@
    "amount": 1722.72,
    "at_risk": 153.18,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.8% above the PO price (model's limit 2.3%)"
@@ -10395,6 +10793,7 @@
    "amount": 4778.4,
    "at_risk": 151.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.3% above the PO price (model's limit 2.3%)"
@@ -10422,6 +10821,7 @@
    "amount": 3820.44,
    "at_risk": 151.68,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.1% above the PO price (model's limit 2.3%)"
@@ -10449,6 +10849,7 @@
    "amount": 17361.9,
    "at_risk": 151.5,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1374 more units than were received"
@@ -10476,6 +10877,7 @@
    "amount": 149.85,
    "at_risk": 149.85,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 15 more units than were received"
@@ -10504,6 +10906,7 @@
    "amount": 1169.19,
    "at_risk": 148.17,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.5% above the PO price (model's limit 2.3%)"
@@ -10531,6 +10934,7 @@
    "amount": 2524.88,
    "at_risk": 148.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.2% above the PO price (model's limit 2.3%)"
@@ -10558,6 +10962,7 @@
    "amount": 4138.8,
    "at_risk": 146.76,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.7% above the PO price (model's limit 2.3%)"
@@ -10585,6 +10990,7 @@
    "amount": 1144.08,
    "at_risk": 144.36,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.4% above the PO price (model's limit 2.3%)"
@@ -10612,6 +11018,7 @@
    "amount": 1953.12,
    "at_risk": 137.76,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.6% above the PO price (model's limit 2.3%)"
@@ -10639,6 +11046,7 @@
    "amount": 1489.44,
    "at_risk": 135.14,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.0% above the PO price (model's limit 2.3%)"
@@ -10666,6 +11074,7 @@
    "amount": 1330.95,
    "at_risk": 135.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.3% above the PO price (model's limit 2.3%)"
@@ -10693,6 +11102,7 @@
    "amount": 1848.0,
    "at_risk": 132.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.7% above the PO price (model's limit 2.3%)"
@@ -10720,6 +11130,7 @@
    "amount": 1801.59,
    "at_risk": 129.95,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.8% above the PO price (model's limit 2.3%)"
@@ -10747,6 +11158,7 @@
    "amount": 1791.8,
    "at_risk": 129.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.8% above the PO price (model's limit 2.3%)"
@@ -10774,6 +11186,7 @@
    "amount": 1125.0,
    "at_risk": 126.9,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.7% above the PO price (model's limit 2.3%)"
@@ -10801,6 +11214,7 @@
    "amount": 3114.0,
    "at_risk": 126.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.2% above the PO price (model's limit 2.3%)"
@@ -10828,6 +11242,7 @@
    "amount": 125.92,
    "at_risk": 125.92,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 8 more units than were received"
@@ -10856,6 +11271,7 @@
    "amount": 950.04,
    "at_risk": 122.46,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.8% above the PO price (model's limit 2.3%)"
@@ -10883,6 +11299,7 @@
    "amount": 3297.36,
    "at_risk": 120.12,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.8% above the PO price (model's limit 2.3%)"
@@ -10910,6 +11327,7 @@
    "amount": 1065.68,
    "at_risk": 119.24,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.6% above the PO price (model's limit 2.3%)"
@@ -10937,6 +11355,7 @@
    "amount": 1666.62,
    "at_risk": 118.44,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.7% above the PO price (model's limit 2.3%)"
@@ -10964,6 +11383,7 @@
    "amount": 61776.0,
    "at_risk": 117.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3198 more units than were received"
@@ -10991,6 +11411,7 @@
    "amount": 9785.7,
    "at_risk": 116.2,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 830 more units than were received"
@@ -11018,6 +11439,7 @@
    "amount": 2021.1,
    "at_risk": 115.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.1% above the PO price (model's limit 2.3%)"
@@ -11045,6 +11467,7 @@
    "amount": 1114.5,
    "at_risk": 114.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.5% above the PO price (model's limit 2.3%)"
@@ -11072,6 +11495,7 @@
    "amount": 1466.56,
    "at_risk": 114.28,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.5% above the PO price (model's limit 2.3%)"
@@ -11099,6 +11523,7 @@
    "amount": 15884.0,
    "at_risk": 114.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3800 more units than were received"
@@ -11126,6 +11551,7 @@
    "amount": 929.92,
    "at_risk": 113.76,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.9% above the PO price (model's limit 2.3%)"
@@ -11153,6 +11579,7 @@
    "amount": 887.0,
    "at_risk": 113.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.7% above the PO price (model's limit 2.3%)"
@@ -11180,6 +11607,7 @@
    "amount": 968.32,
    "at_risk": 113.22,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.2% above the PO price (model's limit 2.3%)"
@@ -11207,6 +11635,7 @@
    "amount": 1264.68,
    "at_risk": 112.32,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.7% above the PO price (model's limit 2.3%)"
@@ -11234,6 +11663,7 @@
    "amount": 2630.0,
    "at_risk": 111.28,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.4% above the PO price (model's limit 2.3%)"
@@ -11261,6 +11691,7 @@
    "amount": 6560.8,
    "at_risk": 111.2,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 419 more units than were received"
@@ -11288,6 +11719,7 @@
    "amount": 1299.0,
    "at_risk": 111.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.3% above the PO price (model's limit 2.3%)"
@@ -11315,6 +11747,7 @@
    "amount": 1660.8,
    "at_risk": 110.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.1% above the PO price (model's limit 2.3%)"
@@ -11342,6 +11775,7 @@
    "amount": 949.2,
    "at_risk": 109.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.0% above the PO price (model's limit 2.3%)"
@@ -11369,6 +11803,7 @@
    "amount": 108.96,
    "at_risk": 108.96,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 16 more units than were received"
@@ -11397,6 +11832,7 @@
    "amount": 1490.86,
    "at_risk": 108.56,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.9% above the PO price (model's limit 2.3%)"
@@ -11424,6 +11860,7 @@
    "amount": 1792.44,
    "at_risk": 105.84,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.3% above the PO price (model's limit 2.3%)"
@@ -11451,6 +11888,7 @@
    "amount": 10712.0,
    "at_risk": 104.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2600 more units than were received"
@@ -11478,6 +11916,7 @@
    "amount": 7072.0,
    "at_risk": 102.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 849 more units than were received"
@@ -11505,6 +11944,7 @@
    "amount": 1513.2,
    "at_risk": 98.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.0% above the PO price (model's limit 2.3%)"
@@ -11532,6 +11972,7 @@
    "amount": 1046.0,
    "at_risk": 97.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.2% above the PO price (model's limit 2.3%)"
@@ -11559,6 +12000,7 @@
    "amount": 1792.4,
    "at_risk": 96.64,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.7% above the PO price (model's limit 2.3%)"
@@ -11586,6 +12028,7 @@
    "amount": 2795.1,
    "at_risk": 96.25,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.6% above the PO price (model's limit 2.3%)"
@@ -11613,6 +12056,7 @@
    "amount": 95.97,
    "at_risk": 95.97,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 7 more units than were received"
@@ -11641,6 +12085,7 @@
    "amount": 1595.58,
    "at_risk": 95.7,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.4% above the PO price (model's limit 2.3%)"
@@ -11668,6 +12113,7 @@
    "amount": 750.75,
    "at_risk": 94.05,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.3% above the PO price (model's limit 2.3%)"
@@ -11695,6 +12141,7 @@
    "amount": 1617.02,
    "at_risk": 93.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.1% above the PO price (model's limit 2.3%)"
@@ -11722,6 +12169,7 @@
    "amount": 8525.0,
    "at_risk": 93.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1456 more units than were received"
@@ -11749,6 +12197,7 @@
    "amount": 1114.7,
    "at_risk": 92.98,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.1% above the PO price (model's limit 2.3%)"
@@ -11776,6 +12225,7 @@
    "amount": 1889.93,
    "at_risk": 92.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.2% above the PO price (model's limit 2.3%)"
@@ -11803,6 +12253,7 @@
    "amount": 1760.77,
    "at_risk": 91.81,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.5% above the PO price (model's limit 2.3%)"
@@ -11830,6 +12281,7 @@
    "amount": 723.35,
    "at_risk": 90.62,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.3% above the PO price (model's limit 2.3%)"
@@ -11857,6 +12309,7 @@
    "amount": 41615.6,
    "at_risk": 90.6,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 386 more units than were received"
@@ -11884,6 +12337,7 @@
    "amount": 1204.0,
    "at_risk": 90.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.1% above the PO price (model's limit 2.3%)"
@@ -11911,6 +12365,7 @@
    "amount": 89.84,
    "at_risk": 89.84,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -11939,6 +12394,7 @@
    "amount": 1208.15,
    "at_risk": 89.79,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.0% above the PO price (model's limit 2.3%)"
@@ -11966,6 +12422,7 @@
    "amount": 699.36,
    "at_risk": 89.64,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.7% above the PO price (model's limit 2.3%)"
@@ -11993,6 +12450,7 @@
    "amount": 859.8,
    "at_risk": 85.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.1% above the PO price (model's limit 2.3%)"
@@ -12020,6 +12478,7 @@
    "amount": 1212.75,
    "at_risk": 85.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.6% above the PO price (model's limit 2.3%)"
@@ -12047,6 +12506,7 @@
    "amount": 1646.4,
    "at_risk": 83.3,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.3% above the PO price (model's limit 2.3%)"
@@ -12074,6 +12534,7 @@
    "amount": 13284.0,
    "at_risk": 82.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4100 more units than were received"
@@ -12101,6 +12562,7 @@
    "amount": 798.4,
    "at_risk": 80.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.2% above the PO price (model's limit 2.3%)"
@@ -12128,6 +12590,7 @@
    "amount": 1946.89,
    "at_risk": 76.45,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.1% above the PO price (model's limit 2.3%)"
@@ -12155,6 +12618,7 @@
    "amount": 113.07,
    "at_risk": 75.92,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -12182,6 +12646,7 @@
    "amount": 1414.56,
    "at_risk": 72.24,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.4% above the PO price (model's limit 2.3%)"
@@ -12209,6 +12674,7 @@
    "amount": 7848.0,
    "at_risk": 72.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2235 more units than were received"
@@ -12236,6 +12702,7 @@
    "amount": 1159.69,
    "at_risk": 71.94,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.6% above the PO price (model's limit 2.3%)"
@@ -12263,6 +12730,7 @@
    "amount": 766.4,
    "at_risk": 70.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.1% above the PO price (model's limit 2.3%)"
@@ -12290,6 +12758,7 @@
    "amount": 1802.32,
    "at_risk": 69.32,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.0% above the PO price (model's limit 2.3%)"
@@ -12317,6 +12786,7 @@
    "amount": 843.6,
    "at_risk": 68.8,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.9% above the PO price (model's limit 2.3%)"
@@ -12344,6 +12814,7 @@
    "amount": 918.0,
    "at_risk": 68.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.0% above the PO price (model's limit 2.3%)"
@@ -12371,6 +12842,7 @@
    "amount": 1464.0,
    "at_risk": 67.84,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.9% above the PO price (model's limit 2.3%)"
@@ -12398,6 +12870,7 @@
    "amount": 667.79,
    "at_risk": 67.51,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.2% above the PO price (model's limit 2.3%)"
@@ -12425,6 +12898,7 @@
    "amount": 585.45,
    "at_risk": 66.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.8% above the PO price (model's limit 2.3%)"
@@ -12452,6 +12926,7 @@
    "amount": 6014.8,
    "at_risk": 66.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 440 more units than were received"
@@ -12479,6 +12954,7 @@
    "amount": 1386.0,
    "at_risk": 66.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.0% above the PO price (model's limit 2.3%)"
@@ -12506,6 +12982,7 @@
    "amount": 785.4,
    "at_risk": 65.94,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.2% above the PO price (model's limit 2.3%)"
@@ -12533,6 +13010,7 @@
    "amount": 1155.0,
    "at_risk": 63.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.8% above the PO price (model's limit 2.3%)"
@@ -12560,6 +13038,7 @@
    "amount": 5640.18,
    "at_risk": 61.98,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2066 more units than were received"
@@ -12587,6 +13066,7 @@
    "amount": 645.21,
    "at_risk": 58.85,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.0% above the PO price (model's limit 2.3%)"
@@ -12614,6 +13094,7 @@
    "amount": 1483.5,
    "at_risk": 57.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.0% above the PO price (model's limit 2.3%)"
@@ -12641,6 +13122,7 @@
    "amount": 1171.3,
    "at_risk": 57.12,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.1% above the PO price (model's limit 2.3%)"
@@ -12668,6 +13150,7 @@
    "amount": 5757.0,
    "at_risk": 57.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2731 more units than were received"
@@ -12695,6 +13178,7 @@
    "amount": 680.4,
    "at_risk": 57.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.1% above the PO price (model's limit 2.3%)"
@@ -12722,6 +13206,7 @@
    "amount": 5502.0,
    "at_risk": 56.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 192 more units than were received"
@@ -12749,6 +13234,7 @@
    "amount": 601.75,
    "at_risk": 55.97,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.3% above the PO price (model's limit 2.3%)"
@@ -12776,6 +13262,7 @@
    "amount": 949.96,
    "at_risk": 55.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.1% above the PO price (model's limit 2.3%)"
@@ -12803,6 +13290,7 @@
    "amount": 588.4,
    "at_risk": 54.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.2% above the PO price (model's limit 2.3%)"
@@ -12830,6 +13318,7 @@
    "amount": 600.39,
    "at_risk": 54.18,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.9% above the PO price (model's limit 2.3%)"
@@ -12857,6 +13346,7 @@
    "amount": 1393.83,
    "at_risk": 53.55,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.0% above the PO price (model's limit 2.3%)"
@@ -12884,6 +13374,7 @@
    "amount": 890.4,
    "at_risk": 50.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.0% above the PO price (model's limit 2.3%)"
@@ -12911,6 +13402,7 @@
    "amount": 935.82,
    "at_risk": 48.69,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.5% above the PO price (model's limit 2.3%)"
@@ -12938,6 +13430,7 @@
    "amount": 987.02,
    "at_risk": 48.62,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.2% above the PO price (model's limit 2.3%)"
@@ -12965,6 +13458,7 @@
    "amount": 151.81,
    "at_risk": 47.94,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 6 more units than were received"
@@ -12992,6 +13486,7 @@
    "amount": 1048.25,
    "at_risk": 47.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.8% above the PO price (model's limit 2.3%)"
@@ -13019,6 +13514,7 @@
    "amount": 804.72,
    "at_risk": 47.52,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.3% above the PO price (model's limit 2.3%)"
@@ -13046,6 +13542,7 @@
    "amount": 705.96,
    "at_risk": 46.08,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.0% above the PO price (model's limit 2.3%)"
@@ -13073,6 +13570,7 @@
    "amount": 622.82,
    "at_risk": 45.1,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.8% above the PO price (model's limit 2.3%)"
@@ -13100,6 +13598,7 @@
    "amount": 401.2,
    "at_risk": 44.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.3% above the PO price (model's limit 2.3%)"
@@ -13127,6 +13626,7 @@
    "amount": 552.0,
    "at_risk": 43.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.5% above the PO price (model's limit 2.3%)"
@@ -13154,6 +13654,7 @@
    "amount": 431.46,
    "at_risk": 42.12,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.8% above the PO price (model's limit 2.3%)"
@@ -13181,6 +13682,7 @@
    "amount": 1079.61,
    "at_risk": 42.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.0% above the PO price (model's limit 2.3%)"
@@ -13208,6 +13710,7 @@
    "amount": 1141.05,
    "at_risk": 40.5,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.7% above the PO price (model's limit 2.3%)"
@@ -13235,6 +13738,7 @@
    "amount": 6316.72,
    "at_risk": 40.48,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 92 more units than were received"
@@ -13262,6 +13766,7 @@
    "amount": 600.15,
    "at_risk": 40.35,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.2% above the PO price (model's limit 2.3%)"
@@ -13289,6 +13794,7 @@
    "amount": 577.35,
    "at_risk": 40.05,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.5% above the PO price (model's limit 2.3%)"
@@ -13316,6 +13822,7 @@
    "amount": 2906.6,
    "at_risk": 39.6,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -13343,6 +13850,7 @@
    "amount": 351.0,
    "at_risk": 39.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.7% above the PO price (model's limit 2.3%)"
@@ -13370,6 +13878,7 @@
    "amount": 439.5,
    "at_risk": 39.45,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.9% above the PO price (model's limit 2.3%)"
@@ -13397,6 +13906,7 @@
    "amount": 341.64,
    "at_risk": 39.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.9% above the PO price (model's limit 2.3%)"
@@ -13424,6 +13934,7 @@
    "amount": 357.89,
    "at_risk": 38.61,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.1% above the PO price (model's limit 2.3%)"
@@ -13451,6 +13962,7 @@
    "amount": 1165.5,
    "at_risk": 38.25,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.4% above the PO price (model's limit 2.3%)"
@@ -13478,6 +13990,7 @@
    "amount": 4140.52,
    "at_risk": 37.84,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -13505,6 +14018,7 @@
    "amount": 402.48,
    "at_risk": 36.27,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.9% above the PO price (model's limit 2.3%)"
@@ -13532,6 +14046,7 @@
    "amount": 1130.26,
    "at_risk": 34.34,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.1% above the PO price (model's limit 2.3%)"
@@ -13559,6 +14074,7 @@
    "amount": 623.0,
    "at_risk": 34.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.8% above the PO price (model's limit 2.3%)"
@@ -13586,6 +14102,7 @@
    "amount": 453.23,
    "at_risk": 33.87,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.1% above the PO price (model's limit 2.3%)"
@@ -13613,6 +14130,7 @@
    "amount": 893.04,
    "at_risk": 33.84,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.9% above the PO price (model's limit 2.3%)"
@@ -13640,6 +14158,7 @@
    "amount": 734.4,
    "at_risk": 33.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.8% above the PO price (model's limit 2.3%)"
@@ -13667,6 +14186,7 @@
    "amount": 312.41,
    "at_risk": 32.34,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.5% above the PO price (model's limit 2.3%)"
@@ -13694,6 +14214,7 @@
    "amount": 293.3,
    "at_risk": 32.1,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.3% above the PO price (model's limit 2.3%)"
@@ -13721,6 +14242,7 @@
    "amount": 5952.0,
    "at_risk": 32.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3200 more units than were received"
@@ -13748,6 +14270,7 @@
    "amount": 31.5,
    "at_risk": 31.5,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -13776,6 +14299,7 @@
    "amount": 342.45,
    "at_risk": 31.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.0% above the PO price (model's limit 2.3%)"
@@ -13803,6 +14327,7 @@
    "amount": 727.92,
    "at_risk": 30.24,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.3% above the PO price (model's limit 2.3%)"
@@ -13830,6 +14355,7 @@
    "amount": 2505.0,
    "at_risk": 30.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 453 more units than were received"
@@ -13857,6 +14383,7 @@
    "amount": 3420.0,
    "at_risk": 30.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 541 more units than were received"
@@ -13884,6 +14411,7 @@
    "amount": 554.4,
    "at_risk": 29.7,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.7% above the PO price (model's limit 2.3%)"
@@ -13911,6 +14439,7 @@
    "amount": 470.68,
    "at_risk": 29.54,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.7% above the PO price (model's limit 2.3%)"
@@ -13938,6 +14467,7 @@
    "amount": 243.8,
    "at_risk": 28.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.3% above the PO price (model's limit 2.3%)"
@@ -13965,6 +14495,7 @@
    "amount": 370.16,
    "at_risk": 28.56,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.4% above the PO price (model's limit 2.3%)"
@@ -13992,6 +14523,7 @@
    "amount": 246.62,
    "at_risk": 27.61,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.6% above the PO price (model's limit 2.3%)"
@@ -14019,6 +14551,7 @@
    "amount": 270.83,
    "at_risk": 27.16,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.1% above the PO price (model's limit 2.3%)"
@@ -14046,6 +14579,7 @@
    "amount": 287.43,
    "at_risk": 26.91,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.3% above the PO price (model's limit 2.3%)"
@@ -14073,6 +14607,7 @@
    "amount": 2035.8,
    "at_risk": 26.52,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 156 more units than were received"
@@ -14100,6 +14635,7 @@
    "amount": 277.6,
    "at_risk": 26.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.5% above the PO price (model's limit 2.3%)"
@@ -14127,6 +14663,7 @@
    "amount": 258.84,
    "at_risk": 25.47,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.9% above the PO price (model's limit 2.3%)"
@@ -14154,6 +14691,7 @@
    "amount": 1816.71,
    "at_risk": 25.32,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 149 more units than were received"
@@ -14181,6 +14719,7 @@
    "amount": 404.32,
    "at_risk": 25.04,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.6% above the PO price (model's limit 2.3%)"
@@ -14208,6 +14747,7 @@
    "amount": 671.1,
    "at_risk": 24.47,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.8% above the PO price (model's limit 2.3%)"
@@ -14235,6 +14775,7 @@
    "amount": 1792.0,
    "at_risk": 24.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 800 more units than were received"
@@ -14262,6 +14803,7 @@
    "amount": 314.51,
    "at_risk": 23.22,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 8.0% above the PO price (model's limit 2.3%)"
@@ -14289,6 +14831,7 @@
    "amount": 243.74,
    "at_risk": 22.54,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.2% above the PO price (model's limit 2.3%)"
@@ -14316,6 +14859,7 @@
    "amount": 237.69,
    "at_risk": 22.23,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.3% above the PO price (model's limit 2.3%)"
@@ -14343,6 +14887,7 @@
    "amount": 503.88,
    "at_risk": 22.1,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.6% above the PO price (model's limit 2.3%)"
@@ -14370,6 +14915,7 @@
    "amount": 2079.0,
    "at_risk": 22.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 174 more units than were received"
@@ -14397,6 +14943,7 @@
    "amount": 410.52,
    "at_risk": 21.89,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.6% above the PO price (model's limit 2.3%)"
@@ -14424,6 +14971,7 @@
    "amount": 206.58,
    "at_risk": 21.18,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.4% above the PO price (model's limit 2.3%)"
@@ -14451,6 +14999,7 @@
    "amount": 2793.0,
    "at_risk": 21.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 785 more units than were received"
@@ -14478,6 +15027,7 @@
    "amount": 584.12,
    "at_risk": 20.06,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.6% above the PO price (model's limit 2.3%)"
@@ -14505,6 +15055,7 @@
    "amount": 275.12,
    "at_risk": 19.92,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.8% above the PO price (model's limit 2.3%)"
@@ -14532,6 +15083,7 @@
    "amount": 202.14,
    "at_risk": 19.86,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.9% above the PO price (model's limit 2.3%)"
@@ -14559,6 +15111,7 @@
    "amount": 494.64,
    "at_risk": 19.44,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.1% above the PO price (model's limit 2.3%)"
@@ -14586,6 +15139,7 @@
    "amount": 602.32,
    "at_risk": 19.36,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.3% above the PO price (model's limit 2.3%)"
@@ -14613,6 +15167,7 @@
    "amount": 268.96,
    "at_risk": 19.04,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.6% above the PO price (model's limit 2.3%)"
@@ -14640,6 +15195,7 @@
    "amount": 159.4,
    "at_risk": 19.03,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 13.6% above the PO price (model's limit 2.3%)"
@@ -14667,6 +15223,7 @@
    "amount": 147.32,
    "at_risk": 18.68,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.5% above the PO price (model's limit 2.3%)"
@@ -14694,6 +15251,7 @@
    "amount": 342.51,
    "at_risk": 18.64,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.8% above the PO price (model's limit 2.3%)"
@@ -14721,6 +15279,7 @@
    "amount": 456.4,
    "at_risk": 18.48,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.2% above the PO price (model's limit 2.3%)"
@@ -14748,6 +15307,7 @@
    "amount": 167.64,
    "at_risk": 18.32,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 12.3% above the PO price (model's limit 2.3%)"
@@ -14775,6 +15335,7 @@
    "amount": 307.08,
    "at_risk": 18.09,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.3% above the PO price (model's limit 2.3%)"
@@ -14802,6 +15363,7 @@
    "amount": 610.03,
    "at_risk": 18.08,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.1% above the PO price (model's limit 2.3%)"
@@ -14829,6 +15391,7 @@
    "amount": 339.24,
    "at_risk": 18.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.6% above the PO price (model's limit 2.3%)"
@@ -14856,6 +15419,7 @@
    "amount": 513.38,
    "at_risk": 17.78,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.6% above the PO price (model's limit 2.3%)"
@@ -14883,6 +15447,7 @@
    "amount": 379.26,
    "at_risk": 16.2,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.5% above the PO price (model's limit 2.3%)"
@@ -14910,6 +15475,7 @@
    "amount": 334.08,
    "at_risk": 15.84,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.0% above the PO price (model's limit 2.3%)"
@@ -14937,6 +15503,7 @@
    "amount": 320.76,
    "at_risk": 15.54,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.1% above the PO price (model's limit 2.3%)"
@@ -14964,6 +15531,7 @@
    "amount": 150.3,
    "at_risk": 15.45,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.5% above the PO price (model's limit 2.3%)"
@@ -14991,6 +15559,7 @@
    "amount": 119.79,
    "at_risk": 15.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.8% above the PO price (model's limit 2.3%)"
@@ -15018,6 +15587,7 @@
    "amount": 2235.0,
    "at_risk": 15.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 500 more units than were received"
@@ -15045,6 +15615,7 @@
    "amount": 250.2,
    "at_risk": 14.94,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.4% above the PO price (model's limit 2.3%)"
@@ -15072,6 +15643,7 @@
    "amount": 3073.75,
    "at_risk": 14.85,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -15099,6 +15671,7 @@
    "amount": 196.83,
    "at_risk": 14.49,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.9% above the PO price (model's limit 2.3%)"
@@ -15126,6 +15699,7 @@
    "amount": 151.52,
    "at_risk": 14.4,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.5% above the PO price (model's limit 2.3%)"
@@ -15153,6 +15727,7 @@
    "amount": 10671.0,
    "at_risk": 14.25,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 31 more units than were received"
@@ -15180,6 +15755,7 @@
    "amount": 196.2,
    "at_risk": 14.16,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 7.8% above the PO price (model's limit 2.3%)"
@@ -15207,6 +15783,7 @@
    "amount": 339.0,
    "at_risk": 14.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.3% above the PO price (model's limit 2.3%)"
@@ -15234,6 +15811,7 @@
    "amount": 241.78,
    "at_risk": 13.92,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.1% above the PO price (model's limit 2.3%)"
@@ -15261,6 +15839,7 @@
    "amount": 1009.44,
    "at_risk": 13.68,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 18 more units than were received"
@@ -15288,6 +15867,7 @@
    "amount": 2646.28,
    "at_risk": 12.74,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 7 more units than were received"
@@ -15315,6 +15895,7 @@
    "amount": 1260.0,
    "at_risk": 12.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 143 more units than were received"
@@ -15342,6 +15923,7 @@
    "amount": 90.24,
    "at_risk": 11.72,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.9% above the PO price (model's limit 2.3%)"
@@ -15369,6 +15951,7 @@
    "amount": 1134.0,
    "at_risk": 11.7,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -15396,6 +15979,7 @@
    "amount": 3197.0,
    "at_risk": 11.5,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 245 more units than were received"
@@ -15423,6 +16007,7 @@
    "amount": 230.5,
    "at_risk": 11.0,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 5.0% above the PO price (model's limit 2.3%)"
@@ -15450,6 +16035,7 @@
    "amount": 873.62,
    "at_risk": 10.56,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -15477,6 +16063,7 @@
    "amount": 102.64,
    "at_risk": 10.48,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 11.4% above the PO price (model's limit 2.3%)"
@@ -15504,6 +16091,7 @@
    "amount": 107.66,
    "at_risk": 10.36,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.6% above the PO price (model's limit 2.3%)"
@@ -15531,6 +16119,7 @@
    "amount": 275.85,
    "at_risk": 10.08,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.8% above the PO price (model's limit 2.3%)"
@@ -15558,6 +16147,7 @@
    "amount": 78.68,
    "at_risk": 9.68,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 14.0% above the PO price (model's limit 2.3%)"
@@ -15585,6 +16175,7 @@
    "amount": 100.59,
    "at_risk": 9.59,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.5% above the PO price (model's limit 2.3%)"
@@ -15612,6 +16203,7 @@
    "amount": 150.5,
    "at_risk": 8.65,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.1% above the PO price (model's limit 2.3%)"
@@ -15639,6 +16231,7 @@
    "amount": 225.34,
    "at_risk": 7.98,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.7% above the PO price (model's limit 2.3%)"
@@ -15666,6 +16259,7 @@
    "amount": 629.94,
    "at_risk": 7.78,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -15693,6 +16287,7 @@
    "amount": 196.32,
    "at_risk": 7.44,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.9% above the PO price (model's limit 2.3%)"
@@ -15720,6 +16315,7 @@
    "amount": 10064.0,
    "at_risk": 7.4,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 308 more units than were received"
@@ -15747,6 +16343,7 @@
    "amount": 511.52,
    "at_risk": 7.36,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8 more units than were received"
@@ -15774,6 +16371,7 @@
    "amount": 76.56,
    "at_risk": 6.64,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.5% above the PO price (model's limit 2.3%)"
@@ -15801,6 +16399,7 @@
    "amount": 1235.7,
    "at_risk": 6.3,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 30 more units than were received"
@@ -15828,6 +16427,7 @@
    "amount": 101.04,
    "at_risk": 6.24,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.6% above the PO price (model's limit 2.3%)"
@@ -15855,6 +16455,7 @@
    "amount": 628.14,
    "at_risk": 5.96,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -15882,6 +16483,7 @@
    "amount": 531.53,
    "at_risk": 5.75,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 9 more units than were received"
@@ -15909,6 +16511,7 @@
    "amount": 68.25,
    "at_risk": 5.7,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 9.1% above the PO price (model's limit 2.3%)"
@@ -15936,6 +16539,7 @@
    "amount": 128.44,
    "at_risk": 5.48,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.5% above the PO price (model's limit 2.3%)"
@@ -15963,6 +16567,7 @@
    "amount": 1005.9,
    "at_risk": 5.25,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 35 more units than were received"
@@ -15990,6 +16595,7 @@
    "amount": 153.36,
    "at_risk": 5.04,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 3.4% above the PO price (model's limit 2.3%)"
@@ -16017,6 +16623,7 @@
    "amount": 517.48,
    "at_risk": 5.04,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -16044,6 +16651,7 @@
    "amount": 1095.0,
    "at_risk": 4.92,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -16071,6 +16679,7 @@
    "amount": 417.0,
    "at_risk": 4.68,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 12 more units than were received"
@@ -16098,6 +16707,7 @@
    "amount": 508.22,
    "at_risk": 3.72,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -16125,6 +16735,7 @@
    "amount": 55.95,
    "at_risk": 3.6,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 6.9% above the PO price (model's limit 2.3%)"
@@ -16152,6 +16763,7 @@
    "amount": 224.55,
    "at_risk": 3.3,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 6 more units than were received"
@@ -16179,6 +16791,7 @@
    "amount": 35.22,
    "at_risk": 3.24,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 10.1% above the PO price (model's limit 2.3%)"
@@ -16206,6 +16819,7 @@
    "amount": 800.64,
    "at_risk": 3.15,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -16233,6 +16847,7 @@
    "amount": 1359.18,
    "at_risk": 3.14,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -16260,6 +16875,7 @@
    "amount": 54.46,
    "at_risk": 2.52,
    "score": 1.0,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Price is 4.9% above the PO price (model's limit 2.3%)"
@@ -16287,6 +16903,7 @@
    "amount": 337.2,
    "at_risk": 2.4,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -16314,6 +16931,7 @@
    "amount": 279.36,
    "at_risk": 1.98,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -16341,6 +16959,7 @@
    "amount": 148.28,
    "at_risk": 1.65,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -16368,6 +16987,7 @@
    "amount": 193.61,
    "at_risk": 1.52,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 6 more units than were received"
@@ -16395,6 +17015,7 @@
    "amount": 76.47,
    "at_risk": 1.05,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -16422,6 +17043,7 @@
    "amount": 191.75,
    "at_risk": 0.78,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 13 more units than were received"
@@ -16449,6 +17071,7 @@
    "amount": 154.8,
    "at_risk": 0.72,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 9 more units than were received"
@@ -16476,6 +17099,7 @@
    "amount": 356.41,
    "at_risk": 0.58,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8 more units than were received"
@@ -16503,6 +17127,7 @@
    "amount": 121.96,
    "at_risk": 0.32,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -16530,6 +17155,7 @@
    "amount": 313.08,
    "at_risk": 0.12,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -16557,6 +17183,7 @@
    "amount": 154.2,
    "at_risk": 0.05,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -16584,6 +17211,7 @@
    "amount": 3825.44,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -16611,6 +17239,7 @@
    "amount": 1083.95,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5 more units than were received"
@@ -16638,6 +17267,7 @@
    "amount": 3077.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1700 more units than were received"
@@ -16665,6 +17295,7 @@
    "amount": 1052.94,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 15 more units than were received"
@@ -16692,6 +17323,7 @@
    "amount": 119770.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 12747 more units than were received"
@@ -16719,6 +17351,7 @@
    "amount": 5116.77,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 9 more units than were received"
@@ -16746,6 +17379,7 @@
    "amount": 9959.94,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -16773,6 +17407,7 @@
    "amount": 302.25,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 13 more units than were received"
@@ -16800,6 +17435,7 @@
    "amount": 2044.2,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -16827,6 +17463,7 @@
    "amount": 8656.75,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -16854,6 +17491,7 @@
    "amount": 984.02,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -16881,6 +17519,7 @@
    "amount": 304.83,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 9 more units than were received"
@@ -16908,6 +17547,7 @@
    "amount": 2862.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 600 more units than were received"
@@ -16935,6 +17575,7 @@
    "amount": 5671.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5300 more units than were received"
@@ -16962,6 +17603,7 @@
    "amount": 17442.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1683 more units than were received"
@@ -16989,6 +17631,7 @@
    "amount": 3438.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 900 more units than were received"
@@ -17016,6 +17659,7 @@
    "amount": 16851.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4100 more units than were received"
@@ -17043,6 +17687,7 @@
    "amount": 9261.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1841 more units than were received"
@@ -17070,6 +17715,7 @@
    "amount": 5448.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 813 more units than were received"
@@ -17097,6 +17743,7 @@
    "amount": 12582.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 450 more units than were received"
@@ -17124,6 +17771,7 @@
    "amount": 6162.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3900 more units than were received"
@@ -17151,6 +17799,7 @@
    "amount": 2413.62,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 154 more units than were received"
@@ -17178,6 +17827,7 @@
    "amount": 1740.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 241 more units than were received"
@@ -17205,6 +17855,7 @@
    "amount": 4195.12,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -17232,6 +17883,7 @@
    "amount": 389.48,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 7 more units than were received"
@@ -17259,6 +17911,7 @@
    "amount": 443.96,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -17286,6 +17939,7 @@
    "amount": 232.76,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 11 more units than were received"
@@ -17313,6 +17967,7 @@
    "amount": 7617.2,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1520 more units than were received"
@@ -17340,6 +17995,7 @@
    "amount": 232.98,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -17367,6 +18023,7 @@
    "amount": 4600.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 953 more units than were received"
@@ -17394,6 +18051,7 @@
    "amount": 1626.93,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -17421,6 +18079,7 @@
    "amount": 219.54,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -17448,6 +18107,7 @@
    "amount": 1550.6,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 20 more units than were received"
@@ -17475,6 +18135,7 @@
    "amount": 759.22,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5 more units than were received"
@@ -17502,6 +18163,7 @@
    "amount": 40300.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1484 more units than were received"
@@ -17529,6 +18191,7 @@
    "amount": 45211.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 665 more units than were received"
@@ -17556,6 +18219,7 @@
    "amount": 1242.12,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -17583,6 +18247,7 @@
    "amount": 1716.24,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 6 more units than were received"
@@ -17610,6 +18275,7 @@
    "amount": 28013.6,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 188 more units than were received"
@@ -17637,6 +18303,7 @@
    "amount": 5481.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2900 more units than were received"
@@ -17664,6 +18331,7 @@
    "amount": 7821.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 7900 more units than were received"
@@ -17691,6 +18359,7 @@
    "amount": 313.14,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8 more units than were received"
@@ -17718,6 +18387,7 @@
    "amount": 840.84,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 11 more units than were received"
@@ -17745,6 +18415,7 @@
    "amount": 159.51,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -17772,6 +18443,7 @@
    "amount": 4080.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 185 more units than were received"
@@ -17799,6 +18471,7 @@
    "amount": 634.2,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -17826,6 +18499,7 @@
    "amount": 4050.76,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 259 more units than were received"
@@ -17853,6 +18527,7 @@
    "amount": 9039.6,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 63 more units than were received"
@@ -17880,6 +18555,7 @@
    "amount": 251.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -17907,6 +18583,7 @@
    "amount": 3011.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 100 more units than were received"
@@ -17934,6 +18611,7 @@
    "amount": 525.96,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -17961,6 +18639,7 @@
    "amount": 91.98,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -17988,6 +18667,7 @@
    "amount": 17507.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 610 more units than were received"
@@ -18015,6 +18695,7 @@
    "amount": 2923.34,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 19 more units than were received"
@@ -18042,6 +18723,7 @@
    "amount": 5508.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 810 more units than were received"
@@ -18069,6 +18751,7 @@
    "amount": 4730.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1000 more units than were received"
@@ -18096,6 +18779,7 @@
    "amount": 13634.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 551 more units than were received"
@@ -18123,6 +18807,7 @@
    "amount": 1521.87,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8 more units than were received"
@@ -18150,6 +18835,7 @@
    "amount": 1919.04,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 11 more units than were received"
@@ -18177,6 +18863,7 @@
    "amount": 1759.33,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 17 more units than were received"
@@ -18204,6 +18891,7 @@
    "amount": 10495.8,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1020 more units than were received"
@@ -18231,6 +18919,7 @@
    "amount": 803.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -18258,6 +18947,7 @@
    "amount": 2650.5,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8 more units than were received"
@@ -18285,6 +18975,7 @@
    "amount": 2000.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 206 more units than were received"
@@ -18312,6 +19003,7 @@
    "amount": 2328.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1200 more units than were received"
@@ -18339,6 +19031,7 @@
    "amount": 309.54,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 7 more units than were received"
@@ -18366,6 +19059,7 @@
    "amount": 60.76,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -18393,6 +19087,7 @@
    "amount": 23400.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3708 more units than were received"
@@ -18420,6 +19115,7 @@
    "amount": 1423.48,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -18447,6 +19143,7 @@
    "amount": 473.76,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 28 more units than were received"
@@ -18474,6 +19171,7 @@
    "amount": 39380.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1263 more units than were received"
@@ -18501,6 +19199,7 @@
    "amount": 6232.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 413 more units than were received"
@@ -18528,6 +19227,7 @@
    "amount": 2810.45,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5 more units than were received"
@@ -18555,6 +19255,7 @@
    "amount": 3105.65,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 52 more units than were received"
@@ -18582,6 +19283,7 @@
    "amount": 1084.95,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -18609,6 +19311,7 @@
    "amount": 1250.96,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -18636,6 +19339,7 @@
    "amount": 5914.65,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5 more units than were received"
@@ -18663,6 +19367,7 @@
    "amount": 663.31,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -18690,6 +19395,7 @@
    "amount": 2340.8,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1520 more units than were received"
@@ -18717,6 +19423,7 @@
    "amount": 245.08,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5 more units than were received"
@@ -18744,6 +19451,7 @@
    "amount": 79.15,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -18771,6 +19479,7 @@
    "amount": 66547.8,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 685 more units than were received"
@@ -18798,6 +19507,7 @@
    "amount": 437.75,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 6 more units than were received"
@@ -18825,6 +19535,7 @@
    "amount": 4224.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 35 more units than were received"
@@ -18852,6 +19563,7 @@
    "amount": 53809.6,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 907 more units than were received"
@@ -18879,6 +19591,7 @@
    "amount": 754.52,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 11 more units than were received"
@@ -18906,6 +19619,7 @@
    "amount": 16128.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2882 more units than were received"
@@ -18933,6 +19647,7 @@
    "amount": 2388.18,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -18960,6 +19675,7 @@
    "amount": 1330.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 165 more units than were received"
@@ -18987,6 +19703,7 @@
    "amount": 191.75,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5 more units than were received"
@@ -19014,6 +19731,7 @@
    "amount": 107428.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4629 more units than were received"
@@ -19041,6 +19759,7 @@
    "amount": 16912.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3542 more units than were received"
@@ -19068,6 +19787,7 @@
    "amount": 5772.87,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -19095,6 +19815,7 @@
    "amount": 1252.08,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -19122,6 +19843,7 @@
    "amount": 29563.88,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 958 more units than were received"
@@ -19149,6 +19871,7 @@
    "amount": 14567.28,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 98 more units than were received"
@@ -19176,6 +19899,7 @@
    "amount": 1420.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 20 more units than were received"
@@ -19203,6 +19927,7 @@
    "amount": 1546.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 6 more units than were received"
@@ -19230,6 +19955,7 @@
    "amount": 86330.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 44500 more units than were received"
@@ -19257,6 +19983,7 @@
    "amount": 215.28,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 18 more units than were received"
@@ -19284,6 +20011,7 @@
    "amount": 1003.2,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 10 more units than were received"
@@ -19311,6 +20039,7 @@
    "amount": 439.01,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -19338,6 +20067,7 @@
    "amount": 6354.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1800 more units than were received"
@@ -19365,6 +20095,7 @@
    "amount": 18259.5,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 275 more units than were received"
@@ -19392,6 +20123,7 @@
    "amount": 1150.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 330 more units than were received"
@@ -19419,6 +20151,7 @@
    "amount": 2180.07,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -19446,6 +20179,7 @@
    "amount": 192.12,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -19473,6 +20207,7 @@
    "amount": 135.52,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 11 more units than were received"
@@ -19500,6 +20235,7 @@
    "amount": 4992.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1600 more units than were received"
@@ -19527,6 +20263,7 @@
    "amount": 46.42,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -19554,6 +20291,7 @@
    "amount": 4637.28,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -19581,6 +20319,7 @@
    "amount": 445.58,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -19608,6 +20347,7 @@
    "amount": 18480.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2640 more units than were received"
@@ -19635,6 +20375,7 @@
    "amount": 2819.05,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -19662,6 +20403,7 @@
    "amount": 1450.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 200 more units than were received"
@@ -19689,6 +20431,7 @@
    "amount": 8232.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2800 more units than were received"
@@ -19716,6 +20459,7 @@
    "amount": 77.1,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 15 more units than were received"
@@ -19743,6 +20487,7 @@
    "amount": 41.35,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -19770,6 +20515,7 @@
    "amount": 6136.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2600 more units than were received"
@@ -19797,6 +20543,7 @@
    "amount": 3562.8,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 11 more units than were received"
@@ -19824,6 +20571,7 @@
    "amount": 26424.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2012 more units than were received"
@@ -19851,6 +20599,7 @@
    "amount": 1585.89,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8 more units than were received"
@@ -19878,6 +20627,7 @@
    "amount": 1173.7,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -19905,6 +20655,7 @@
    "amount": 426.24,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 15 more units than were received"
@@ -19932,6 +20683,7 @@
    "amount": 106.08,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -19959,6 +20711,7 @@
    "amount": 220.32,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 24 more units than were received"
@@ -19986,6 +20739,7 @@
    "amount": 16583.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 478 more units than were received"
@@ -20013,6 +20767,7 @@
    "amount": 788.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 76 more units than were received"
@@ -20040,6 +20795,7 @@
    "amount": 1850.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 240 more units than were received"
@@ -20067,6 +20823,7 @@
    "amount": 136.53,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 9 more units than were received"
@@ -20094,6 +20851,7 @@
    "amount": 1994.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -20121,6 +20879,7 @@
    "amount": 529.2,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 9 more units than were received"
@@ -20148,6 +20907,7 @@
    "amount": 3137.89,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -20175,6 +20935,7 @@
    "amount": 1418.65,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -20202,6 +20963,7 @@
    "amount": 192.28,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 23 more units than were received"
@@ -20229,6 +20991,7 @@
    "amount": 3718.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2200 more units than were received"
@@ -20256,6 +21019,7 @@
    "amount": 52250.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 25000 more units than were received"
@@ -20283,6 +21047,7 @@
    "amount": 64.26,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 18 more units than were received"
@@ -20310,6 +21075,7 @@
    "amount": 900.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 450 more units than were received"
@@ -20337,6 +21103,7 @@
    "amount": 533.43,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -20364,6 +21131,7 @@
    "amount": 3490.7,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 37 more units than were received"
@@ -20391,6 +21159,7 @@
    "amount": 199.24,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5 more units than were received"
@@ -20418,6 +21187,7 @@
    "amount": 2320.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 220 more units than were received"
@@ -20445,6 +21215,7 @@
    "amount": 7123.2,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 302 more units than were received"
@@ -20472,6 +21243,7 @@
    "amount": 1430.08,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 10 more units than were received"
@@ -20499,6 +21271,7 @@
    "amount": 3602.72,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -20526,6 +21299,7 @@
    "amount": 15360.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 6000 more units than were received"
@@ -20553,6 +21327,7 @@
    "amount": 571.92,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 24 more units than were received"
@@ -20580,6 +21355,7 @@
    "amount": 3087.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 900 more units than were received"
@@ -20607,6 +21383,7 @@
    "amount": 11086.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 141 more units than were received"
@@ -20634,6 +21411,7 @@
    "amount": 31806.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2446 more units than were received"
@@ -20661,6 +21439,7 @@
    "amount": 1600.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1600 more units than were received"
@@ -20688,6 +21467,7 @@
    "amount": 2129.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -20715,6 +21495,7 @@
    "amount": 6936.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5100 more units than were received"
@@ -20742,6 +21523,7 @@
    "amount": 1260.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 750 more units than were received"
@@ -20769,6 +21551,7 @@
    "amount": 5915.28,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -20796,6 +21579,7 @@
    "amount": 2493.66,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8 more units than were received"
@@ -20823,6 +21607,7 @@
    "amount": 298.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -20850,6 +21635,7 @@
    "amount": 29975.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 337 more units than were received"
@@ -20877,6 +21663,7 @@
    "amount": 3169.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 460 more units than were received"
@@ -20904,6 +21691,7 @@
    "amount": 1845.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 177 more units than were received"
@@ -20931,6 +21719,7 @@
    "amount": 15232.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1004 more units than were received"
@@ -20958,6 +21747,7 @@
    "amount": 62050.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 7879 more units than were received"
@@ -20985,6 +21775,7 @@
    "amount": 17460.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1170 more units than were received"
@@ -21012,6 +21803,7 @@
    "amount": 82230.8,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 494 more units than were received"
@@ -21039,6 +21831,7 @@
    "amount": 4628.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1040 more units than were received"
@@ -21066,6 +21859,7 @@
    "amount": 285.12,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 11 more units than were received"
@@ -21093,6 +21887,7 @@
    "amount": 1912.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 800 more units than were received"
@@ -21120,6 +21915,7 @@
    "amount": 60918.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 5515 more units than were received"
@@ -21147,6 +21943,7 @@
    "amount": 50184.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 16400 more units than were received"
@@ -21174,6 +21971,7 @@
    "amount": 6720.6,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -21201,6 +21999,7 @@
    "amount": 522.68,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -21228,6 +22027,7 @@
    "amount": 1987.27,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 41 more units than were received"
@@ -21255,6 +22055,7 @@
    "amount": 207.72,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 9 more units than were received"
@@ -21282,6 +22083,7 @@
    "amount": 368.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 10 more units than were received"
@@ -21309,6 +22111,7 @@
    "amount": 5458.39,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 7 more units than were received"
@@ -21336,6 +22139,7 @@
    "amount": 2649.6,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1920 more units than were received"
@@ -21363,6 +22167,7 @@
    "amount": 1738.8,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 41 more units than were received"
@@ -21390,6 +22195,7 @@
    "amount": 5823.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 9 more units than were received"
@@ -21417,6 +22223,7 @@
    "amount": 24046.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4520 more units than were received"
@@ -21444,6 +22251,7 @@
    "amount": 133.52,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8 more units than were received"
@@ -21471,6 +22279,7 @@
    "amount": 4185.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2700 more units than were received"
@@ -21498,6 +22307,7 @@
    "amount": 664.16,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -21525,6 +22335,7 @@
    "amount": 91.35,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 7 more units than were received"
@@ -21552,6 +22363,7 @@
    "amount": 5768.16,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -21579,6 +22391,7 @@
    "amount": 3444.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2800 more units than were received"
@@ -21606,6 +22419,7 @@
    "amount": 1260.37,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -21633,6 +22447,7 @@
    "amount": 1099.2,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 74 more units than were received"
@@ -21660,6 +22475,7 @@
    "amount": 7535.84,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -21687,6 +22503,7 @@
    "amount": 2036.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 400 more units than were received"
@@ -21714,6 +22531,7 @@
    "amount": 731.72,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -21741,6 +22559,7 @@
    "amount": 622.44,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -21768,6 +22587,7 @@
    "amount": 498.18,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -21795,6 +22615,7 @@
    "amount": 24795.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4665 more units than were received"
@@ -21822,6 +22643,7 @@
    "amount": 226.44,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 17 more units than were received"
@@ -21849,6 +22671,7 @@
    "amount": 2308.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 90 more units than were received"
@@ -21876,6 +22699,7 @@
    "amount": 4732.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 978 more units than were received"
@@ -21903,6 +22727,7 @@
    "amount": 18900.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2150 more units than were received"
@@ -21930,6 +22755,7 @@
    "amount": 13257.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 318 more units than were received"
@@ -21957,6 +22783,7 @@
    "amount": 104.51,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 7 more units than were received"
@@ -21984,6 +22811,7 @@
    "amount": 60089.6,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 741 more units than were received"
@@ -22011,6 +22839,7 @@
    "amount": 466.5,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 15 more units than were received"
@@ -22038,6 +22867,7 @@
    "amount": 497.35,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -22065,6 +22895,7 @@
    "amount": 3861.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 57 more units than were received"
@@ -22092,6 +22923,7 @@
    "amount": 4936.8,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 440 more units than were received"
@@ -22119,6 +22951,7 @@
    "amount": 10848.9,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 870 more units than were received"
@@ -22146,6 +22979,7 @@
    "amount": 3100.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3100 more units than were received"
@@ -22173,6 +23007,7 @@
    "amount": 3105.83,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -22200,6 +23035,7 @@
    "amount": 8208.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 981 more units than were received"
@@ -22227,6 +23063,7 @@
    "amount": 65.44,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -22254,6 +23091,7 @@
    "amount": 16215.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 11500 more units than were received"
@@ -22281,6 +23119,7 @@
    "amount": 1083.84,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -22308,6 +23147,7 @@
    "amount": 4914.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1070 more units than were received"
@@ -22335,6 +23175,7 @@
    "amount": 86995.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 13700 more units than were received"
@@ -22362,6 +23203,7 @@
    "amount": 44602.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1254 more units than were received"
@@ -22389,6 +23231,7 @@
    "amount": 2656.5,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 690 more units than were received"
@@ -22416,6 +23259,7 @@
    "amount": 42427.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 13300 more units than were received"
@@ -22443,6 +23287,7 @@
    "amount": 640.7,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 10 more units than were received"
@@ -22470,6 +23315,7 @@
    "amount": 578.36,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 38 more units than were received"
@@ -22497,6 +23343,7 @@
    "amount": 715.9,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -22524,6 +23371,7 @@
    "amount": 3196.8,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 107 more units than were received"
@@ -22551,6 +23399,7 @@
    "amount": 1896.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 259 more units than were received"
@@ -22578,6 +23427,7 @@
    "amount": 23686.3,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1306 more units than were received"
@@ -22605,6 +23455,7 @@
    "amount": 55224.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2087 more units than were received"
@@ -22632,6 +23483,7 @@
    "amount": 14335.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1720 more units than were received"
@@ -22659,6 +23511,7 @@
    "amount": 5797.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1100 more units than were received"
@@ -22686,6 +23539,7 @@
    "amount": 245.25,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -22713,6 +23567,7 @@
    "amount": 186.81,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -22740,6 +23595,7 @@
    "amount": 10209.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8300 more units than were received"
@@ -22767,6 +23623,7 @@
    "amount": 244.91,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -22794,6 +23651,7 @@
    "amount": 15616.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 524 more units than were received"
@@ -22821,6 +23679,7 @@
    "amount": 1065.68,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 14 more units than were received"
@@ -22848,6 +23707,7 @@
    "amount": 4779.4,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 460 more units than were received"
@@ -22875,6 +23735,7 @@
    "amount": 3371.2,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -22902,6 +23763,7 @@
    "amount": 12300.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2500 more units than were received"
@@ -22929,6 +23791,7 @@
    "amount": 302.82,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -22956,6 +23819,7 @@
    "amount": 3700.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3700 more units than were received"
@@ -22983,6 +23847,7 @@
    "amount": 837.33,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8 more units than were received"
@@ -23010,6 +23875,7 @@
    "amount": 4004.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 886 more units than were received"
@@ -23037,6 +23903,7 @@
    "amount": 162.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 24 more units than were received"
@@ -23064,6 +23931,7 @@
    "amount": 548.86,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 13 more units than were received"
@@ -23091,6 +23959,7 @@
    "amount": 1000.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1000 more units than were received"
@@ -23118,6 +23987,7 @@
    "amount": 4240.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4000 more units than were received"
@@ -23145,6 +24015,7 @@
    "amount": 365.56,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 13 more units than were received"
@@ -23172,6 +24043,7 @@
    "amount": 9205.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3500 more units than were received"
@@ -23199,6 +24071,7 @@
    "amount": 797.28,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 22 more units than were received"
@@ -23226,6 +24099,7 @@
    "amount": 322.16,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -23253,6 +24127,7 @@
    "amount": 20370.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 10500 more units than were received"
@@ -23280,6 +24155,7 @@
    "amount": 6354.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1800 more units than were received"
@@ -23307,6 +24183,7 @@
    "amount": 3310.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1000 more units than were received"
@@ -23334,6 +24211,7 @@
    "amount": 230.36,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4 more units than were received"
@@ -23361,6 +24239,7 @@
    "amount": 13420.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 867 more units than were received"
@@ -23388,6 +24267,7 @@
    "amount": 271.8,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 30 more units than were received"
@@ -23415,6 +24295,7 @@
    "amount": 29371.5,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 16050 more units than were received"
@@ -23442,6 +24323,7 @@
    "amount": 5408.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 737 more units than were received"
@@ -23469,6 +24351,7 @@
    "amount": 23226.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 4900 more units than were received"
@@ -23496,6 +24379,7 @@
    "amount": 5963.12,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 2 more units than were received"
@@ -23523,6 +24407,7 @@
    "amount": 10440.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1647 more units than were received"
@@ -23550,6 +24435,7 @@
    "amount": 11280.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 8000 more units than were received"
@@ -23577,6 +24463,7 @@
    "amount": 2153.78,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 113 more units than were received"
@@ -23604,6 +24491,7 @@
    "amount": 1390.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 500 more units than were received"
@@ -23631,6 +24519,7 @@
    "amount": 426.64,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -23658,6 +24547,7 @@
    "amount": 577.44,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3 more units than were received"
@@ -23685,6 +24575,7 @@
    "amount": 5746.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 424 more units than were received"
@@ -23712,6 +24603,7 @@
    "amount": 74106.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 20700 more units than were received"
@@ -23739,6 +24631,7 @@
    "amount": 761.9,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 19 more units than were received"
@@ -23766,6 +24659,7 @@
    "amount": 26953.5,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 406 more units than were received"
@@ -23793,6 +24687,7 @@
    "amount": 7424.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 800 more units than were received"
@@ -23820,6 +24715,7 @@
    "amount": 153.79,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 7 more units than were received"
@@ -23847,6 +24743,7 @@
    "amount": 535.42,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1 more units than were received"
@@ -23874,6 +24771,7 @@
    "amount": 3000.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 860 more units than were received"
@@ -23901,6 +24799,7 @@
    "amount": 1640.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1000 more units than were received"
@@ -23928,6 +24827,7 @@
    "amount": 11400.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 11400 more units than were received"
@@ -23955,6 +24855,7 @@
    "amount": 1491.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 50 more units than were received"
@@ -23982,6 +24883,7 @@
    "amount": 8284.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 757 more units than were received"
@@ -24009,6 +24911,7 @@
    "amount": 6563.7,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 3366 more units than were received"
@@ -24036,6 +24939,7 @@
    "amount": 2120.0,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 1000 more units than were received"
@@ -24063,6 +24967,7 @@
    "amount": 2602.5,
    "at_risk": 0.0,
    "score": 0.997,
+   "band": "High",
    "model_flag": true,
    "reasons": [
     "Billed 55 more units than were received"
@@ -24090,6 +24995,7 @@
    "amount": 918.0,
    "at_risk": 0.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 15 more units than were received"
@@ -24117,6 +25023,7 @@
    "amount": 2242.5,
    "at_risk": 0.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 173 more units than were received"
@@ -24144,6 +25051,7 @@
    "amount": 452.1,
    "at_risk": 0.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 57 more units than were received"
@@ -24171,6 +25079,7 @@
    "amount": 1674.0,
    "at_risk": 0.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 311 more units than were received"
@@ -24198,6 +25107,7 @@
    "amount": 17192.5,
    "at_risk": 0.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 1517 more units than were received"
@@ -24225,6 +25135,7 @@
    "amount": 2266.0,
    "at_risk": 0.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 211 more units than were received"
@@ -24252,6 +25163,7 @@
    "amount": 212.34,
    "at_risk": 0.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 6 more units than were received"
@@ -24279,6 +25191,7 @@
    "amount": 1442.0,
    "at_risk": 0.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 261 more units than were received"
@@ -24306,6 +25219,7 @@
    "amount": 2801.23,
    "at_risk": 0.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 373 more units than were received"
@@ -24333,6 +25247,7 @@
    "amount": 2208.48,
    "at_risk": 0.0,
    "score": 0.903,
+   "band": "Medium",
    "model_flag": true,
    "reasons": [
     "Billed 7 more units than were received"
