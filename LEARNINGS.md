@@ -1624,3 +1624,37 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **Expect the sealed test to be a little worse.** Window 20 was picked as the best of three on this batch, so its result here flatters it.
 - **Window 20 is now fixed for the Day 9 sealed test,** as the selection rule said before the run. The stop rule does not apply, so the practice model is built next.
 - **For a sponsor:** when two goals conflict, the trade-off is a business decision. Show the table, not just the winner.
+
+**Track 3: the practice model** (December 17, 2026, practice only, `notebooks/30_practice_model.py` on `data/day8_train/`)
+
+First run: score cutoffs 0.05 to 0.95, each supplier scored by a model that never saw it (5 groups split by supplier).
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Does any cutoff keep honest suppliers listed at 3% or less? | Yes | No: 5.4% at best (0.95) | **A model that re-checks every supplier after every bill gets many chances to list an honest one by bad luck** |
+| Suppliers found (of 50) | 49 | None chosen. 48 at the strictest cutoff | Close |
+| Beats the report on all three? | No | No | None |
+| Large honest suppliers listed, against the report's 6 of 64 | Fewer | 7 of 64 at the strictest cutoff | Narrow miss |
+
+Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.99 added, because balanced weighting pushes scores up and the range was set wrongly. The rule and the targets were unchanged.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Does a cutoff from 0.96 to 0.99 reach 3% or less? | Yes | No: 3.1% at 0.99 (11 of 350; the target allows 10) | **A line is a line, again** |
+| Suppliers found at 0.99 | 44 | 43 | Close |
+| Paid before listing at 0.99, against the report's 24.1% | Worse | 42.2% | None |
+
+| Version | Found | Partway starters found | Paid before listing | Honest listed | Large honest listed |
+|---|---|---|---|---|---|
+| **Fixed report (Window 20)** | **48** | **23 of 25** | **24.1%** | **8 (2.3%)** | **6 of 64** |
+| Model, cutoff 0.90 | 50 | 25 of 25 | 19.2% | 28 (8.0%) | 13 of 64 |
+| Model, cutoff 0.95 | 48 | 23 of 25 | 24.0% | 19 (5.4%) | 7 of 64 |
+| Model, cutoff 0.99 | 43 | 20 of 25 | 42.2% | 11 (3.1%) | 5 of 64 |
+
+- **The model finds everyone early, but it cries wolf.** At cutoff 0.90 it found all 50 and let only 19% of the overcharge be paid before listing, but it wrongly listed 28 honest suppliers.
+- **Where the model draws level with the report, the report is cleaner:** both found 48 and let about 24% be paid before listing, and the model wrongly listed 19 honest suppliers against the report's 8.
+- **To be as careful as the report, the model has to be slower and miss more.** No cutoff matches the report on all three measures.
+- **A change made after seeing results needs a sponsor approval and a written reason, recorded before the re-run.** It also makes the training result flatter the model even more.
+- **Stopped by the sponsor (practice role):** no model goes into the Day 9 sealed test, and the model gets no further changes, since more changes would be tuning until it wins. Day 9 tests only the Window 20 report. Under the scope statement, the report standing alone counts as success.
+- **Changed from the Day 8 plan:** the scoring split groups by supplier, not the 70/15/15 split by date. Grouping by supplier keeps any supplier out of the model that grades it, and the sealed batch plays the role of the final test.
+- **For a sponsor:** the free rule beat the model on the model's own training data, even after a second chance. Stopping the model here is a result worth having, not a failure: it saves the $50,000 build and the $15,000 a year to run it.

@@ -76,6 +76,10 @@ If condition 1 or 2 fails, the report waits. It would accuse honest suppliers.
 
 Condition 7 matters because on data we had already seen, that cutoff cut the early loss from 48% to 17% **[Practice data]**. That beats the 24% target set for the model. If it holds on new data, the stop rule in the scope statement applies and the report stands alone.
 
+**Practice model, recorded change (2026-12-17, approved by the sponsor, practice role).** The first run of `notebooks/30_practice_model.py` on the training batch tried score cutoffs from 0.05 to 0.95. None of them wrongly listed 3% or fewer of honest suppliers, so the pre-written rule chose no model version. The best was 0.95: 48 of 50 found, 24.0% paid before listing, and 19 of 350 honest suppliers listed (5.4%) **[Practice data]**. **Reason for the change:** the model's balanced weighting pushes scores upward, so the useful cutoffs are above 0.95. The range was set wrongly. **Change:** add cutoffs 0.96, 0.97, 0.98 and 0.99. The selection rule and the targets are unchanged. Because this change was made after seeing results, the training result flatters the model even more, and only the Day 9 sealed test counts.
+
+**Second run result and decision (2026-12-17).** Still no cutoff qualified. The strictest, 0.99, wrongly listed 11 of 350 honest suppliers (3.1%; the target allows 10), found only 43 of 50, and let 42.2% of the overcharge be paid before listing **[Practice data]**. To match the report on honest suppliers, the model has to be slower and miss more. **Decision (sponsor, practice role): the practice model is stopped.** It goes no further, it is not in the Day 9 sealed test, and no more changes are made to it, because a further change would be tuning until it wins. Day 9 tests only the fixed Window 20 report on the sealed batch. Under the scope statement, the report standing alone counts as a successful result.
+
 ## Main risks of going ahead
 
 | Risk | Response |
