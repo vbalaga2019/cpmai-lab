@@ -1757,5 +1757,6 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **Wrong is not always costly.** Two true duplicates went to the buyer instead of back to the supplier: wrong under the rule, but still on hold and unpaid.
 - **One answer is arguable.** The screen made I02220 look like a duplicate (2,160 units billed, 1,440 received), but the key says it is genuine. The rule was fixed before the test, so the score stays at 8.
 - **Evidence on the screen is not enough.** Version 11 showed the price gap, the receipts and the duplicate warning, and I still missed them at this speed.
-- **The log almost did not exist as evidence.** The decisions sat in one browser and the CSV download did not save (cause not known), so the saved file is a copy read from the page, with fewer columns than the app's own export.
+- **Finished work is not evidence until it is saved outside the browser.** All 20 decisions were made, but the project had only an empty file until the log was exported. The saved file is now the app's own full export.
+- **Confirm the cause before blaming the system.** We first recorded that the download had failed. The button works: the AI assistant's automated click had almost certainly missed it. The app's real weakness is that it confirms nothing after a download and exports an empty file without warning.
 - **For a sponsor:** a human check is a control only once the people doing it have passed a test. Budget for training, time per invoice and a pass mark before go-live.
