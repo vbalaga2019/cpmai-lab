@@ -1424,3 +1424,17 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **A model can pass on accuracy and fail the gate.** Accuracy shows it works, not that it is worth buying.
 - **Approved for next time:** these criteria apply to any future model, and must be set before testing.
 - **For a sponsor:** agree the acceptance criteria, including what each mistake costs, before seeing any results.
+
+**Deployment: batch, real-time API or embedded in the ERP?** (December 17, 2026, discussion only, no code)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| A duplicate-payment detector flags a $40,000 invoice. Overnight batch still, and scheduled against what? | Still batch, scheduled just before the payment run | Right. The deadline is the payment run, not invoice entry | **Decide what happens if the job fails before the run: pay anyway, or hold the run** |
+
+- **Choose the deployment from when the decision is made, not from the technology.** AP works holds in a queue over days, so a real-time answer arrives faster than anyone acts on it.
+- **Batch fits AP:** cheapest, easy to audit (one dated file of scores each night), changed without ERP change control, and a failed job only costs clerks their ranking for a day.
+- **Hybrid is the practical design:** score outside Oracle, then write the score and its reason back into the hold queue, so clerks see it in the screen they already use.
+- **Real-time only wins for straight-through processing,** where the model releases a hold automatically during validation. That gives the model control of payments and needs much tighter controls.
+- **Before the payment run, score every invoice selected for the run,** not only the ones entered since the last job, and leave time for a person to review flags before the run releases money.
+- **The match rules already run inside the ERP at no extra cost.** Any model has to pay for its deployment first, which helps explain why it could not beat them.
+- **For a sponsor:** deployment drives running cost and risk more than accuracy does. Ask in Phase I who acts on the result, when, and what happens if it does not arrive.
