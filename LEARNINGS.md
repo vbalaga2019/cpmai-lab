@@ -1468,3 +1468,9 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **Rollback is usually easy, but the previous model may be stale too.** The match rules are the only fallback that never goes stale.
 - **What carries over from ERP:** environments, segregation of duties, audit trail and backout plans. What is new: data versioning, drift monitoring and a model owner accountable after go-live.
 - **For a sponsor:** most of a model's cost and risk comes after go-live. When a vendor quotes only the build, ask what happens in month 13.
+
+## Day 8
+
+- **Before any model, use only the approved settings.** Make the new practice batches with the Day 8 data settings approved on December 17, then lock the sealed batch before it is opened. Changing a setting needs a new approval and a recorded reason.
+- **Test the share-based supplier report first (5 bills and 20%).** It is the free option any model has to beat, so it sets the bar before training starts.
+- **Train properly and log everything.** Use a 70/15/15 split by date, cross-validation and a small tuning search, and keep an experiment log that ties each model version to its data version, settings and score.
