@@ -157,6 +157,12 @@ function drawRow(invoice, rank) {
   cell(row, invoice.score.toFixed(3), "num");
 
   const why = cell(row, "");
+  if (invoice.duplicate) {
+    // The duplicate rule's finding, kept apart from the model's reasons: the model never uses this check
+    const dup = el("div", null, "dup");
+    dup.append(el("span", "Duplicate check (rule, not the model): ", "dup-label"), el("span", invoice.duplicate));
+    why.appendChild(dup);
+  }
   if (invoice.reasons.length === 0) {
     why.textContent = "No single check stood out";
     why.className = "none";
@@ -281,6 +287,7 @@ function drawGroupHeader(header, invoices, open) {
   const atRisk = invoices.reduce((sum, inv) => sum + (inv.at_risk || 0), 0);
   const price = invoices.filter(overPrice).length;
   const short = invoices.filter(shortNow).length;
+  const dups = invoices.filter((inv) => inv.duplicate).length;
   const toDecide = invoices.filter((inv) => !currentDecision(inv.invoice_id)).length;
   const td = header.firstChild;
   td.replaceChildren(
@@ -289,6 +296,7 @@ function drawGroupHeader(header, invoices, open) {
     el("span", `${money.format(atRisk)} at risk · ${invoices.length} flagged ` +
       `(${price} over PO price, ${short} still short of receipts) · ${toDecide} to decide`),
   );
+  if (dups) td.append(el("span", ` · ${dups} possible duplicate${dups > 1 ? "s" : ""}`, "dup-label"));
 }
 
 function updateGroupHeaders() {

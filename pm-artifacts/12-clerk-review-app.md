@@ -1,17 +1,18 @@
 # Practice Clerk Review App: What It Shows and What It Is Missing
 
-**Status:** Practice prototype on synthetic data, version 3. Not a production design. No model is funded.
+**Status:** Practice prototype on synthetic data, version 4. Not a production design. No model is funded.
 **Data:** Synthetic development batch (`data/new_batch`, 5,000 invoices). The sealed final batch is not used. Vendor names are fictional.
 **Code:** `app/score_queue.py` (scoring job), `app/index.html`, `app/app.js`, `app/style.css` (clerk screen)
 **Related:** [Human-in-the-loop design](09-hitl-design-invoice-triage.md), [MLOps and change management](10-mlops-and-change-management.md), [Clerk screen design](11-clerk-screen-design.md), [Phase V evaluation gate](08-phase-5-evaluation-gate.md)
 
 ## Decision requested
 
-None. This prototype is evidence for three points the sponsor should know before any screen is specified:
+None. This prototype is evidence for four points the sponsor should know before any screen is specified:
 
 1. **Screen requirements depend on the kind of model.** "Show the top 2 reasons" could not be met honestly by classifier v0.1.
 2. **The prototype shows the Phase V result on the page:** every flag is a match rule in other words.
-3. **The sort, the evidence and the supplier view did more for the clerk than the model did.** Sorting by dollars at risk puts two-thirds of the money in the first 50 of 900 rows, the PO and receipt figures let a clerk decide without leaving the screen, and grouping by supplier shows that 20 of 100 suppliers hold 86% of the money. None of these needs a model.
+3. **The sort, the evidence, the supplier view and the duplicate rule did more for the clerk than the model did.** Sorting by dollars at risk puts two-thirds of the money in the first 50 of 900 rows, the PO and receipt figures let a clerk decide without leaving the screen, grouping by supplier shows that 20 of 100 suppliers hold 86% of the money, and the duplicate rule names 40 possible duplicates the model labeled as quantity problems. None of these needs a model.
+4. **A free setup change at invoice entry would stop 22 of the 40 possible duplicates.** All 22 differ from the earlier bill only in number format (INV53942 against INV-53942), so an exact-match duplicate check lets them through. Comparing invoice numbers by their digits would not.
 
 ## What the prototype does
 
@@ -34,6 +35,8 @@ None. This prototype is evidence for three points the sponsor should know before
 **Two views of the receipts.** The screen shows units received by the invoice date (what the model saw) and units received now (what the clerk can check). Leakage rules limit what a model learns from, not what a person checks. When later receipts cover a shortage, the row says so in green.
 
 **Supplier view (version 3).** Each supplier header shows dollars at risk, invoices flagged, how many are over the PO price and how many are still short of receipts, and how many are left to decide. Suppliers with the most money at risk come first; click a header to open its invoices. Decisions are still made one invoice at a time, with a reason code: there is no bulk approve or reject, because bulk clicks are how rubber-stamping starts.
+
+**Duplicate check (version 4).** The pipeline's duplicate rule (`05_prepare.py`, unchanged) marks an invoice when the same supplier bills either the same amount within 60 days with the PO now billed beyond its order, or the same invoice-number digits. For each one, the scoring job names the earlier invoice it seems to copy, searching all 5,000 invoices. The screen shows it in its own box above the model's reasons, labeled "Duplicate check (rule, not the model)", because the model never uses this check. Supplier headers count possible duplicates.
 
 **Controls built in:**
 - The answer key and vendor size never reach the page.
@@ -68,7 +71,7 @@ Ten invoices were worked as a clerk would, from the top of the queue. All ten we
 4. The same suppliers kept appearing (Falcon Group 3 times in 10) with no grouping.
 5. The score was 1.000 on every row and gave no help.
 
-Version 2 fixed the first three. Version 3 fixed the fourth.
+Version 2 fixed the first three. Version 3 fixed the fourth. Version 4 added the duplicate check, found while testing version 2.
 
 ## Results, version 2 **[Practice data]**
 
@@ -110,13 +113,26 @@ Version 2 fixed the first three. Version 3 fixed the fourth.
 - **The split tells the clerk whom to call.** Price problems go to the supplier; goods not received go to the receiving dock.
 - **For the Track 3 supplier report:** look first at the 20 suppliers that hold most of the money.
 
+## Results, version 4: duplicate check **[Practice data]**
+
+| Question | Predicted | Result |
+|---|---|---|
+| Caught by invoice number vs amount | 20 and 20 | 22 and 18 |
+| Dollars at risk on possible duplicates | Under $100,000 | $144,334 |
+| Suppliers with at least one | 30 | 35 |
+
+- **A duplicate puts the whole bill at risk.** The 40 possible duplicates are 4% of the holds but 14% of the dollars at risk: about $3,600 each, against about $1,100 for a typical hold.
+- **The model labeled all 40 as quantity problems** ("billed more than received"), because the tree never uses the duplicate check.
+- **Every finding names the earlier invoice**, from the same supplier in all 40 cases, so a clerk can check it in seconds.
+- **Spread across 35 suppliers, this is a gap in invoice entry, not a few bad suppliers.** All 22 number matches differ only in format, so an exact-match check misses them.
+
 ## Gaps against the clerk screen design (artifact 11)
 
-| Design element | In version 3? |
+| Design element | In version 4? |
 |---|---|
 | Plain reason tied to the documents | Yes: reason plus PO price, billed price, ordered, billed and received units, mismatches in red |
 | Track record instead of a raw score | No: raw score shown, as requested for the prototype |
-| Rules compared with the model | No |
+| Rules compared with the model | Partly: the duplicate rule is shown apart from the model; the price and quantity rules are not |
 | Supplier context | Partly: invoices grouped by supplier with totals, but no history of how past holds ended |
 | What the model does not know (model version, scoring time) | Partly: model and threshold in the header, no scoring time (left out so reruns are identical) |
 | Easy disagreement with a reason code | Yes: three actions, reason code required |
@@ -130,7 +146,7 @@ Version 2 fixed the first three. Version 3 fixed the fourth.
 2. Sign-in, so each decision is tied to a named clerk.
 3. Receipts refreshed at each nightly run, so "received now" and dollars at risk stay current.
 4. Supplier history: how past holds with the same supplier ended, and who resolved them.
-5. A duplicate check shown as its own reason, so a resent bill is not called a quantity problem.
+5. Invoice numbers compared by their digits at entry, so retyped duplicates are stopped before they reach the queue.
 6. The rules-versus-model column and a track record per risk band.
 7. One time zone for the screen and the CSV. Today the screen shows local time and the CSV records UTC, which can fall on the next day.
 8. A model that can give more than one meaningful reason, if two reasons stay a requirement.

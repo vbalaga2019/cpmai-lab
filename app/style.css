@@ -71,6 +71,10 @@ table.evidence th { color: #57606a; font-weight: 500; }
 .mismatch { color: #cf222e; font-weight: 600; }
 .ok { color: #1a7f37; }
 
+/* Duplicate rule finding, shown apart from the model's reasons */
+.dup { background: #fff1e5; border-left: 3px solid #bc4c00; padding: 4px 8px; margin-bottom: 6px; }
+.dup-label { color: #bc4c00; font-weight: 600; }
+
 /* Supplier grouping */
 .toggle { margin-left: 12px; font-size: 0.9rem; cursor: pointer; }
 tr.group td { background: #eaeef2; border-top: 2px solid #d0d7de; cursor: pointer; }

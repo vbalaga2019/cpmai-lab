@@ -1526,6 +1526,19 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **No bulk decisions, on purpose.** The clerk can raise all of a supplier's holds in one call, but still records each decision with its reason. Bulk clicks are how rubber-stamping starts.
 - **For a sponsor:** a supplier view turns 900 holds into a short call list. Most of the money sits with about 20 suppliers, which is also where the Track 3 supplier report should look first.
 
+**Clerk app: duplicate check shown as its own reason** (December 17, 2026, `app/score_queue.py` and `app/app.js`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Possible duplicates caught by invoice number vs amount? | 20 and 20 | 22 and 18 | Close |
+| Dollars at risk on the possible duplicates? | Under $100,000 | $144,334 | **A duplicate puts the whole bill at risk, not a few percent of it. 4% of the holds carry 14% of the money** |
+| Suppliers with at least one possible duplicate? | 30 | 35 | Close |
+
+- **The model missed what the rule names.** All 40 possible duplicates showed "billed more than received", because the tree never uses the duplicate check. The screen now shows the rule's finding first, labeled "rule, not the model".
+- **Name the earlier invoice, not just the suspicion.** Each finding gives the invoice it seems to copy, so the clerk can check it in seconds.
+- **Spread across 35 suppliers, this is a process problem, not a few bad suppliers.** Resent bills and retyped numbers (INV-53942 against 53942) point to the invoice entry step: an exact-match duplicate check misses a number typed with a different prefix.
+- **For a sponsor:** a free fix at invoice entry, comparing invoice numbers by their digits, would stop over half of these before they reach the queue. No model needed.
+
 ## Day 8
 
 - **Before any model, use only the approved settings.** Make the new practice batches with the Day 8 data settings approved on December 17, then lock the sealed batch before it is opened. Changing a setting needs a new approval and a recorded reason.

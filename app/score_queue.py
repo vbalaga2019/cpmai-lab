@@ -5,6 +5,7 @@ Uses the chosen model and threshold below, keeps only the invoices the model fla
 app/queue.json for the browser page. Each flagged invoice gets up to 2 plain-English reasons, read
 from the checks the decision tree actually made on that invoice, plus the PO and receipt figures
 the clerk needs to check them. The queue is sorted by dollars at risk, most first.
+Invoices the pipeline's duplicate rule marks are also named against the earlier invoice they seem to copy.
 
 The answer key is NOT written to the queue: a clerk must not see the right answer.
 Uses the development batch (data/new_batch). The sealed final batch is never touched.
@@ -25,6 +26,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "notebooks"))
 FEATURES = importlib.import_module("12_classifier").FEATURES     # the same facts the model was trained on
+DUPLICATE_WINDOW_DAYS = importlib.import_module("05_prepare").DUPLICATE_WINDOW_DAYS   # the pipeline's 60 days
 
 # ---------- Choices ----------
 MODEL_FILE = ROOT / "models" / "classifier_v0.1.joblib"   # the Day 5 decision tree
@@ -118,6 +120,30 @@ def add_evidence(df):
     return df
 
 
+def duplicate_checks(df):
+    """For invoices the pipeline marked as a possible duplicate, name the earlier invoice they seem to copy.
+    This is the pipeline's duplicate RULE (05_prepare.py), shown on its own: the model never uses it.
+    Returns {invoice_id: sentence}."""
+    digits = df["invoice_number"].astype(str).str.replace(r"\D", "", regex=True).str.lstrip("0")
+    bills = df.assign(digits=digits, date=pd.to_datetime(df["invoice_date"]))
+    found = {}
+    for r in bills[bills["possible_duplicate"] == 1].itertuples():
+        earlier = bills[(bills["vendor_id"] == r.vendor_id) & (bills["date"] <= r.date) & (bills["invoice_id"] != r.invoice_id)]
+        same_number = earlier[(earlier["digits"] == r.digits) & (r.digits != "")]
+        same_amount = earlier[(earlier["invoice_amount"] == r.invoice_amount)
+                              & ((r.date - earlier["date"]).dt.days <= DUPLICATE_WINDOW_DAYS)]
+        if len(same_number):                       # the stronger sign: the same bill number, retyped
+            match, why = same_number.iloc[-1], f"same invoice number digits ({r.digits})"
+        elif len(same_amount):
+            match, why = same_amount.iloc[-1], f"same amount within {DUPLICATE_WINDOW_DAYS} days, and the PO is now billed beyond what was ordered"
+        else:
+            found[r.invoice_id] = "Possible duplicate: the earlier invoice could not be identified"
+            continue
+        found[r.invoice_id] = (f"Possible duplicate of invoice {match['invoice_number']} "
+                               f"({match['invoice_id']}, {match['invoice_date']}): {why}")
+    return found
+
+
 def number(value, places=2):
     """A plain number for the JSON file, or None when the value is blank (for example, no PO)."""
     return None if pd.isna(value) else round(float(value), places)
@@ -133,6 +159,8 @@ def main():
     df["score"] = model.predict_proba(df[FEATURES])[:, list(model.classes_).index(1)]
     flagged = df[df["score"] >= THRESHOLD].copy()
     flagged["reasons"] = reasons(model, flagged[FEATURES])
+    duplicates = duplicate_checks(df)              # looks across ALL invoices, flagged or not, for the earlier bill
+    flagged["duplicate"] = flagged["invoice_id"].map(duplicates)
 
     # Most money at risk first: the model's scores are nearly all tied, so they cannot order the work.
     # Score breaks a tie, then invoice id so reruns give the same order
@@ -150,6 +178,7 @@ def main():
              "invoice_date": r.invoice_date, "vendor_id": r.vendor_id, "vendor_name": r.vendor_name,
              "amount": round(float(r.invoice_amount), 2), "at_risk": number(r.at_risk),
              "score": round(float(r.score), 3), "reasons": r.reasons,
+             "duplicate": r.duplicate if isinstance(r.duplicate, str) else None,   # the rule's finding, or none
              # Evidence for the clerk: PO, receipts and this bill
              "po_unit_price": number(r.po_unit_price), "invoice_unit_price": number(r.invoice_unit_price),
              "po_quantity": number(r.po_quantity, 0), "received_to_date": number(r.received_to_date, 0),
