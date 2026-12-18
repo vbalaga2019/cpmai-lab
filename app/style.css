@@ -27,6 +27,11 @@ h1 { margin: 0 0 4px; font-size: 1.4rem; }
 .tile .label em { font-style: normal; color: #9a6700; }
 .legend { margin: 0 0 8px; font-size: 0.85rem; color: #57606a; }
 
+/* v12: what the last download contained */
+#download-message { margin: 8px 0 0; font-size: 0.9rem; }
+#download-message:empty { display: none; }
+#download-message.warning { color: #bc4c00; font-weight: 600; }
+
 main { padding: 16px 24px; }
 
 table {

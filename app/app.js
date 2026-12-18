@@ -285,6 +285,7 @@ function button(label, className, onClick) {
 
 function decide(td, row, invoice, decision, reasonCode) {
   record(invoice, decision, reasonCode);
+  showDownloadMessage("", false);            // the last export is now out of date
   drawDecision(td, row, invoice);
   drawSummary();
   updateGroupHeaders();
@@ -447,7 +448,25 @@ function csvValue(value) {
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;    // quote commas, quotes, line breaks
 }
 
+// v12: say what was exported, beside the button. Work still undecided gives a warning, not a refusal:
+// refusing would leave finished decisions stuck in one browser.
+// The box is made here, not in index.html, so an older page saved by the browser still works with this script.
+const downloadMessage = el("p");
+downloadMessage.id = "download-message";
+downloadMessage.setAttribute("role", "status");       // read out by screen readers
+document.querySelector("header").append(downloadMessage);
+
+function showDownloadMessage(text, isWarning) {
+  const box = downloadMessage;
+  box.textContent = text;
+  box.className = isWarning ? "warning" : "ok";
+}
+
 function downloadCsv() {
+  if (log.length === 0) {
+    showDownloadMessage("No decisions recorded yet, so no file was created.", true);
+    return;
+  }
   const byId = new Map(queue.invoices.map((inv) => [inv.invoice_id, inv]));
   const header = ["invoice_id", "invoice_number", "vendor_id", "vendor_name", "amount", "at_risk", "score",
                   "decision", "reason_code", "reason", "decided_at_utc", "decided_at_local", "time_zone",
@@ -468,6 +487,14 @@ function downloadCsv() {
   link.download = `${prefix}-${localIso(new Date()).slice(0, 10)}.csv`;     // the clerk's date, not UTC's
   link.click();
   URL.revokeObjectURL(link.href);
+
+  // The page cannot see whether the browser saved the file, so it says "sent", not "saved"
+  const total = queue.invoices.length;
+  const decided = queue.invoices.filter((inv) => currentDecision(inv.invoice_id)).length;
+  const left = total - decided;
+  showDownloadMessage(`${decided.toLocaleString()} of ${total.toLocaleString()} invoices decided. ` +
+    (left ? `Warning: ${left.toLocaleString()} still undecided. ` : "") +
+    `Sent to your browser as ${link.download}: check your downloads.`, left > 0);
 }
 
 // ---------- Start ----------

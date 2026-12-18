@@ -1760,3 +1760,14 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **Finished work is not evidence until it is saved outside the browser.** All 20 decisions were made, but the project had only an empty file until the log was exported. The saved file is now the app's own full export.
 - **Confirm the cause before blaming the system.** We first recorded that the download had failed. The button works: the AI assistant's automated click had almost certainly missed it. The app's real weakness is that it confirms nothing after a download and exports an empty file without warning.
 - **For a sponsor:** a human check is a control only once the people doing it have passed a test. Budget for training, time per invoice and a pass mark before go-live.
+
+**Practice clerk app, version 12: the download says what it contains** (December 18, 2026, `app/app.js`, `app/style.css`)
+
+| Question | My choice | Result | Why |
+|---|---|---|---|
+| With 12 of 20 invoices decided, should download export or refuse? | Export the 12 with a warning | Built that way: "12 of 20 invoices decided. Warning: 8 still undecided." | **Refusing would leave 12 finished decisions stuck in one browser** |
+
+- **An empty export must not look like a finished one.** With nothing recorded, the app now creates no file and says so.
+- **Claim only what the system can know.** The page cannot see whether the browser saved the file, so it says "sent to your browser", not "saved".
+- **A fix is not live until the user's screen shows it.** Chrome kept showing an old saved copy of the page until it was refreshed. A release plan needs a step that checks what users actually see.
+- **For a sponsor:** show unfinished work at the handover, when it is cheapest to fix. A message on one screen still does not replace a central log.

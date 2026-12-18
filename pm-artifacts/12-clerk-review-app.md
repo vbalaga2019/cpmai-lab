@@ -1,6 +1,6 @@
 # Practice Clerk Review App: What It Shows and What It Is Missing
 
-**Status:** Practice prototype on synthetic data, version 11. Not a production design. No model is funded.
+**Status:** Practice prototype on synthetic data, version 12. Not a production design. No model is funded.
 **Data:** Synthetic development batch (`data/new_batch`, 5,000 invoices). The sealed final batch is not used. Vendor names are fictional.
 **Code:** `app/score_queue.py` (scoring job), `app/index.html`, `app/app.js`, `app/style.css` (clerk screen)
 **Related:** [Human-in-the-loop design](09-hitl-design-invoice-triage.md), [MLOps and change management](10-mlops-and-change-management.md), [Clerk screen design](11-clerk-screen-design.md), [Phase V evaluation gate](08-phase-5-evaluation-gate.md)
@@ -244,13 +244,26 @@ One reviewer, the project's program manager, worked all 20 invoices. No predicti
 
 **What to do about it.** Train on the two rules missed most (a price gap needs the buyer or a credit; a duplicate goes back to the supplier), then retest with 20 different invoices, because the answers to these are now known.
 
-**Found along the way: the download needs a message.** The app exports an empty file without warning and confirms nothing after a download. It should say how many decisions were exported, or that there are none.
+**Found along the way: the download needed a message.** Version 11 exported an empty file without warning and confirmed nothing after a download. Version 12 fixes this (below).
 
 Decision log: `data/clerk_test20_decisions.csv`. Answer key: `data/clerk_test20_key.csv`. Score it again with `.venv/Scripts/python.exe notebooks/32_clerk_test_score.py data/clerk_test20_decisions.csv`.
 
+## Version 12: the download says what it contains **[Practice data]**
+
+| When the clerk clicks download | What the app does |
+|---|---|
+| All invoices decided | Exports the log and says how many were decided |
+| Some still undecided | Exports the log, with a warning that counts the undecided invoices |
+| Nothing recorded | Creates no file and says so |
+
+- **Warn, do not refuse.** Refusing until all the work is done would leave finished decisions stuck in one browser.
+- **It says "sent to your browser", not "saved".** A web page cannot tell whether the browser kept the file, so the clerk is asked to check.
+- **The message clears at the next decision or undo,** because the last export is then out of date.
+- **This does not replace a central log.** It makes an unfinished or missing export visible to the clerk, not to the AP lead or an auditor.
+
 ## Gaps against the clerk screen design (artifact 11)
 
-| Design element | In version 11? |
+| Design element | In version 12? |
 |---|---|
 | Plain reason tied to the documents | Yes: reason plus PO price, billed price and the gap, ordered, billed and received units; rule breaks in red, gaps the rule allows in grey |
 | Track record instead of a raw score | Yes: band and past record with counts; raw score kept only in the file and CSV |
