@@ -1684,3 +1684,22 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **5 minutes of clicking showed 2.2 hours saved.** The arithmetic is right; the inputs are weak (an unconfirmed baseline, practice clicks).
 - **A number on a header becomes a target,** and the fastest way to raise "hours saved" is to stop reading the evidence.
 - **For a sponsor:** do not report hours saved until the AP Manager confirms the baseline and real clerk timing replaces practice clicks.
+
+**Practice clerk app: my 10 version 1 decisions against the answer key** (December 17, 2026, `Downloads/decisions-2026-12-18.csv` against `data/new_batch/answer_key.csv`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How many times did I disagree with the model? | 2 | 0: all 10 were model flags, all 10 rejected | **Wrong: there was nothing to disagree about** |
+| How many of my 10 were right? | 8 | 10 of 10 (all price variance) | Wrong, in the cautious direction |
+| Why should a sponsor be cautious? | Too few invoices | Too few, all one kind, and made 0.3 seconds apart | **Half right: speed and sample design matter more than size** |
+
+- **10 of 10 proves nothing about judgement.** The model, the match rule and the answer key all measure the same fact (price more than 2% over the PO), so they had to agree.
+- **The decisions took about 3 seconds in total.** That is a scripted click-through, not a clerk checking evidence. Version 1 did not even show the PO price.
+- **The answer key says what is wrong, not what to do.** It labels all 353 quantity holds whose goods arrived later as "quantity_short", yet the right action today is to approve them.
+- **For a sponsor:** test a clerk where the model can be wrong, and time the decisions. Agreement with the model at clicking speed is rubber-stamping, however accurate it looks.
+
+**Next exercise set up: a 20-invoice disagreement test** (`notebooks/31_clerk_test_setup.py`, `notebooks/32_clerk_test_score.py`)
+
+- **Built so a careful clerk should overrule the model** on some invoices. The right action for each was fixed before the test, and the answer key sits in `data/`, outside what the page can serve.
+- **The page opens it at `http://localhost:8000/?queue=test20`,** in random order, with its own decision log and its own CSV name, so test clicks never mix with the main queue.
+- **The scorer reports** clerk right against model right, where they disagreed, and seconds per decision (under 20 seconds is counted as too fast to have checked).

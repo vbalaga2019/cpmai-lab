@@ -9,7 +9,12 @@
 
 // v2: "reject" now means return the invoice to the supplier, and every decision has a reason code.
 // v1 decisions meant something different, so they are kept apart (still in the browser, not shown here).
-const STORAGE_KEY = "cpmai-ap-decisions-v2";
+// v11: ?queue=test20 opens a clerk test instead of the full queue. Only names on this list are accepted,
+// and each test keeps its own decision log, so test clicks never mix with the real queue's decisions.
+const QUEUES = { main: "queue.json", test20: "test20.json" };
+const QUEUE_NAME = new URLSearchParams(location.search).get("queue") in QUEUES
+  ? new URLSearchParams(location.search).get("queue") : "main";
+const STORAGE_KEY = "cpmai-ap-decisions-v2" + (QUEUE_NAME === "main" ? "" : `-${QUEUE_NAME}`);
 
 // The three actions a clerk can take, and the reason codes allowed for each
 const ACTIONS = {
@@ -429,7 +434,7 @@ function drawSummary() {
   const decided = queue.invoices.filter((inv) => currentDecision(inv.invoice_id)).length;
   const atRisk = queue.invoices.reduce((sum, inv) => sum + (inv.at_risk || 0), 0);
   const a = queue.agreement;
-  document.getElementById("summary").textContent =
+  document.getElementById("summary").textContent = (queue.test_name ? `${queue.test_name}. ` : "") +
     `${queue.flagged.toLocaleString()} of ${queue.invoices_scored.toLocaleString()} invoices flagged by ` +
     `${queue.model} (threshold ${queue.threshold}) or today's match rules, ${money.format(atRisk)} at risk. ` +
     `Both: ${a["Both"]}, model only: ${a["Model only"]}, rules only: ${a["Rules only"]}. ` +
@@ -459,7 +464,8 @@ function downloadCsv() {
   const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = `decisions-${localIso(new Date()).slice(0, 10)}.csv`;     // the clerk's date, not UTC's
+  const prefix = QUEUE_NAME === "main" ? "decisions" : `decisions-${QUEUE_NAME}`;   // test files are named apart
+  link.download = `${prefix}-${localIso(new Date()).slice(0, 10)}.csv`;     // the clerk's date, not UTC's
   link.click();
   URL.revokeObjectURL(link.href);
 }
@@ -468,7 +474,7 @@ function downloadCsv() {
 async function start() {
   document.getElementById("download").addEventListener("click", downloadCsv);
   try {
-    const response = await fetch("queue.json", { cache: "no-store" });
+    const response = await fetch(QUEUES[QUEUE_NAME], { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     queue = await response.json();
   } catch (err) {

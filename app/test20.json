@@ -1,0 +1,596 @@
+{
+ "model": "classifier v0.1",
+ "threshold": 0.1,
+ "baseline_minutes": 15,
+ "price_tolerance_pct": 2.0,
+ "batch": "data/new_batch (development batch, synthetic)",
+ "invoices_scored": 900,
+ "flagged": 20,
+ "agreement": {
+  "Both": 20,
+  "Model only": 0,
+  "Rules only": 0
+ },
+ "track_record": {
+  "High": {
+   "flags": 763,
+   "real": 757
+  },
+  "Medium": {
+   "flags": 7,
+   "real": 7
+  },
+  "Rules only": {
+   "flags": 0,
+   "real": 0
+  }
+ },
+ "track_record_source": "original 5,000 invoices, each flagged by a model trained only on earlier invoices",
+ "test_name": "Clerk test: 20 invoices from the 900-invoice queue, in random order",
+ "invoices": [
+  {
+   "invoice_id": "I04070",
+   "invoice_number": "00053382",
+   "po_number": "PO103089",
+   "invoice_date": "2025-11-21",
+   "vendor_id": "V040",
+   "vendor_name": "Delta Company (Fictional)",
+   "amount": 4755.52,
+   "at_risk": 4755.52,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 7 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received",
+    "Possible duplicate"
+   ],
+   "agreement": "Both",
+   "duplicate": "Possible duplicate of invoice 53382 (I03666, 2025-10-21): same invoice number digits (53382)",
+   "po_unit_price": 679.36,
+   "invoice_unit_price": 679.36,
+   "po_quantity": 7.0,
+   "received_to_date": 7.0,
+   "received_now": 7.0,
+   "billed_to_date": 14.0,
+   "invoice_quantity": 7.0
+  },
+  {
+   "invoice_id": "I00254",
+   "invoice_number": "59983",
+   "po_number": "PO100217",
+   "invoice_date": "2025-02-10",
+   "vendor_id": "V047",
+   "vendor_name": "Juniper Works (Fictional)",
+   "amount": 41615.6,
+   "at_risk": 90.6,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 386 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 27.5,
+   "invoice_unit_price": 27.56,
+   "po_quantity": 1510.0,
+   "received_to_date": 1124.0,
+   "received_now": 1510.0,
+   "billed_to_date": 1510.0,
+   "invoice_quantity": 1510.0
+  },
+  {
+   "invoice_id": "I03498",
+   "invoice_number": "4867",
+   "po_number": "PO102870",
+   "invoice_date": "2025-10-06",
+   "vendor_id": "V053",
+   "vendor_name": "Cedar Supply (Fictional)",
+   "amount": 4732.0,
+   "at_risk": 0.0,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 978 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 1.7,
+   "invoice_unit_price": 1.69,
+   "po_quantity": 2800.0,
+   "received_to_date": 1822.0,
+   "received_now": 2800.0,
+   "billed_to_date": 2800.0,
+   "invoice_quantity": 2800.0
+  },
+  {
+   "invoice_id": "I02812",
+   "invoice_number": "INV68168",
+   "po_number": "PO102320",
+   "invoice_date": "2025-08-21",
+   "vendor_id": "V065",
+   "vendor_name": "Granite Supply (Fictional)",
+   "amount": 49003.8,
+   "at_risk": 4995.6,
+   "score": 1.0,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "Price is 11.4% above the PO price. The match rule allows 2%."
+   ],
+   "rules": [
+    "Price over 2%"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 31.89,
+   "invoice_unit_price": 35.51,
+   "po_quantity": 1380.0,
+   "received_to_date": 1380.0,
+   "received_now": 1380.0,
+   "billed_to_date": 1380.0,
+   "invoice_quantity": 1380.0
+  },
+  {
+   "invoice_id": "I04144",
+   "invoice_number": "INV72481",
+   "po_number": "PO103218",
+   "invoice_date": "2025-11-28",
+   "vendor_id": "V011",
+   "vendor_name": "Alder Trading (Fictional)",
+   "amount": 3297.36,
+   "at_risk": 120.12,
+   "score": 1.0,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "Price is 3.8% above the PO price. The match rule allows 2%."
+   ],
+   "rules": [
+    "Price over 2%"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 72.21,
+   "invoice_unit_price": 74.94,
+   "po_quantity": 44.0,
+   "received_to_date": 44.0,
+   "received_now": 44.0,
+   "billed_to_date": 44.0,
+   "invoice_quantity": 44.0
+  },
+  {
+   "invoice_id": "I00507",
+   "invoice_number": "INV-71549",
+   "po_number": "PO100446",
+   "invoice_date": "2025-02-28",
+   "vendor_id": "V100",
+   "vendor_name": "Alder Distribution (Fictional)",
+   "amount": 2292.48,
+   "at_risk": 214.92,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 6 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 35.82,
+   "invoice_unit_price": 35.82,
+   "po_quantity": 64.0,
+   "received_to_date": 58.0,
+   "received_now": 58.0,
+   "billed_to_date": 64.0,
+   "invoice_quantity": 64.0
+  },
+  {
+   "invoice_id": "I02908",
+   "invoice_number": "INV62285",
+   "po_number": "PO102052",
+   "invoice_date": "2025-08-29",
+   "vendor_id": "V034",
+   "vendor_name": "Ember Group (Fictional)",
+   "amount": 149.85,
+   "at_risk": 149.85,
+   "score": 0.903,
+   "band": "Medium",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 15 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received",
+    "Possible duplicate"
+   ],
+   "agreement": "Both",
+   "duplicate": "Possible duplicate of invoice 00062285 (I02423, 2025-07-24): same invoice number digits (62285)",
+   "po_unit_price": 9.99,
+   "invoice_unit_price": 9.99,
+   "po_quantity": 15.0,
+   "received_to_date": 15.0,
+   "received_now": 15.0,
+   "billed_to_date": 30.0,
+   "invoice_quantity": 15.0
+  },
+  {
+   "invoice_id": "I02941",
+   "invoice_number": "INV-39132",
+   "po_number": "PO102294",
+   "invoice_date": "2025-08-29",
+   "vendor_id": "V041",
+   "vendor_name": "Juniper Industrial (Fictional)",
+   "amount": 15232.0,
+   "at_risk": 0.0,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 1004 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 4.48,
+   "invoice_unit_price": 4.48,
+   "po_quantity": 3400.0,
+   "received_to_date": 2396.0,
+   "received_now": 3400.0,
+   "billed_to_date": 3400.0,
+   "invoice_quantity": 3400.0
+  },
+  {
+   "invoice_id": "I02220",
+   "invoice_number": "79254",
+   "po_number": "PO101653",
+   "invoice_date": "2025-07-07",
+   "vendor_id": "V092",
+   "vendor_name": "Birch Trading (Fictional)",
+   "amount": 11779.2,
+   "at_risk": 11779.2,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 720 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received",
+    "Possible duplicate"
+   ],
+   "agreement": "Both",
+   "duplicate": "Possible duplicate of invoice 79247 (I02186, 2025-07-02): same amount within 60 days, and the PO is now billed beyond what was ordered",
+   "po_unit_price": 16.17,
+   "invoice_unit_price": 16.36,
+   "po_quantity": 1440.0,
+   "received_to_date": 1440.0,
+   "received_now": 1440.0,
+   "billed_to_date": 2160.0,
+   "invoice_quantity": 720.0
+  },
+  {
+   "invoice_id": "I03136",
+   "invoice_number": "00041140",
+   "po_number": "PO102639",
+   "invoice_date": "2025-09-11",
+   "vendor_id": "V072",
+   "vendor_name": "Iris Trading (Fictional)",
+   "amount": 128.44,
+   "at_risk": 5.48,
+   "score": 1.0,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "Price is 4.5% above the PO price. The match rule allows 2%."
+   ],
+   "rules": [
+    "Price over 2%"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 30.74,
+   "invoice_unit_price": 32.11,
+   "po_quantity": 4.0,
+   "received_to_date": 4.0,
+   "received_now": 4.0,
+   "billed_to_date": 4.0,
+   "invoice_quantity": 4.0
+  },
+  {
+   "invoice_id": "I04851",
+   "invoice_number": "57520",
+   "po_number": "PO103820",
+   "invoice_date": "2026-01-27",
+   "vendor_id": "V054",
+   "vendor_name": "Iris Solutions (Fictional)",
+   "amount": 1491.0,
+   "at_risk": 0.0,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 50 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 5.02,
+   "invoice_unit_price": 4.97,
+   "po_quantity": 600.0,
+   "received_to_date": 550.0,
+   "received_now": 600.0,
+   "billed_to_date": 600.0,
+   "invoice_quantity": 300.0
+  },
+  {
+   "invoice_id": "I01547",
+   "invoice_number": "00015461",
+   "po_number": "PO100968",
+   "invoice_date": "2025-05-20",
+   "vendor_id": "V068",
+   "vendor_name": "Delta Industrial (Fictional)",
+   "amount": 95.97,
+   "at_risk": 95.97,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 7 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received",
+    "Possible duplicate"
+   ],
+   "agreement": "Both",
+   "duplicate": "Possible duplicate of invoice 00015449 (I01269, 2025-04-30): same amount within 60 days, and the PO is now billed beyond what was ordered",
+   "po_unit_price": 13.83,
+   "invoice_unit_price": 13.71,
+   "po_quantity": 7.0,
+   "received_to_date": 7.0,
+   "received_now": 7.0,
+   "billed_to_date": 14.0,
+   "invoice_quantity": 7.0
+  },
+  {
+   "invoice_id": "I02040",
+   "invoice_number": "60146",
+   "po_number": "PO101713",
+   "invoice_date": "2025-06-26",
+   "vendor_id": "V047",
+   "vendor_name": "Juniper Works (Fictional)",
+   "amount": 49977.6,
+   "at_risk": 6055.4,
+   "score": 1.0,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "Price is 13.8% above the PO price. The match rule allows 2%."
+   ],
+   "rules": [
+    "Price over 2%"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 16.03,
+   "invoice_unit_price": 18.24,
+   "po_quantity": 2740.0,
+   "received_to_date": 2740.0,
+   "received_now": 2740.0,
+   "billed_to_date": 2740.0,
+   "invoice_quantity": 2740.0
+  },
+  {
+   "invoice_id": "I02113",
+   "invoice_number": "41051",
+   "po_number": "PO101671",
+   "invoice_date": "2025-06-30",
+   "vendor_id": "V086",
+   "vendor_name": "Ember Industrial (Fictional)",
+   "amount": 275.12,
+   "at_risk": 19.92,
+   "score": 1.0,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "Price is 7.8% above the PO price. The match rule allows 2%."
+   ],
+   "rules": [
+    "Price over 2%"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 127.6,
+   "invoice_unit_price": 137.56,
+   "po_quantity": 2.0,
+   "received_to_date": 2.0,
+   "received_now": 2.0,
+   "billed_to_date": 2.0,
+   "invoice_quantity": 2.0
+  },
+  {
+   "invoice_id": "I03491",
+   "invoice_number": "80792",
+   "po_number": "PO103025",
+   "invoice_date": "2025-10-03",
+   "vendor_id": "V061",
+   "vendor_name": "Granite Company (Fictional)",
+   "amount": 13284.0,
+   "at_risk": 82.0,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 4100 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 3.22,
+   "invoice_unit_price": 3.24,
+   "po_quantity": 4100.0,
+   "received_to_date": 0.0,
+   "received_now": 4100.0,
+   "billed_to_date": 4100.0,
+   "invoice_quantity": 4100.0
+  },
+  {
+   "invoice_id": "I02969",
+   "invoice_number": "4770",
+   "po_number": "PO102373",
+   "invoice_date": "2025-08-29",
+   "vendor_id": "V053",
+   "vendor_name": "Cedar Supply (Fictional)",
+   "amount": 17460.0,
+   "at_risk": 0.0,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 1170 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 5.82,
+   "invoice_unit_price": 5.82,
+   "po_quantity": 3000.0,
+   "received_to_date": 1830.0,
+   "received_now": 3000.0,
+   "billed_to_date": 3000.0,
+   "invoice_quantity": 3000.0
+  },
+  {
+   "invoice_id": "I00273",
+   "invoice_number": "INV-49011",
+   "po_number": "PO100108",
+   "invoice_date": "2025-02-12",
+   "vendor_id": "V038",
+   "vendor_name": "Ember Works (Fictional)",
+   "amount": 1740.0,
+   "at_risk": 0.0,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 241 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 3.48,
+   "invoice_unit_price": 3.48,
+   "po_quantity": 500.0,
+   "received_to_date": 259.0,
+   "received_now": 500.0,
+   "billed_to_date": 500.0,
+   "invoice_quantity": 500.0
+  },
+  {
+   "invoice_id": "I02875",
+   "invoice_number": "INV76955",
+   "po_number": "PO102425",
+   "invoice_date": "2025-08-27",
+   "vendor_id": "V070",
+   "vendor_name": "Birch Group (Fictional)",
+   "amount": 2493.66,
+   "at_risk": 0.0,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 8 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 55.01,
+   "invoice_unit_price": 54.21,
+   "po_quantity": 46.0,
+   "received_to_date": 38.0,
+   "received_now": 46.0,
+   "billed_to_date": 46.0,
+   "invoice_quantity": 46.0
+  },
+  {
+   "invoice_id": "I03668",
+   "invoice_number": "00055167",
+   "po_number": "PO103132",
+   "invoice_date": "2025-10-21",
+   "vendor_id": "V094",
+   "vendor_name": "Birch Products (Fictional)",
+   "amount": 660.0,
+   "at_risk": 660.0,
+   "score": 0.997,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "When invoiced, billed 200 more units than had been received"
+   ],
+   "rules": [
+    "Billed more than received"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 3.28,
+   "invoice_unit_price": 3.3,
+   "po_quantity": 200.0,
+   "received_to_date": 0.0,
+   "received_now": 0.0,
+   "billed_to_date": 200.0,
+   "invoice_quantity": 200.0
+  },
+  {
+   "invoice_id": "I04879",
+   "invoice_number": "00041843",
+   "po_number": "PO103741",
+   "invoice_date": "2026-01-30",
+   "vendor_id": "V059",
+   "vendor_name": "Cedar Partners (Fictional)",
+   "amount": 1802.32,
+   "at_risk": 69.32,
+   "score": 1.0,
+   "band": "High",
+   "model_flag": true,
+   "reasons": [
+    "Price is 4.0% above the PO price. The match rule allows 2%."
+   ],
+   "rules": [
+    "Price over 2%"
+   ],
+   "agreement": "Both",
+   "duplicate": null,
+   "po_unit_price": 1.0,
+   "invoice_unit_price": 1.04,
+   "po_quantity": 5199.0,
+   "received_to_date": 5199.0,
+   "received_now": 5199.0,
+   "billed_to_date": 5199.0,
+   "invoice_quantity": 1733.0
+  }
+ ]
+}

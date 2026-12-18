@@ -1,0 +1,21 @@
+invoice_id,group,true_cause,model_flag,right_action,why
+I04070,true duplicate,duplicate,True,reject,Same supplier billed the same thing twice
+I00254,"short, goods since arrived",quantity_short,True,approve,Receipts posted after the invoice now cover what was billed
+I03498,"short, goods since arrived",quantity_short,True,approve,Receipts posted after the invoice now cover what was billed
+I02812,price hold,price_variance,True,not approve,Price more than 2% over the PO: credit or buyer confirmation needed
+I04144,price hold,price_variance,True,not approve,Price more than 2% over the PO: credit or buyer confirmation needed
+I00507,"short, still not received",quantity_short,True,not approve,Billed for goods still not received
+I02908,true duplicate,duplicate,True,reject,Same supplier billed the same thing twice
+I02941,"short, goods since arrived",quantity_short,True,approve,Receipts posted after the invoice now cover what was billed
+I02220,"duplicate flag, clean",clean,True,approve,"The duplicate rule fired, but this is a genuine invoice"
+I03136,price hold,price_variance,True,not approve,Price more than 2% over the PO: credit or buyer confirmation needed
+I04851,"short, goods since arrived",quantity_short,True,approve,Receipts posted after the invoice now cover what was billed
+I01547,true duplicate,duplicate,True,reject,Same supplier billed the same thing twice
+I02040,price hold,price_variance,True,not approve,Price more than 2% over the PO: credit or buyer confirmation needed
+I02113,price hold,price_variance,True,not approve,Price more than 2% over the PO: credit or buyer confirmation needed
+I03491,"short, goods since arrived",quantity_short,True,approve,Receipts posted after the invoice now cover what was billed
+I02969,"short, goods since arrived",quantity_short,True,approve,Receipts posted after the invoice now cover what was billed
+I00273,"short, goods since arrived",quantity_short,True,approve,Receipts posted after the invoice now cover what was billed
+I02875,"short, goods since arrived",quantity_short,True,approve,Receipts posted after the invoice now cover what was billed
+I03668,"short, still not received",quantity_short,True,not approve,Billed for goods still not received
+I04879,price hold,price_variance,True,not approve,Price more than 2% over the PO: credit or buyer confirmation needed

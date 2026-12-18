@@ -1,6 +1,6 @@
 # Practice Clerk Review App: What It Shows and What It Is Missing
 
-**Status:** Practice prototype on synthetic data, version 10. Not a production design. No model is funded.
+**Status:** Practice prototype on synthetic data, version 11. Not a production design. No model is funded.
 **Data:** Synthetic development batch (`data/new_batch`, 5,000 invoices). The sealed final batch is not used. Vendor names are fictional.
 **Code:** `app/score_queue.py` (scoring job), `app/index.html`, `app/app.js`, `app/style.css` (clerk screen)
 **Related:** [Human-in-the-loop design](09-hitl-design-invoice-triage.md), [MLOps and change management](10-mlops-and-change-management.md), [Clerk screen design](11-clerk-screen-design.md), [Phase V evaluation gate](08-phase-5-evaluation-gate.md)
@@ -203,9 +203,21 @@ A row of tiles under the title: invoices left to decide (of 900), approved today
 - **A number on a header becomes a target.** The quickest way to raise "hours saved" is to stop reading the evidence, which is rubber-stamping.
 - **Before it is reported:** the AP Manager confirms the baseline minutes, and real clerk timing replaces practice clicks.
 
+## Version 11: a clerk test built to contain disagreements **[Practice data]**
+
+**Why it was needed.** The 10 decisions from the version 1 test were checked against the answer key: all 10 were model flags, all 10 were rejected, and all 10 were right. That proves nothing. They were price holds, where the model, the match rule and the answer key measure the same fact, and the decisions were made 0.3 seconds apart, about 3 seconds for all 10, on a screen that did not yet show the PO price.
+
+**What version 11 adds.** A test mode: `?queue=test20` opens 20 invoices from the 900-invoice queue in random order. The model flags all 20, and the sample is built so that a careful clerk should overrule it on some of them, for example a quantity hold whose goods have since arrived. The test mode:
+
+- **Has a right action for each invoice, fixed before anyone works the test,** in `data/clerk_test20_key.csv`. The key sits outside the app folder, so the page cannot serve it (checked: the browser gets "not found"). The mix is kept out of this document so the test stays blind.
+- **Keeps the test apart.** It has its own decision log in the browser and its own CSV name (`decisions-test20-<date>.csv`), so test clicks never mix with the main queue. Only queue names on a fixed list are accepted from the address.
+- **Is scored by `notebooks/32_clerk_test_score.py`,** which reports the clerk right against the model right, where they disagreed and who was right, results by kind of hold, and seconds per decision. Under 20 seconds **[Judgment]** is counted as too fast to have checked the evidence.
+
+Results will be added here once the test has been worked.
+
 ## Gaps against the clerk screen design (artifact 11)
 
-| Design element | In version 10? |
+| Design element | In version 11? |
 |---|---|
 | Plain reason tied to the documents | Yes: reason plus PO price, billed price and the gap, ordered, billed and received units; rule breaks in red, gaps the rule allows in grey |
 | Track record instead of a raw score | Yes: band and past record with counts; raw score kept only in the file and CSV |
@@ -237,4 +249,4 @@ From the project folder:
 .venv/Scripts/python.exe -m http.server 8000 --directory app
 ```
 
-Then open http://localhost:8000. The page must be served this way; opening `index.html` directly cannot load `queue.json`.
+Then open http://localhost:8000. For the 20-invoice clerk test, run `.venv/Scripts/python.exe notebooks/31_clerk_test_setup.py` once, open http://localhost:8000/?queue=test20, and score the downloaded CSV with `notebooks/32_clerk_test_score.py`. The page must be served this way; opening `index.html` directly cannot load `queue.json`.
