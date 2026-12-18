@@ -72,6 +72,8 @@ If condition 1 or 2 fails, the report waits. It would accuse honest suppliers.
 | 6 | The sealed batch is locked before any model is trained, and opened once, on Day 9 | Project team |
 | 7 | The report's share-based cutoff (5 bills and 20%) is fixed and tested first | Project team |
 
+**Condition 7 result (2026-12-17, training batch, practice only).** The share over all bills so far missed the targets on new data: 42 of 50 suppliers found and 50% of the overcharge paid before listing. All 8 it missed started overcharging partway through. A share over each supplier's last 20 bills, chosen by a rule written before the run (`notebooks/29_window_test.py`), found 48 of 50 with 24.1% paid before listing and 8 of 350 honest suppliers listed (6 of 64 large). It narrowly misses two targets, so the stop rule does not apply. **Fixed for the Day 9 sealed test: 5 or more suspicious bills, and 20% or more of the supplier's last 20 bills.**
+
 Condition 7 matters because on data we had already seen, that cutoff cut the early loss from 48% to 17% **[Practice data]**. That beats the 24% target set for the model. If it holds on new data, the stop rule in the scope statement applies and the report stands alone.
 
 ## Main risks of going ahead

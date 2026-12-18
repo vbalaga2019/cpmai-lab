@@ -1583,3 +1583,44 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **Tested with a late-evening decision:** the screen (11:04:37 PM EST) and `decided_at_local` (2026-12-17T23:04:37-05:00) match, and both point to the same moment as `decided_at_utc`.
 - **Still open for production:** the official time comes from the clerk's computer clock. A server should stamp it, so a wrong or changed PC clock cannot alter the audit trail.
 - **For a sponsor:** small details like time stamps decide whether an auditor trusts the log. Agree the official clock before go-live.
+
+**Track 3: the share-based report on new data** (December 17, 2026, practice only, `notebooks/28_share_report_test.py` on `data/day8_train/`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Overcharging suppliers found by the share-based report (of 50) | 40 | 42 | Close |
+| More or fewer than the Day 7 report (10 bills)? | More | Fewer: the Day 7 report found 47 | **The share rule was tuned on data with no partway starters** |
+| Overcharge paid before listing (target 24%) | 30% | 50% (Day 7 report: 39%) | **Worse than on Day 7's 17%, and worse than the simpler rule** |
+| Honest suppliers wrongly listed (of 350) | 5 | 3 (0.9%) | Close |
+| All targets met? | No | No | None |
+
+- **All 8 suppliers the share rule missed started overcharging partway through.** It found 25 of 25 that started at the beginning and 17 of 25 that started later.
+- **Why:** the share counts all of a supplier's bills so far, so months of honest billing before the overcharging dilute it below 20%.
+- **The fairness gain held:** no large honest supplier was wrongly listed (Day 7 report: 6 of 64). The 3 wrong listings were small suppliers.
+- **The stop rule does not apply,** so building the practice model goes ahead. Next: test a share over recent bills, fixed in writing before the sealed test.
+- **Dollars are not a business estimate here:** 50 of 400 suppliers overcharge, chosen for enough test cases, well above the 2% assumption.
+- **For a sponsor:** a rule tuned on data that lacked a pattern can fail as soon as the pattern appears. Test cutoffs on new data before relying on them.
+
+**Track 3: a share over recent bills** (December 17, 2026, practice only, `notebooks/29_window_test.py` on `data/day8_train/`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Which window does the rule choose? | 20 | Window 20 (last 20 bills) | None |
+| Suppliers found (of 50) | 46 | 48 | Close |
+| Meets the 24% paid-before-listing target? | Yes | No: 24.1%, missed by $170 | **A target is a line. 24.1% is a miss, even when it rounds to 24%** |
+| Does the fairness gain survive? | No | No: 6 of 64 large honest suppliers listed, as many as the Day 7 report | None |
+
+| Version | Found | Partway starters found | Paid before listing | Honest listed | Large honest listed |
+|---|---|---|---|---|---|
+| Day 7 report (10 bills) | 47 | 23 of 25 | 39% | 6 (1.7%) | 6 of 64 |
+| Share of all bills | 42 | 17 of 25 | 50% | 3 (0.9%) | 0 of 64 |
+| Window 10 | 39 | 15 of 25 | 53% | 1 (0.3%) | 0 of 64 |
+| **Window 20 (chosen)** | **48** | **23 of 25** | **24.1%** | **8 (2.3%)** | **6 of 64** |
+| Window 30 | 48 | 23 of 25 | 25.1% | 9 (2.6%) | 5 of 64 |
+
+- **A recent window fixes the partway problem:** partway starters found rose from 17 to 23 of 25, and the overcharge paid before listing halved.
+- **Speed and fairness pull against each other.** The windows that list fastest also list more large honest suppliers. No version here meets every target.
+- **The 2 suppliers still missed had only 5 overcharged bills each, both starting partway.** "Find all" may be an unrealistic target for a rule that needs 5 suspicious bills; that is a question for the Finance Controller, not something to tune away.
+- **Expect the sealed test to be a little worse.** Window 20 was picked as the best of three on this batch, so its result here flatters it.
+- **Window 20 is now fixed for the Day 9 sealed test,** as the selection rule said before the run. The stop rule does not apply, so the practice model is built next.
+- **For a sponsor:** when two goals conflict, the trade-off is a business decision. Show the table, not just the winner.
