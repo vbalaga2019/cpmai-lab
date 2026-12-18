@@ -44,7 +44,7 @@ The model runs **outside Oracle** and is **read-only**. It reads a nightly extra
 The full design is in [artifact 09](09-hitl-design-invoice-triage.md). In short:
 
 - **The model sorts, explains and suggests. A named person makes every decision that affects payment.**
-- **The clerk sees the evidence, not a bare score:** the PO price, billed price and the gap, ordered, billed and received units, and a risk band with its track record. The clerk review app (artifact 12) showed this is what makes a flag checkable in under a minute.
+- **The clerk sees the evidence, not a bare score:** the PO price, billed price and the gap, ordered, billed and received units, and a risk band with its track record. This is designed to make a flag checkable without leaving the screen. That is not yet proven: in the one trial so far, an untrained reviewer had this evidence and got 8 of 20 right (see [Training for AP staff](#training-for-ap-staff)).
 - **Every decision needs a reason code,** whether the clerk agrees with the model or not.
 - **Second approval:** releases over $10,000 and every duplicate flag go to the AP lead **[Judgment]**.
 - **Checks against rubber-stamping:**
