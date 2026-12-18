@@ -72,13 +72,35 @@ function currentDecision(invoiceId) {
   return null;
 }
 
+// ---------- Times: UTC is the official audit time; local time is kept beside it ----------
+// The clerk's time zone, for example "America/New_York"
+const TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+// Local time with its offset from UTC, for example 2026-12-17T22:39:17-05:00.
+// Unlike toISOString (always UTC), this matches the clock the clerk saw, and still pins the exact moment.
+function localIso(date) {
+  const pad = (n) => String(Math.abs(Math.trunc(n))).padStart(2, "0");
+  const offset = -date.getTimezoneOffset();                     // minutes ahead of UTC
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
+    `T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}` +
+    `${offset >= 0 ? "+" : "-"}${pad(offset / 60)}:${pad(offset % 60)}`;
+}
+
+// What the screen shows: local date and time with the zone name, for example 12/17/2026, 10:39:17 PM EST
+function showTime(iso) {
+  return new Date(iso).toLocaleString(undefined, { timeZoneName: "short" });
+}
+
 function record(invoice, decision, reasonCode) {
+  const now = new Date();
   log.push({
     invoice_id: invoice.invoice_id,
     decision: decision,                                         // "approve", "buyer", "reject" or "undo"
     reason_code: reasonCode || "",
     reason: reasonCode ? ACTIONS[decision].reasons[reasonCode] : "",
-    decided_at: new Date().toISOString(),                       // UTC time, for example 2026-12-17T14:03:22.104Z
+    decided_at: now.toISOString(),                              // official audit time, UTC: 2026-12-18T03:39:17.104Z
+    decided_at_local: localIso(now),                            // the clerk's clock when deciding: 2026-12-17T22:39:17-05:00
+    time_zone: TIME_ZONE,                                       // recorded at decision time, in case the clerk travels
     model: queue.model,
     threshold: queue.threshold,
   });
@@ -201,7 +223,7 @@ function drawDecision(td, row, invoice, pending) {
     // Already decided: show it, with an Undo
     td.append(el("div", ACTIONS[done.decision].label, `status-${done.decision}`),
       el("div", done.reason, "small"),
-      el("div", new Date(done.decided_at).toLocaleString(), "small"),
+      el("div", showTime(done.decided_at), "small"),
       button("Undo", "", () => decide(td, row, invoice, "undo")));
   } else if (pending) {
     // An action was chosen: the clerk must pick a reason before it is recorded
@@ -347,18 +369,21 @@ function csvValue(value) {
 function downloadCsv() {
   const byId = new Map(queue.invoices.map((inv) => [inv.invoice_id, inv]));
   const header = ["invoice_id", "invoice_number", "vendor_id", "vendor_name", "amount", "at_risk", "score",
-                  "decision", "reason_code", "reason", "decided_at", "model", "threshold"];
+                  "decision", "reason_code", "reason", "decided_at_utc", "decided_at_local", "time_zone",
+                  "model", "threshold"];
   const lines = [header.join(",")];
   for (const entry of log) {
     const inv = byId.get(entry.invoice_id) || {};
+    // Entries saved before local time was recorded get it worked out now, in this browser's zone
+    const local = entry.decided_at_local || localIso(new Date(entry.decided_at));
     lines.push([entry.invoice_id, inv.invoice_number, inv.vendor_id, inv.vendor_name, inv.amount, inv.at_risk,
-                inv.score, entry.decision, entry.reason_code, entry.reason, entry.decided_at, entry.model,
-                entry.threshold].map(csvValue).join(","));
+                inv.score, entry.decision, entry.reason_code, entry.reason, entry.decided_at, local,
+                entry.time_zone || TIME_ZONE, entry.model, entry.threshold].map(csvValue).join(","));
   }
   const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
-  link.download = `decisions-${new Date().toISOString().slice(0, 10)}.csv`;
+  link.download = `decisions-${localIso(new Date()).slice(0, 10)}.csv`;     // the clerk's date, not UTC's
   link.click();
   URL.revokeObjectURL(link.href);
 }
