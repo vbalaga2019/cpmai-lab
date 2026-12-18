@@ -71,6 +71,12 @@ table.evidence th { color: #57606a; font-weight: 500; }
 .mismatch { color: #cf222e; font-weight: 600; }
 .ok { color: #1a7f37; }
 
+/* Supplier grouping */
+.toggle { margin-left: 12px; font-size: 0.9rem; cursor: pointer; }
+tr.group td { background: #eaeef2; border-top: 2px solid #d0d7de; cursor: pointer; }
+tr.group .name { font-weight: 600; margin-right: 12px; }
+tr.group .arrow { display: inline-block; width: 1.2em; }
+
 tr.decided { background: #f6f8fa; color: #57606a; }
 .status-approve { color: #1a7f37; font-weight: 600; }
 .status-buyer   { color: #9a6700; font-weight: 600; }

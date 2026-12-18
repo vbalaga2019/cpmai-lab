@@ -1513,6 +1513,19 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **The model's reason can name the wrong problem.** 40 flagged invoices bill more units than the PO ordered, for example 43,000 against 21,500, which looks like a resent bill. The screen says "billed more than received" because the tree never uses the duplicate check.
 - **For a sponsor:** sorting by dollars at risk puts two-thirds of the money in the first 50 of 900 rows. A good sort can be worth more than a better model.
 
+**Clerk app: group by supplier** (December 17, 2026, `app/app.js`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How many of 100 suppliers appear in the grouped view? | 60 | All 100 (1 to 26 flagged invoices each, median 7) | **Every supplier has a hold. Grouping by supplier does not shrink the list; ranking the suppliers by money does** |
+| Is Falcon Group first by dollars at risk? | Yes | No, third ($98,000). Birch Trading is first ($118,000) | **The first page of a list is not the whole list. Falcon led the top 10 rows; Birch leads across all its invoices** |
+| Top supplier: mostly price or mostly quantity problems? | Mostly price | Half right: 22 of Birch's 26 invoices are price problems, but $68,000 of its $118,000 is goods not received | **Counting invoices and counting dollars can give opposite answers. Ask which one the decision needs** |
+
+- **The money sits with a few suppliers.** The top 10 of 100 suppliers hold 70% of the dollars at risk, the top 20 hold 86%.
+- **Suppliers have different problems.** Falcon Group and Granite Industrial are almost all price; Cedar Distribution and Juniper Solutions are almost all one large bill for goods not received (Juniper's bills twice the PO quantity, which looks like a resent bill). The header shows the split, so the clerk knows whether to call the supplier or the receiving dock.
+- **No bulk decisions, on purpose.** The clerk can raise all of a supplier's holds in one call, but still records each decision with its reason. Bulk clicks are how rubber-stamping starts.
+- **For a sponsor:** a supplier view turns 900 holds into a short call list. Most of the money sits with about 20 suppliers, which is also where the Track 3 supplier report should look first.
+
 ## Day 8
 
 - **Before any model, use only the approved settings.** Make the new practice batches with the Day 8 data settings approved on December 17, then lock the sealed batch before it is opened. Changing a setting needs a new approval and a recorded reason.

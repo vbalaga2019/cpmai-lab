@@ -1,6 +1,8 @@
 // AP review queue (practice app, synthetic data).
-// Loads queue.json, lists flagged invoices with the most money at risk first, shows the PO and receipt
-// figures, and records each decision, with a reason code, in this browser.
+// Loads queue.json, lists flagged invoices with the most money at risk first (or grouped by supplier),
+// shows the PO and receipt figures, and records each decision, with a reason code, in this browser.
+// Decisions are always made one invoice at a time, even in the grouped view: no bulk approve or reject,
+// because bulk clicks are how rubber-stamping starts.
 //
 // Decisions are kept as a log that is only ever added to: an Undo adds an "undo" row rather than
 // erasing the earlier decision. That keeps a full audit trail, as the human-in-the-loop design asks.
@@ -217,6 +219,88 @@ function decide(td, row, invoice, decision, reasonCode) {
   record(invoice, decision, reasonCode);
   drawDecision(td, row, invoice);
   drawSummary();
+  updateGroupHeaders();
+}
+
+// ---------- Flat list or grouped by supplier ----------
+// Each invoice row is built once and kept, so switching views never loses a half-made decision.
+const rowsById = new Map();
+const groupHeaders = [];               // [{header, invoices}] for the grouped view
+const openSuppliers = new Set();       // suppliers whose invoices are showing
+
+// A price hold or a quantity hold, from the figures on the row
+const overPrice = (inv) => inv.po_unit_price !== null && inv.invoice_unit_price > inv.po_unit_price;
+const shortNow = (inv) => inv.billed_to_date > inv.received_now;
+
+function drawFlat(body) {
+  queue.invoices.forEach((inv) => {
+    const row = rowsById.get(inv.invoice_id);
+    row.hidden = false;
+    body.appendChild(row);
+  });
+}
+
+function drawGrouped(body) {
+  // Collect each supplier's invoices; they stay in queue order (most at risk first) inside the group
+  const groups = new Map();
+  for (const inv of queue.invoices) {
+    if (!groups.has(inv.vendor_id)) groups.set(inv.vendor_id, []);
+    groups.get(inv.vendor_id).push(inv);
+  }
+  const total = (list) => list.reduce((sum, inv) => sum + (inv.at_risk || 0), 0);
+  // Suppliers with the most money at risk first; on a tie, by name so the order never changes
+  const ordered = [...groups.values()].sort((a, b) =>
+    total(b) - total(a) || (a[0].vendor_name || "").localeCompare(b[0].vendor_name || ""));
+
+  groupHeaders.length = 0;
+  for (const invoices of ordered) {
+    const vendorId = invoices[0].vendor_id;
+    const header = el("tr", null, "group");
+    const td = el("td");
+    td.colSpan = 8;
+    header.appendChild(td);
+    header.addEventListener("click", () => {
+      if (openSuppliers.has(vendorId)) openSuppliers.delete(vendorId); else openSuppliers.add(vendorId);
+      showGroup(header, invoices);
+    });
+    body.appendChild(header);
+    groupHeaders.push({ header, invoices });
+    for (const inv of invoices) body.appendChild(rowsById.get(inv.invoice_id));
+    showGroup(header, invoices);
+  }
+}
+
+// Open or close one supplier's invoices, and refresh its header line
+function showGroup(header, invoices) {
+  const open = openSuppliers.has(invoices[0].vendor_id);
+  for (const inv of invoices) rowsById.get(inv.invoice_id).hidden = !open;
+  drawGroupHeader(header, invoices, open);
+}
+
+function drawGroupHeader(header, invoices, open) {
+  const atRisk = invoices.reduce((sum, inv) => sum + (inv.at_risk || 0), 0);
+  const price = invoices.filter(overPrice).length;
+  const short = invoices.filter(shortNow).length;
+  const toDecide = invoices.filter((inv) => !currentDecision(inv.invoice_id)).length;
+  const td = header.firstChild;
+  td.replaceChildren(
+    el("span", open ? "▾" : "▸", "arrow"),
+    el("span", invoices[0].vendor_name || invoices[0].vendor_id, "name"),
+    el("span", `${money.format(atRisk)} at risk · ${invoices.length} flagged ` +
+      `(${price} over PO price, ${short} still short of receipts) · ${toDecide} to decide`),
+  );
+}
+
+function updateGroupHeaders() {
+  for (const { header, invoices } of groupHeaders) {
+    drawGroupHeader(header, invoices, openSuppliers.has(invoices[0].vendor_id));
+  }
+}
+
+function drawList() {
+  const body = document.querySelector("#queue tbody");
+  body.replaceChildren();
+  if (document.getElementById("group").checked) drawGrouped(body); else drawFlat(body);
 }
 
 function drawSummary() {
@@ -268,8 +352,10 @@ async function start() {
     document.getElementById("summary").textContent = "";
     return;
   }
-  const body = document.querySelector("#queue tbody");
-  queue.invoices.forEach((invoice, i) => body.appendChild(drawRow(invoice, i + 1)));
+  // Build every row once; the rank number is the invoice's place in the whole queue
+  queue.invoices.forEach((invoice, i) => rowsById.set(invoice.invoice_id, drawRow(invoice, i + 1)));
+  document.getElementById("group").addEventListener("change", drawList);
+  drawList();
   document.getElementById("queue").hidden = false;
   drawSummary();
 }
