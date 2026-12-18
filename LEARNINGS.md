@@ -1469,6 +1469,20 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **What carries over from ERP:** environments, segregation of duties, audit trail and backout plans. What is new: data versioning, drift monitoring and a model owner accountable after go-live.
 - **For a sponsor:** most of a model's cost and risk comes after go-live. When a vendor quotes only the build, ask what happens in month 13.
 
+**What a clerk needs on screen to trust a flag** (December 17, 2026, discussion only, no code)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Should the clerk see the model's suggestion before or after their own first look? | After for high value; before is fine for small invoices | Right, with one exception: when only the model flagged it (rules passed), there is nothing to judge alone, so show the reason but require the clerk to open the evidence before agreeing | **"Judge first" works only when the documents alone can show the problem. For model-only catches, require the clerk to check the evidence instead** |
+
+- **The goal is calibrated trust, not maximum trust.** Too little and the model saves nothing; too much and the review stops being a control.
+- **Show a plain reason tied to the documents,** with PO, receipt and invoice side by side and the mismatch highlighted, so it can be checked in under a minute.
+- **Show a track record, not a probability:** "of the last 100 High flags, 91 were real problems" means more to a clerk than "0.87".
+- **Show whether the rules also caught it.** "Rules passed, model flagged" is where the model adds value and deserves the closest look.
+- **Show what the model does not know** (new supplier, receipt not posted, model version), and make disagreeing one click with a reason code and no penalty.
+- **Recording the clerk's first judgment before the reveal measures independent agreement on every high-value hold,** not only in a monthly blind sample.
+- **For a sponsor:** accuracy is proven in testing; adoption is decided on the screen. Budget for screen design and clerk testing as part of the build.
+
 ## Day 8
 
 - **Before any model, use only the approved settings.** Make the new practice batches with the Day 8 data settings approved on December 17, then lock the sealed batch before it is opened. Changing a setting needs a new approval and a recorded reason.
