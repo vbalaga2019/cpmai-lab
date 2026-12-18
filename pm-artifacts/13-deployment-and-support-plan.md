@@ -12,7 +12,7 @@
 None now. If a model is approved later, the sponsor would be asked to approve five things before go-live:
 
 1. A deployment in stages: shadow, then pilot, then full use. Each stage needs its own go decision.
-2. Named people for the four roles in the RACI below.
+2. Named people, each with a back-up, for the four roles in the RACI below. The names shown there are fictional.
 3. The rollback rule: **the match rules are always one setting away**, and the AP process owner can switch back without waiting for a meeting.
 4. A training sign-off test that every clerk passes before working the live queue.
 5. **Operational acceptance by IT operations before the pilot.** IT does not take on support until the checklist in Operational readiness is complete.
@@ -78,6 +78,19 @@ The full design is in [artifact 09](09-hitl-design-invoice-triage.md). In short:
 | Impact check before each Oracle update or extract change | C | I | R | **A** |
 
 The last six rows were changed or added after the IT operations review.
+
+**Named owners [Practice data].** All names are fictional. They show what a complete plan looks like; real people must be named, and must accept the role, before the pilot.
+
+| Role | Owner (fictional) | Back-up (fictional) | Position |
+|---|---|---|---|
+| **Model owner** | Dana Reyes | Theo Lindqvist | Data scientist; the back-up comes from the third-line support contract |
+| **AP process owner** | Marcus Oyelaran | Helen Abara | AP Manager; the back-up is an AP lead |
+| **IT support** | Priya Nair | Tom Kessler | IT operations analysts, both trained on the rollback |
+| **Data owner** | Elena Fischer | Samuel Ortiz | Procurement data lead; the back-up is a master data analyst |
+
+- **No one holds two roles, as owner or back-up.** That keeps the segregation of duties below in place when someone is away.
+- **The back-up has the same authority as the owner during an absence,** including the AP process owner's right to order a rollback.
+- **Review the names** at each stage go decision, and whenever someone changes jobs.
 
 **Segregation of duties.** The model owner cannot approve payments. The AP process owner cannot edit the model. Someone other than the model owner confirms that each retrain passed its criteria, as artifact 10 requires.
 
@@ -266,7 +279,7 @@ Full results: [Clerk review app](12-clerk-review-app.md), version 11.
 
 ## Open questions for the sponsor
 
-1. Who are the model owner, AP process owner, IT support contact and data owner?
+1. Who are the real model owner, AP process owner, IT support contact and data owner, and their back-ups? The names in the RACI section are fictional.
 2. Are the stage lengths (4 weeks shadow, 6 weeks pilot) long enough to include a month-end and a quarter-end?
 3. If scoring fails before a payment run, does the run proceed on the rules? (Also open in artifact 09.)
 4. Should "dollars at risk" include price gaps within the 2% allowed? This is open with the Finance Controller since clerk app version 9, and it changes how the queue is sorted.
