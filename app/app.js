@@ -156,6 +156,14 @@ function drawRow(invoice, rank) {
   cell(row, money.format(invoice.amount), "num");
   cell(row, invoice.score.toFixed(3), "num");
 
+  // Model vs today's match rules: does the model add anything the free rules do not already catch?
+  const compare = cell(row, "", "compare");
+  compare.append(
+    el("div", invoice.agreement, `tag tag-${invoice.agreement.replace(" ", "-").toLowerCase()}`),
+    el("div", `Model: ${invoice.model_flag ? "flagged" : "passed"}`, "small"),
+    el("div", `Rules: ${invoice.rules.length ? invoice.rules.join(", ") : "passed"}`, "small"),
+  );
+
   const why = cell(row, "");
   if (invoice.duplicate) {
     // The duplicate rule's finding, kept apart from the model's reasons: the model never uses this check
@@ -263,7 +271,7 @@ function drawGrouped(body) {
     const vendorId = invoices[0].vendor_id;
     const header = el("tr", null, "group");
     const td = el("td");
-    td.colSpan = 8;
+    td.colSpan = 9;
     header.appendChild(td);
     header.addEventListener("click", () => {
       if (openSuppliers.has(vendorId)) openSuppliers.delete(vendorId); else openSuppliers.add(vendorId);
@@ -297,6 +305,8 @@ function drawGroupHeader(header, invoices, open) {
       `(${price} over PO price, ${short} still short of receipts) · ${toDecide} to decide`),
   );
   if (dups) td.append(el("span", ` · ${dups} possible duplicate${dups > 1 ? "s" : ""}`, "dup-label"));
+  const disagree = invoices.filter((inv) => inv.agreement !== "Both").length;
+  if (disagree) td.append(el("span", ` · ${disagree} where model and rules disagree`, "dup-label"));
 }
 
 function updateGroupHeaders() {
@@ -314,9 +324,11 @@ function drawList() {
 function drawSummary() {
   const decided = queue.invoices.filter((inv) => currentDecision(inv.invoice_id)).length;
   const atRisk = queue.invoices.reduce((sum, inv) => sum + (inv.at_risk || 0), 0);
+  const a = queue.agreement;
   document.getElementById("summary").textContent =
     `${queue.flagged.toLocaleString()} of ${queue.invoices_scored.toLocaleString()} invoices flagged by ` +
-    `${queue.model} at threshold ${queue.threshold}, ${money.format(atRisk)} at risk. ` +
+    `${queue.model} (threshold ${queue.threshold}) or today's match rules, ${money.format(atRisk)} at risk. ` +
+    `Both: ${a["Both"]}, model only: ${a["Model only"]}, rules only: ${a["Rules only"]}. ` +
     `Decided: ${decided.toLocaleString()}. Most money at risk first.`;
 }
 

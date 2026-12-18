@@ -1539,6 +1539,19 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **Spread across 35 suppliers, this is a process problem, not a few bad suppliers.** Resent bills and retyped numbers (INV-53942 against 53942) point to the invoice entry step: an exact-match duplicate check misses a number typed with a different prefix.
 - **For a sponsor:** a free fix at invoice entry, comparing invoice numbers by their digits, would stop over half of these before they reach the queue. No model needed.
 
+**Clerk app: model vs rules column** (December 17, 2026, `app/score_queue.py` and `app/app.js`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| On this batch: Both, Model only, Rules only? | 900, 0, 0 | 900, 0, 0 | None |
+| At threshold 0.95, how many Rules only rows? | 31 | 31 ($84,302 at risk, 17 still short of receipts today) | None |
+
+- **The queue must include what either one flags.** Showing only the model's flags would hide every invoice the rules catch and the model misses, so the column could never show a disagreement.
+- **The Day 7 flat line has a cliff just past the tested range.** From 0.10 to 0.90 the model makes the same calls as the rules. At 0.95 it drops the 31 quantity holds billed more than 56 days after the PO, and the rules alone catch them.
+- **The column turns a threshold change into something a clerk can see.** A threshold outside the approved range would show up as orange "Rules only" rows on the first morning, the kind of signal the MLOps stop rules need.
+- **The rules on screen come from `ap_match.py`, and the scoring job stops if its breakdown ever disagrees.** One source of truth for the benchmark, as on Day 5.
+- **For a sponsor:** put the free alternative next to the model on the same screen. If the model never disagrees with the rules, it is not adding anything.
+
 ## Day 8
 
 - **Before any model, use only the approved settings.** Make the new practice batches with the Day 8 data settings approved on December 17, then lock the sealed batch before it is opened. Changing a setting needs a new approval and a recorded reason.

@@ -1,7 +1,7 @@
 """
 Practice app: score the test invoices and write the clerk's review queue (synthetic data only).
 
-Uses the chosen model and threshold below, keeps only the invoices the model flags, and writes
+Uses the chosen model and threshold below and today's match rules, keeps the invoices either one flags, and writes
 app/queue.json for the browser page. Each flagged invoice gets up to 2 plain-English reasons, read
 from the checks the decision tree actually made on that invoice, plus the PO and receipt figures
 the clerk needs to check them. The queue is sorted by dollars at risk, most first.
@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "notebooks"))
 FEATURES = importlib.import_module("12_classifier").FEATURES     # the same facts the model was trained on
 DUPLICATE_WINDOW_DAYS = importlib.import_module("05_prepare").DUPLICATE_WINDOW_DAYS   # the pipeline's 60 days
+from ap_match import PRICE_TOLERANCE, match_rules     # today's match rules, written once for every script
 
 # ---------- Choices ----------
 MODEL_FILE = ROOT / "models" / "classifier_v0.1.joblib"   # the Day 5 decision tree
@@ -144,6 +145,21 @@ def duplicate_checks(df):
     return found
 
 
+def rule_hits(df):
+    """Which of today's match rules each invoice breaks, in plain English (empty list = passes all).
+    Built from the same tests as ap_match.match_rules, and checked against it so the two never drift apart."""
+    tests = {
+        f"Price over {PRICE_TOLERANCE:.0%}": df["price_variance_pct"] > PRICE_TOLERANCE * 100,
+        "Billed more than received": df["quantity_variance"] > 0,
+        "Possible duplicate": df["possible_duplicate"] == 1,
+        "No PO": df["price_variance_pct"].isna(),
+    }
+    hits = [[name for name, broke in tests.items() if broke.loc[i]] for i in df.index]
+    if [bool(h) for h in hits] != match_rules(df).tolist():
+        raise SystemExit("STOP: the rule breakdown here no longer matches ap_match.py. Update rule_hits.")
+    return hits
+
+
 def number(value, places=2):
     """A plain number for the JSON file, or None when the value is blank (for example, no PO)."""
     return None if pd.isna(value) else round(float(value), places)
@@ -154,10 +170,15 @@ def main():
     df = add_evidence(pd.read_csv(BATCH / "prepared.csv"))
     df = df.merge(pd.read_csv(ROOT / "data" / "vendors.csv")[["vendor_id", "vendor_name"]], on="vendor_id", how="left")
 
-    # ---------- 2. Score every invoice, keep those at or above the threshold ----------
+    # ---------- 2. Score every invoice with the model AND today's rules; keep those either one flags ----------
+    # Keeping only the model's flags would hide any invoice the rules catch and the model misses
     model = joblib.load(MODEL_FILE)
     df["score"] = model.predict_proba(df[FEATURES])[:, list(model.classes_).index(1)]
-    flagged = df[df["score"] >= THRESHOLD].copy()
+    df["model_flag"] = df["score"] >= THRESHOLD
+    df["rules"] = rule_hits(df)
+    df["agreement"] = [("Both" if m else "Rules only") if r else ("Model only" if m else "Neither")
+                       for m, r in zip(df["model_flag"], df["rules"])]
+    flagged = df[df["agreement"] != "Neither"].copy()
     flagged["reasons"] = reasons(model, flagged[FEATURES])
     duplicates = duplicate_checks(df)              # looks across ALL invoices, flagged or not, for the earlier bill
     flagged["duplicate"] = flagged["invoice_id"].map(duplicates)
@@ -173,11 +194,13 @@ def main():
         "batch": "data/new_batch (development batch, synthetic)",
         "invoices_scored": len(df),
         "flagged": len(flagged),
+        "agreement": {k: int((flagged["agreement"] == k).sum()) for k in ["Both", "Model only", "Rules only"]},
         "invoices": [
             {"invoice_id": r.invoice_id, "invoice_number": str(r.invoice_number), "po_number": r.po_number,
              "invoice_date": r.invoice_date, "vendor_id": r.vendor_id, "vendor_name": r.vendor_name,
              "amount": round(float(r.invoice_amount), 2), "at_risk": number(r.at_risk),
-             "score": round(float(r.score), 3), "reasons": r.reasons,
+             "score": round(float(r.score), 3), "model_flag": bool(r.model_flag), "reasons": r.reasons,
+             "rules": r.rules, "agreement": r.agreement,
              "duplicate": r.duplicate if isinstance(r.duplicate, str) else None,   # the rule's finding, or none
              # Evidence for the clerk: PO, receipts and this bill
              "po_unit_price": number(r.po_unit_price), "invoice_unit_price": number(r.invoice_unit_price),
@@ -188,7 +211,8 @@ def main():
         ],
     }
     OUT.write_text(json.dumps(queue, indent=1), encoding="utf-8")   # no run time stamped, so reruns are identical
-    print(f"Wrote {OUT.relative_to(ROOT)}: {len(flagged):,} of {len(df):,} invoices flagged at threshold {THRESHOLD}")
+    print(f"Wrote {OUT.relative_to(ROOT)}: {len(flagged):,} of {len(df):,} invoices flagged by the model "
+          f"(threshold {THRESHOLD}) or the rules")
 
 
 if __name__ == "__main__":

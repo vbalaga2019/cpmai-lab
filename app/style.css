@@ -71,6 +71,12 @@ table.evidence th { color: #57606a; font-weight: 500; }
 .mismatch { color: #cf222e; font-weight: 600; }
 .ok { color: #1a7f37; }
 
+/* Model vs rules tag: grey when they agree, orange when only one of them flags the invoice */
+td.compare { min-width: 150px; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; }
+.tag-both { background: #eaeef2; color: #57606a; }
+.tag-model-only, .tag-rules-only { background: #fff1e5; color: #bc4c00; }
+
 /* Duplicate rule finding, shown apart from the model's reasons */
 .dup { background: #fff1e5; border-left: 3px solid #bc4c00; padding: 4px 8px; margin-bottom: 6px; }
 .dup-label { color: #bc4c00; font-weight: 600; }
