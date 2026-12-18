@@ -1,0 +1,401 @@
+vendor_id,vendor_name,vendor_size,category
+V001,Birch Partners South (Fictional),Large,Office Supplies
+V002,Ember Distribution South (Fictional),Small,Office Supplies
+V003,Birch Group South (Fictional),Small,IT
+V004,Delta Distribution South (Fictional),Large,Packaging
+V005,Cedar Industrial North (Fictional),Small,Office Supplies
+V006,Granite Industrial West (Fictional),Small,Packaging
+V007,Birch Company North (Fictional),Medium,IT
+V008,Ember Partners West (Fictional),Small,MRO
+V009,Granite Products South (Fictional),Medium,MRO
+V010,Alder Supply South (Fictional),Large,IT
+V011,Falcon Group North (Fictional),Medium,MRO
+V012,Ember Works North (Fictional),Small,Raw Materials
+V013,Delta Distribution North (Fictional),Small,MRO
+V014,Harbor Products South (Fictional),Medium,IT
+V015,Granite Supply East (Fictional),Medium,IT
+V016,Falcon Products East (Fictional),Large,Packaging
+V017,Ember Industrial South (Fictional),Small,MRO
+V018,Alder Company West (Fictional),Medium,Raw Materials
+V019,Harbor Solutions East (Fictional),Small,MRO
+V020,Alder Industrial East (Fictional),Small,MRO
+V021,Alder Distribution North (Fictional),Medium,Raw Materials
+V022,Cedar Group West (Fictional),Large,Office Supplies
+V023,Birch Industrial North (Fictional),Small,Office Supplies
+V024,Birch Group West (Fictional),Small,MRO
+V025,Cedar Distribution West (Fictional),Small,Packaging
+V026,Falcon Supply East (Fictional),Small,Office Supplies
+V027,Granite Works South (Fictional),Large,Packaging
+V028,Delta Group West (Fictional),Large,Office Supplies
+V029,Delta Supply West (Fictional),Small,Raw Materials
+V030,Juniper Company West (Fictional),Small,Office Supplies
+V031,Delta Industrial West (Fictional),Small,IT
+V032,Birch Products West (Fictional),Medium,MRO
+V033,Granite Supply West (Fictional),Large,Packaging
+V034,Harbor Supply West (Fictional),Medium,MRO
+V035,Delta Trading West (Fictional),Medium,MRO
+V036,Harbor Partners West (Fictional),Medium,Office Supplies
+V037,Granite Works North (Fictional),Large,IT
+V038,Juniper Industrial South (Fictional),Small,Raw Materials
+V039,Harbor Partners East (Fictional),Medium,Office Supplies
+V040,Ember Company North (Fictional),Small,Office Supplies
+V041,Falcon Group South (Fictional),Large,Office Supplies
+V042,Iris Company North (Fictional),Medium,Packaging
+V043,Alder Solutions North (Fictional),Large,Raw Materials
+V044,Falcon Works East (Fictional),Small,MRO
+V045,Ember Group South (Fictional),Small,Packaging
+V046,Birch Supply East (Fictional),Small,Office Supplies
+V047,Falcon Company West (Fictional),Small,IT
+V048,Juniper Trading East (Fictional),Small,Packaging
+V049,Birch Supply North (Fictional),Large,MRO
+V050,Ember Distribution East (Fictional),Medium,Office Supplies
+V051,Harbor Works East (Fictional),Small,MRO
+V052,Granite Group North (Fictional),Medium,Office Supplies
+V053,Iris Group West (Fictional),Medium,MRO
+V054,Delta Company North (Fictional),Small,Raw Materials
+V055,Granite Works West (Fictional),Large,IT
+V056,Juniper Partners South (Fictional),Medium,IT
+V057,Alder Trading North (Fictional),Medium,MRO
+V058,Iris Supply South (Fictional),Medium,MRO
+V059,Alder Works West (Fictional),Small,MRO
+V060,Harbor Group North (Fictional),Small,Packaging
+V061,Ember Industrial East (Fictional),Small,Office Supplies
+V062,Birch Products North (Fictional),Medium,IT
+V063,Cedar Works West (Fictional),Medium,MRO
+V064,Juniper Distribution West (Fictional),Small,Raw Materials
+V065,Birch Trading West (Fictional),Small,Raw Materials
+V066,Granite Distribution East (Fictional),Medium,IT
+V067,Juniper Products West (Fictional),Small,Office Supplies
+V068,Iris Partners East (Fictional),Medium,MRO
+V069,Juniper Solutions West (Fictional),Small,Raw Materials
+V070,Birch Trading North (Fictional),Small,MRO
+V071,Granite Company West (Fictional),Large,MRO
+V072,Iris Partners North (Fictional),Small,Packaging
+V073,Alder Products North (Fictional),Large,Office Supplies
+V074,Juniper Trading North (Fictional),Medium,MRO
+V075,Cedar Works South (Fictional),Medium,Packaging
+V076,Harbor Industrial West (Fictional),Large,Packaging
+V077,Harbor Supply North (Fictional),Small,MRO
+V078,Alder Distribution South (Fictional),Small,IT
+V079,Ember Products East (Fictional),Medium,Office Supplies
+V080,Birch Company West (Fictional),Small,MRO
+V081,Ember Partners South (Fictional),Medium,MRO
+V082,Harbor Company South (Fictional),Small,Office Supplies
+V083,Cedar Distribution East (Fictional),Medium,Raw Materials
+V084,Birch Supply South (Fictional),Large,Raw Materials
+V085,Harbor Group South (Fictional),Small,Packaging
+V086,Granite Trading North (Fictional),Large,Office Supplies
+V087,Falcon Trading South (Fictional),Large,Office Supplies
+V088,Delta Works North (Fictional),Medium,Office Supplies
+V089,Iris Distribution West (Fictional),Large,Raw Materials
+V090,Alder Group South (Fictional),Large,Packaging
+V091,Delta Trading North (Fictional),Medium,MRO
+V092,Falcon Distribution West (Fictional),Medium,Raw Materials
+V093,Iris Supply East (Fictional),Large,Packaging
+V094,Falcon Works South (Fictional),Medium,IT
+V095,Juniper Supply North (Fictional),Large,Raw Materials
+V096,Juniper Products East (Fictional),Small,Raw Materials
+V097,Alder Industrial West (Fictional),Small,IT
+V098,Granite Works East (Fictional),Small,MRO
+V099,Birch Solutions West (Fictional),Small,Raw Materials
+V100,Falcon Trading East (Fictional),Large,IT
+V101,Ember Trading East (Fictional),Small,Office Supplies
+V102,Ember Supply South (Fictional),Small,Packaging
+V103,Alder Partners West (Fictional),Medium,MRO
+V104,Ember Supply East (Fictional),Large,MRO
+V105,Cedar Supply West (Fictional),Small,Packaging
+V106,Falcon Partners South (Fictional),Small,IT
+V107,Falcon Distribution South (Fictional),Small,Raw Materials
+V108,Juniper Group West (Fictional),Large,IT
+V109,Delta Products East (Fictional),Small,Office Supplies
+V110,Alder Trading West (Fictional),Medium,IT
+V111,Juniper Supply East (Fictional),Medium,Office Supplies
+V112,Ember Products South (Fictional),Small,Packaging
+V113,Delta Trading East (Fictional),Small,MRO
+V114,Alder Products West (Fictional),Large,Packaging
+V115,Iris Trading South (Fictional),Small,Packaging
+V116,Birch Distribution North (Fictional),Medium,Office Supplies
+V117,Ember Partners East (Fictional),Small,Packaging
+V118,Delta Partners North (Fictional),Small,Raw Materials
+V119,Delta Supply South (Fictional),Medium,MRO
+V120,Harbor Company North (Fictional),Small,Packaging
+V121,Harbor Solutions South (Fictional),Small,MRO
+V122,Cedar Partners West (Fictional),Small,MRO
+V123,Juniper Group South (Fictional),Large,Raw Materials
+V124,Ember Products North (Fictional),Small,Raw Materials
+V125,Cedar Group South (Fictional),Small,IT
+V126,Birch Products South (Fictional),Large,MRO
+V127,Alder Company East (Fictional),Small,MRO
+V128,Delta Partners South (Fictional),Large,MRO
+V129,Granite Partners South (Fictional),Large,Raw Materials
+V130,Juniper Solutions East (Fictional),Medium,MRO
+V131,Juniper Works West (Fictional),Small,Office Supplies
+V132,Cedar Products North (Fictional),Medium,Packaging
+V133,Birch Works South (Fictional),Large,Raw Materials
+V134,Juniper Works East (Fictional),Small,Raw Materials
+V135,Juniper Solutions North (Fictional),Small,Packaging
+V136,Falcon Partners North (Fictional),Small,Office Supplies
+V137,Iris Group East (Fictional),Small,Packaging
+V138,Alder Works East (Fictional),Small,MRO
+V139,Delta Works East (Fictional),Large,IT
+V140,Birch Industrial East (Fictional),Small,Raw Materials
+V141,Iris Partners West (Fictional),Small,MRO
+V142,Granite Solutions North (Fictional),Small,MRO
+V143,Delta Works South (Fictional),Small,Packaging
+V144,Falcon Solutions East (Fictional),Small,Office Supplies
+V145,Ember Works East (Fictional),Small,Packaging
+V146,Cedar Industrial West (Fictional),Large,IT
+V147,Delta Partners West (Fictional),Medium,MRO
+V148,Falcon Distribution East (Fictional),Small,Packaging
+V149,Cedar Company West (Fictional),Large,Office Supplies
+V150,Cedar Supply North (Fictional),Small,Raw Materials
+V151,Harbor Products West (Fictional),Small,IT
+V152,Birch Group East (Fictional),Small,Raw Materials
+V153,Birch Partners West (Fictional),Small,MRO
+V154,Juniper Supply West (Fictional),Small,Raw Materials
+V155,Alder Partners South (Fictional),Large,Office Supplies
+V156,Alder Company South (Fictional),Large,MRO
+V157,Harbor Trading South (Fictional),Small,MRO
+V158,Harbor Group East (Fictional),Small,IT
+V159,Cedar Solutions East (Fictional),Large,IT
+V160,Juniper Supply South (Fictional),Medium,IT
+V161,Cedar Trading South (Fictional),Medium,IT
+V162,Harbor Distribution North (Fictional),Small,Raw Materials
+V163,Granite Industrial North (Fictional),Medium,IT
+V164,Falcon Products South (Fictional),Small,Raw Materials
+V165,Iris Company East (Fictional),Small,Packaging
+V166,Delta Solutions West (Fictional),Small,MRO
+V167,Cedar Trading East (Fictional),Medium,Packaging
+V168,Iris Products South (Fictional),Small,Packaging
+V169,Falcon Supply North (Fictional),Small,Raw Materials
+V170,Birch Company East (Fictional),Small,Packaging
+V171,Falcon Products North (Fictional),Medium,IT
+V172,Juniper Industrial East (Fictional),Medium,Office Supplies
+V173,Birch Solutions South (Fictional),Small,MRO
+V174,Granite Supply North (Fictional),Small,IT
+V175,Birch Works North (Fictional),Small,IT
+V176,Granite Group East (Fictional),Medium,Office Supplies
+V177,Ember Works South (Fictional),Medium,Packaging
+V178,Delta Supply East (Fictional),Medium,Raw Materials
+V179,Harbor Supply East (Fictional),Small,IT
+V180,Falcon Supply South (Fictional),Small,Office Supplies
+V181,Alder Supply East (Fictional),Small,MRO
+V182,Harbor Trading North (Fictional),Small,IT
+V183,Alder Solutions West (Fictional),Medium,Raw Materials
+V184,Delta Group South (Fictional),Small,Packaging
+V185,Falcon Supply West (Fictional),Small,MRO
+V186,Iris Products North (Fictional),Large,Raw Materials
+V187,Falcon Solutions West (Fictional),Small,Office Supplies
+V188,Cedar Solutions North (Fictional),Medium,MRO
+V189,Granite Products East (Fictional),Medium,IT
+V190,Cedar Group North (Fictional),Small,Office Supplies
+V191,Harbor Supply South (Fictional),Small,Raw Materials
+V192,Cedar Works North (Fictional),Small,Packaging
+V193,Ember Company South (Fictional),Medium,Packaging
+V194,Cedar Trading West (Fictional),Large,Office Supplies
+V195,Iris Supply North (Fictional),Large,Raw Materials
+V196,Alder Works North (Fictional),Small,Office Supplies
+V197,Birch Supply West (Fictional),Medium,Raw Materials
+V198,Falcon Industrial North (Fictional),Small,IT
+V199,Ember Distribution North (Fictional),Large,Raw Materials
+V200,Alder Supply West (Fictional),Large,Raw Materials
+V201,Delta Industrial North (Fictional),Small,IT
+V202,Harbor Works West (Fictional),Small,Office Supplies
+V203,Juniper Group East (Fictional),Small,Office Supplies
+V204,Cedar Products South (Fictional),Small,IT
+V205,Iris Company West (Fictional),Small,IT
+V206,Falcon Distribution North (Fictional),Small,MRO
+V207,Alder Distribution West (Fictional),Large,IT
+V208,Falcon Group East (Fictional),Medium,Packaging
+V209,Harbor Solutions West (Fictional),Small,Office Supplies
+V210,Harbor Products East (Fictional),Medium,IT
+V211,Alder Industrial South (Fictional),Small,Packaging
+V212,Iris Works South (Fictional),Small,MRO
+V213,Cedar Partners North (Fictional),Large,IT
+V214,Granite Products West (Fictional),Small,MRO
+V215,Cedar Solutions South (Fictional),Medium,IT
+V216,Iris Solutions East (Fictional),Medium,Packaging
+V217,Falcon Company North (Fictional),Small,Packaging
+V218,Iris Works West (Fictional),Small,Packaging
+V219,Delta Products South (Fictional),Small,IT
+V220,Alder Group North (Fictional),Large,MRO
+V221,Cedar Products West (Fictional),Large,Packaging
+V222,Falcon Industrial West (Fictional),Small,Packaging
+V223,Ember Industrial North (Fictional),Large,Packaging
+V224,Ember Company West (Fictional),Medium,Packaging
+V225,Alder Products South (Fictional),Large,Raw Materials
+V226,Ember Trading South (Fictional),Large,Raw Materials
+V227,Cedar Supply East (Fictional),Large,MRO
+V228,Iris Industrial East (Fictional),Medium,Office Supplies
+V229,Delta Industrial South (Fictional),Large,Office Supplies
+V230,Delta Company South (Fictional),Large,Raw Materials
+V231,Juniper Solutions South (Fictional),Small,Raw Materials
+V232,Iris Industrial North (Fictional),Small,IT
+V233,Falcon Solutions South (Fictional),Small,Raw Materials
+V234,Juniper Partners North (Fictional),Large,IT
+V235,Harbor Group West (Fictional),Small,Raw Materials
+V236,Harbor Works South (Fictional),Small,MRO
+V237,Juniper Works North (Fictional),Small,Office Supplies
+V238,Birch Distribution East (Fictional),Small,MRO
+V239,Delta Distribution West (Fictional),Small,Office Supplies
+V240,Juniper Products North (Fictional),Medium,Office Supplies
+V241,Alder Partners East (Fictional),Medium,Packaging
+V242,Alder Trading East (Fictional),Small,Raw Materials
+V243,Juniper Distribution North (Fictional),Small,IT
+V244,Granite Distribution South (Fictional),Medium,IT
+V245,Ember Trading West (Fictional),Medium,Packaging
+V246,Birch Works West (Fictional),Medium,MRO
+V247,Ember Company East (Fictional),Medium,IT
+V248,Harbor Industrial North (Fictional),Small,Office Supplies
+V249,Granite Company North (Fictional),Small,Raw Materials
+V250,Granite Partners North (Fictional),Large,Raw Materials
+V251,Juniper Partners West (Fictional),Small,Office Supplies
+V252,Iris Industrial South (Fictional),Medium,Office Supplies
+V253,Harbor Solutions North (Fictional),Medium,Packaging
+V254,Iris Group South (Fictional),Small,MRO
+V255,Juniper Trading South (Fictional),Large,Raw Materials
+V256,Ember Group West (Fictional),Small,Packaging
+V257,Falcon Industrial East (Fictional),Small,IT
+V258,Harbor Distribution East (Fictional),Large,Raw Materials
+V259,Harbor Works North (Fictional),Small,IT
+V260,Ember Industrial West (Fictional),Medium,Office Supplies
+V261,Falcon Group West (Fictional),Medium,MRO
+V262,Granite Products North (Fictional),Medium,Office Supplies
+V263,Birch Solutions North (Fictional),Medium,Raw Materials
+V264,Alder Company North (Fictional),Medium,Raw Materials
+V265,Ember Products West (Fictional),Large,Packaging
+V266,Juniper Industrial West (Fictional),Small,Packaging
+V267,Delta Solutions South (Fictional),Small,Raw Materials
+V268,Granite Industrial East (Fictional),Large,MRO
+V269,Granite Group South (Fictional),Large,Packaging
+V270,Juniper Distribution East (Fictional),Medium,MRO
+V271,Iris Trading West (Fictional),Medium,Packaging
+V272,Juniper Company East (Fictional),Medium,MRO
+V273,Alder Products East (Fictional),Large,Office Supplies
+V274,Falcon Partners West (Fictional),Medium,MRO
+V275,Juniper Company North (Fictional),Medium,Office Supplies
+V276,Alder Works South (Fictional),Large,Office Supplies
+V277,Ember Supply North (Fictional),Small,IT
+V278,Harbor Distribution West (Fictional),Large,MRO
+V279,Harbor Partners South (Fictional),Small,MRO
+V280,Birch Industrial South (Fictional),Medium,MRO
+V281,Birch Distribution South (Fictional),Small,IT
+V282,Iris Partners South (Fictional),Medium,Office Supplies
+V283,Harbor Trading East (Fictional),Small,Packaging
+V284,Falcon Partners East (Fictional),Large,IT
+V285,Iris Supply West (Fictional),Medium,IT
+V286,Delta Company West (Fictional),Large,IT
+V287,Delta Trading South (Fictional),Small,Raw Materials
+V288,Delta Solutions East (Fictional),Small,IT
+V289,Delta Industrial East (Fictional),Medium,Packaging
+V290,Harbor Industrial South (Fictional),Medium,IT
+V291,Granite Distribution West (Fictional),Small,MRO
+V292,Juniper Products South (Fictional),Large,Packaging
+V293,Delta Group North (Fictional),Small,MRO
+V294,Granite Trading South (Fictional),Small,MRO
+V295,Cedar Company East (Fictional),Small,MRO
+V296,Ember Works West (Fictional),Medium,IT
+V297,Alder Partners North (Fictional),Medium,Office Supplies
+V298,Iris Industrial West (Fictional),Large,MRO
+V299,Iris Company South (Fictional),Small,Office Supplies
+V300,Cedar Partners South (Fictional),Large,Office Supplies
+V301,Alder Solutions East (Fictional),Small,Office Supplies
+V302,Delta Works West (Fictional),Small,Raw Materials
+V303,Ember Solutions East (Fictional),Small,Raw Materials
+V304,Iris Distribution East (Fictional),Medium,Packaging
+V305,Granite Company South (Fictional),Small,Raw Materials
+V306,Birch Trading South (Fictional),Small,Packaging
+V307,Ember Trading North (Fictional),Small,Office Supplies
+V308,Falcon Works West (Fictional),Small,Raw Materials
+V309,Birch Solutions East (Fictional),Large,Office Supplies
+V310,Ember Distribution West (Fictional),Small,IT
+V311,Birch Industrial West (Fictional),Medium,Raw Materials
+V312,Harbor Company East (Fictional),Medium,Office Supplies
+V313,Granite Trading West (Fictional),Small,IT
+V314,Harbor Partners North (Fictional),Medium,IT
+V315,Ember Supply West (Fictional),Small,Office Supplies
+V316,Juniper Group North (Fictional),Large,MRO
+V317,Alder Solutions South (Fictional),Medium,Raw Materials
+V318,Alder Industrial North (Fictional),Small,Packaging
+V319,Iris Products East (Fictional),Small,MRO
+V320,Delta Distribution East (Fictional),Small,Office Supplies
+V321,Delta Solutions North (Fictional),Small,Office Supplies
+V322,Ember Solutions North (Fictional),Small,IT
+V323,Cedar Distribution North (Fictional),Small,Raw Materials
+V324,Juniper Industrial North (Fictional),Medium,Raw Materials
+V325,Granite Solutions South (Fictional),Medium,Office Supplies
+V326,Falcon Trading West (Fictional),Small,Packaging
+V327,Delta Company East (Fictional),Small,IT
+V328,Granite Supply South (Fictional),Large,Raw Materials
+V329,Iris Trading North (Fictional),Medium,Packaging
+V330,Juniper Partners East (Fictional),Medium,Office Supplies
+V331,Harbor Company West (Fictional),Small,Office Supplies
+V332,Iris Trading East (Fictional),Large,Packaging
+V333,Iris Works East (Fictional),Medium,MRO
+V334,Iris Solutions West (Fictional),Small,Office Supplies
+V335,Iris Solutions South (Fictional),Medium,MRO
+V336,Granite Trading East (Fictional),Medium,Packaging
+V337,Cedar Partners East (Fictional),Small,IT
+V338,Cedar Supply South (Fictional),Medium,Raw Materials
+V339,Cedar Works East (Fictional),Small,Raw Materials
+V340,Delta Supply North (Fictional),Small,Packaging
+V341,Harbor Distribution South (Fictional),Small,IT
+V342,Juniper Works South (Fictional),Large,Packaging
+V343,Harbor Trading West (Fictional),Medium,MRO
+V344,Cedar Industrial South (Fictional),Large,Raw Materials
+V345,Cedar Industrial East (Fictional),Small,MRO
+V346,Ember Solutions South (Fictional),Small,Packaging
+V347,Granite Partners West (Fictional),Small,IT
+V348,Birch Partners North (Fictional),Large,IT
+V349,Iris Group North (Fictional),Large,Raw Materials
+V350,Birch Company South (Fictional),Small,Office Supplies
+V351,Cedar Company South (Fictional),Small,MRO
+V352,Falcon Solutions North (Fictional),Small,Packaging
+V353,Granite Solutions West (Fictional),Large,Packaging
+V354,Birch Partners East (Fictional),Small,Packaging
+V355,Alder Distribution East (Fictional),Small,Packaging
+V356,Ember Partners North (Fictional),Small,IT
+V357,Ember Group East (Fictional),Medium,Raw Materials
+V358,Falcon Works North (Fictional),Small,Packaging
+V359,Iris Distribution South (Fictional),Small,Raw Materials
+V360,Birch Group North (Fictional),Medium,IT
+V361,Falcon Company South (Fictional),Small,MRO
+V362,Birch Distribution West (Fictional),Medium,MRO
+V363,Ember Solutions West (Fictional),Large,MRO
+V364,Cedar Company North (Fictional),Medium,Office Supplies
+V365,Cedar Trading North (Fictional),Small,IT
+V366,Cedar Group East (Fictional),Small,IT
+V367,Cedar Solutions West (Fictional),Large,Raw Materials
+V368,Juniper Trading West (Fictional),Small,Office Supplies
+V369,Alder Group East (Fictional),Large,IT
+V370,Delta Partners East (Fictional),Small,Raw Materials
+V371,Granite Company East (Fictional),Small,Office Supplies
+V372,Alder Group West (Fictional),Small,Office Supplies
+V373,Iris Distribution North (Fictional),Small,MRO
+V374,Iris Works North (Fictional),Large,Raw Materials
+V375,Juniper Company South (Fictional),Small,Office Supplies
+V376,Falcon Trading North (Fictional),Large,MRO
+V377,Delta Products North (Fictional),Medium,Packaging
+V378,Harbor Industrial East (Fictional),Large,Packaging
+V379,Granite Group West (Fictional),Large,IT
+V380,Ember Group North (Fictional),Small,Office Supplies
+V381,Granite Industrial South (Fictional),Medium,Raw Materials
+V382,Iris Solutions North (Fictional),Medium,Raw Materials
+V383,Falcon Company East (Fictional),Small,IT
+V384,Juniper Distribution South (Fictional),Small,Office Supplies
+V385,Delta Group East (Fictional),Small,Office Supplies
+V386,Alder Supply North (Fictional),Small,Packaging
+V387,Alder Trading South (Fictional),Small,IT
+V388,Falcon Products West (Fictional),Large,Office Supplies
+V389,Harbor Products North (Fictional),Medium,Office Supplies
+V390,Cedar Distribution South (Fictional),Small,Office Supplies
+V391,Falcon Industrial South (Fictional),Small,Office Supplies
+V392,Birch Works East (Fictional),Small,MRO
+V393,Birch Trading East (Fictional),Large,Raw Materials
+V394,Cedar Products East (Fictional),Small,IT
+V395,Granite Partners East (Fictional),Small,Packaging
+V396,Granite Distribution North (Fictional),Medium,MRO
+V397,Iris Products West (Fictional),Small,Raw Materials
+V398,Granite Solutions East (Fictional),Medium,IT
+V399,Birch Products East (Fictional),Small,IT
+V400,Delta Products West (Fictional),Small,MRO

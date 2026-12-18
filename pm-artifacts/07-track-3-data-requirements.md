@@ -98,6 +98,13 @@ The lab needs new synthetic batches. These settings must be **fixed before any m
 | Honest suppliers | Normal small price differences | Same |
 | Underlying invoices | Same batch reused | New ones for each batch |
 
+**Added on 2026-12-17, before any batch was made (approved by the sponsor, practice role):**
+
+| Setting | Today | Day 8 | Reason |
+|---|---|---|---|
+| Invoices per batch | 5,000 | 20,000, with every other count scaled by 4 so all rates stay the same | At 5,000, only 35 of 100 suppliers had 30 or more bills that could be overcharged, so 50 overcharging suppliers at 5 to 30 bills each did not fit, and overcharged bills would have been about 18% of all invoices |
+| Suppliers per batch | 100 | 400 | Keeps about 50 bills per supplier, the volume the report's 20% cutoff was tuned on. With 100 suppliers, each would send about 200 bills, and the test would no longer be a fair repeat of the Day 7 result |
+
 **Why vary the number of bills?** Today every overcharging supplier has twice the number the report needs. With 5 to 30, some suppliers will fall below the cutoff, so the report will probably miss some. That is a fairer test of both.
 
 ## Known limits

@@ -44,8 +44,11 @@ def disguise(number, rng):
     return number[:-1] + str((last + rng.integers(1, 10)) % 10)
 
 
-def add_problems(df, rng):
-    """Change or copy clean invoices. Each invoice gets at most one problem."""
+def add_problems(df, rng, each=EACH, steady=True):
+    """Change or copy clean invoices. Each invoice gets at most one problem.
+    each: invoices of each problem type. steady=False skips D, for a batch that adds its own
+    overcharging suppliers first (27_day8_batches.py). The defaults give exactly the Day 7 batch."""
+    EACH = each                   # the rest of this function reads EACH
     df = df.copy()
     df["overpaid"] = 0.0          # dollars lost if the invoice is simply paid
     df["detail"] = ""
@@ -56,14 +59,15 @@ def add_problems(df, rng):
         return rng.choice(free.index, count, replace=False)
 
     # D first, because it needs suppliers with enough invoices. Price of $5 or more, so cents do not distort the rate
-    per_supplier = EACH // STEADY_SUPPLIERS
-    able = df[(df["true_cause"] == "clean") & (df["po_unit_price"] >= 5)]
-    counts = able["vendor_id"].value_counts()
-    suppliers = rng.choice(sorted(counts[counts >= per_supplier].index), STEADY_SUPPLIERS, replace=False)
-    for supplier in suppliers:
-        rows = pick(per_supplier, able[able["vendor_id"] == supplier])
-        df.loc[rows, "invoice_unit_price"] = (df.loc[rows, "po_unit_price"] * (1 + rng.uniform(*STEADY_RATE))).round(2)
-        df.loc[rows, "true_cause"] = "steady_overcharge"
+    if steady:
+        per_supplier = EACH // STEADY_SUPPLIERS
+        able = df[(df["true_cause"] == "clean") & (df["po_unit_price"] >= 5)]
+        counts = able["vendor_id"].value_counts()
+        suppliers = rng.choice(sorted(counts[counts >= per_supplier].index), STEADY_SUPPLIERS, replace=False)
+        for supplier in suppliers:
+            rows = pick(per_supplier, able[able["vendor_id"] == supplier])
+            df.loc[rows, "invoice_unit_price"] = (df.loc[rows, "po_unit_price"] * (1 + rng.uniform(*STEADY_RATE))).round(2)
+            df.loc[rows, "true_cause"] = "steady_overcharge"
 
     # C: 50 with freight, 25 billed per box, 25 billed per unit when the order was per box
     rows = pick(EACH // 2)

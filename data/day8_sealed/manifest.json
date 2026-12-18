@@ -1,0 +1,16 @@
+{
+  "sealed_on": "2026-12-17",
+  "seed": 8202,
+  "invoices": 20400,
+  "settings": "pm-artifacts/07-track-3-data-requirements.md, approved 2026-12-17",
+  "files": {
+    "answers/answer_key.csv": "9548d8b0db25d566e51bd0965c6413845978233ca9804c2af8a5b90db58ed87d",
+    "answers/suppliers_key.csv": "56e99ea231800e5c4b285724dfacb62b1ac90973fde0719bac12092214de56a5",
+    "goods_receipts.csv": "367dae2e18159d25b8544cb0dcdcedb2d33fbb8e464664b15480a34873f3569e",
+    "invoices.csv": "6b331dad7b8d22360c82347b331c4282284826f8aa95d041980d8a3655d38e1b",
+    "late_receipts.csv": "17e5457320f99aaab13408d187149db1cbe2ab7626bb1187d5236f9e108e3766",
+    "prepared_questions.csv": "a877f6b2fd7df5083d82ef87b38d2630d8dc5023ab1ab6f9f66631e67e59a6aa",
+    "purchase_orders.csv": "f3c8c04669da5effcc1a8300472cf14af0d9b681dd9b52fe799263bfdc347a8e",
+    "vendors.csv": "94cd5ec64c0f80d5370bd75cb0f78da85f2ac5a4d248567b51ecb88cdf4024f6"
+  }
+}
