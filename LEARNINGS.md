@@ -1438,3 +1438,18 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **Before the payment run, score every invoice selected for the run,** not only the ones entered since the last job, and leave time for a person to review flags before the run releases money.
 - **The match rules already run inside the ERP at no extra cost.** Any model has to pay for its deployment first, which helps explain why it could not beat them.
 - **For a sponsor:** deployment drives running cost and risk more than accuracy does. Ask in Phase I who acts on the result, when, and what happens if it does not arrive.
+
+**Human-in-the-loop design for invoice triage** (December 17, 2026, discussion only, no code)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| In month 2, clerks agree with the model 99% of the time. Good news for the sponsor? | Not good news, could be rubber-stamping; check the seeded cases | Right. Also possible: the cases are easy, or the model just repeats the rules (as on the sealed test) | **High agreement has three causes, not one. Check seeded cases, review time per hold and a blind sample to tell them apart** |
+
+- **Human-in-the-loop means the model recommends and a named person decides.** The more money or risk an action carries, the closer the person sits to the decision.
+- **The model may sort, explain and recommend, but never release a hold or stop a payment.** Clerks decide, and a second approver is needed above a value limit and for any duplicate flag.
+- **Segregation of duties applies to AI too:** those who build the model do not approve payments, and those who approve payments do not change the model.
+- **Show the reasons and a risk band, not a bare score,** so a clerk can check the claim instead of trusting or ignoring it.
+- **Measure agreement by risk band.** 99% overall can hide poor agreement on the few High-band holds, which are the ones that matter.
+- **Fallback:** if the model is down, the queue goes back to the free sort by discount date and work carries on.
+- **Reason codes on every decision create the label Oracle never recorded** (was the hold chased, and why). Good HITL design is a control and also a way to collect data.
+- **For a sponsor:** the decision log shows who saw what and who decided. "The AI did it" is not an answer auditors accept.
