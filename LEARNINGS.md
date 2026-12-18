@@ -1565,6 +1565,19 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **The raw score stays in the file and the CSV for audit,** but the clerk sees the band and the record.
 - **For a sponsor:** always show how many past cases sit behind a track record. A percentage without its count can mislead as much as a raw score.
 
+**Clerk app: one official clock, with the clerk's clock beside it** (December 17, 2026, `app/app.js`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How should the screen and the CSV agree on decision times? | Not predicted | Keep UTC as the official audit time, and record the clerk's local time, offset and time zone when the decision is made | **An audit log needs one official clock, and the people reading it need the time the clerk actually saw. Record both** |
+
+- **The problem:** the screen showed local time and the CSV only UTC, so a decision at 11 PM on December 17 appeared in the file as December 18, and the file name said the 18th too.
+- **UTC stays official** because it never shifts with daylight saving or location.
+- **Record local time when deciding, not when exporting.** A clerk who travels or works from another office still gets the right times.
+- **Tested with a late-evening decision:** the screen (11:04:37 PM EST) and `decided_at_local` (2026-12-17T23:04:37-05:00) match, and both point to the same moment as `decided_at_utc`.
+- **Still open for production:** the official time comes from the clerk's computer clock. A server should stamp it, so a wrong or changed PC clock cannot alter the audit trail.
+- **For a sponsor:** small details like time stamps decide whether an auditor trusts the log. Agree the official clock before go-live.
+
 ## Day 8
 
 - **Before any model, use only the approved settings.** Make the new practice batches with the Day 8 data settings approved on December 17, then lock the sealed batch before it is opened. Changing a setting needs a new approval and a recorded reason.
