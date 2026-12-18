@@ -1,6 +1,6 @@
 # Practice Clerk Review App: What It Shows and What It Is Missing
 
-**Status:** Practice prototype on synthetic data, version 8. Not a production design. No model is funded.
+**Status:** Practice prototype on synthetic data, version 9. Not a production design. No model is funded.
 **Data:** Synthetic development batch (`data/new_batch`, 5,000 invoices). The sealed final batch is not used. Vendor names are fictional.
 **Code:** `app/score_queue.py` (scoring job), `app/index.html`, `app/app.js`, `app/style.css` (clerk screen)
 **Related:** [Human-in-the-loop design](09-hitl-design-invoice-triage.md), [MLOps and change management](10-mlops-and-change-management.md), [Clerk screen design](11-clerk-screen-design.md), [Phase V evaluation gate](08-phase-5-evaluation-gate.md)
@@ -168,11 +168,32 @@ Version 2 fixed the first three. Version 3 fixed the fourth. Version 4 added the
 - **A band can be common now and rare in the past.** Today has 31 Medium invoices; the history had 7. The record is thinnest exactly when the clerk needs it.
 - **Done in version 8:** when a band has fewer than 30 past flags, the screen adds "Too few past cases to judge".
 
+## Results, version 9: clearer reasons and the price gap **[Practice data]**
+
+Two confusions found by reading the screen against its own data, fixed in wording and display only. The model, the rules and the queue are unchanged.
+
+| Before | After |
+|---|---|
+| "Price is 14.9% above the PO price (model's limit 2.3%)" | "Price is 14.9% above the PO price. The match rule allows 2%." |
+| "Billed 4 more units than were received", even when the goods have since arrived | "When invoiced, billed 4 more units than had been received" ("1 more unit" when there is one) |
+| PO price and billed price, gap left to the clerk | A third cell: "Over by $6.81 a unit (14.9%), $48,759.60 on this invoice" |
+| Every price above the PO in red | Red only when it breaks the 2% rule; grey with "(within the 2% allowed)" otherwise |
+
+| Question | Predicted | Result |
+|---|---|---|
+| Rows with the "Over by" line | 475 | 557: 475 break the 2% rule (red), 82 are over the PO but within it (grey) |
+| Quantity reasons on rows where the goods have since arrived | 350 | 353 of 425 |
+
+- **Two limits on one screen invite "which one applies?"** The tree's own split (2.3%) is a model detail. The clerk works to the 2% policy, and every price the tree flags is above 2% too, so the new sentence stays true.
+- **A reason must say when it was true.** 353 of 425 quantity reasons used to read as a live problem on rows whose evidence said the goods had arrived.
+- **Colour carries meaning.** Red for a gap the policy allows made 82 rows look like overcharges.
+- **Open question for the Finance Controller:** dollars at risk still count every cent above the PO price, including the $5,282 on the 82 grey rows. Whether allowed gaps belong in "at risk" is a policy definition, so it was not changed.
+
 ## Gaps against the clerk screen design (artifact 11)
 
-| Design element | In version 8? |
+| Design element | In version 9? |
 |---|---|
-| Plain reason tied to the documents | Yes: reason plus PO price, billed price, ordered, billed and received units, mismatches in red |
+| Plain reason tied to the documents | Yes: reason plus PO price, billed price and the gap, ordered, billed and received units; rule breaks in red, gaps the rule allows in grey |
 | Track record instead of a raw score | Yes: band and past record with counts; raw score kept only in the file and CSV |
 | Rules compared with the model | Yes: a tag and the rules broken on every row, with disagreements counted |
 | Supplier context | Partly: invoices grouped by supplier with totals, but no history of how past holds ended |

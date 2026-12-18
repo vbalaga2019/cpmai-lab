@@ -50,12 +50,15 @@ def describe(feature, value, went_right, limit):
             return "No PO price to compare with"
         return f"{feature.replace('_', ' ')} is missing"
     if feature == "price_variance_pct":
-        return (f"Price is {value:.1f}% above the PO price (model's limit {limit:.1f}%)" if went_right
+        # Name the clerk's 2% policy, not the tree's own split (2.3%): one limit on screen, not two.
+        # Only used when the price is above the tree's split, which is above 2%, so the sentence stays true.
+        return (f"Price is {value:.1f}% above the PO price. The match rule allows {PRICE_TOLERANCE:.0%}." if went_right
                 else f"Price is within {limit:.1f}% of the PO price")
     if feature == "price_variance_usd":
         return f"Price is ${value:,.2f} over the PO" if went_right else "Price is close to the PO"
     if feature == "quantity_variance":
-        return (f"Billed {value:g} more units than were received" if went_right
+        # Say WHEN: the shortage is as of the invoice date. Later receipts may have covered it (the evidence box shows that)
+        return (f"When invoiced, billed {value:g} more {'unit' if value == 1 else 'units'} than had been received" if went_right
                 else "Billed quantity matches what was received")
     if feature == "days_po_to_invoice":
         side = "more than" if went_right else "within"
@@ -228,6 +231,7 @@ def main():
     queue = {
         "model": MODEL_NAME,
         "threshold": THRESHOLD,
+        "price_tolerance_pct": PRICE_TOLERANCE * 100,   # v9: the page greys gaps the rule allows (from ap_match, written once)
         "batch": "data/new_batch (development batch, synthetic)",
         "invoices_scored": len(df),
         "flagged": len(flagged),

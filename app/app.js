@@ -135,10 +135,24 @@ function evidence(invoice) {
   const shortThen = invoice.billed_to_date > invoice.received_to_date;   // short when the bill arrived
   const shortNow = invoice.billed_to_date > invoice.received_now;        // still short today
 
+  // v9: red only when the gap breaks the match rule; a gap the rule allows is grey, so it does not look like an overcharge
+  const gap = priceOver ? invoice.invoice_unit_price - invoice.po_unit_price : 0;
+  const pct = priceOver ? (100 * gap) / invoice.po_unit_price : 0;
+  const allowed = priceOver && pct <= queue.price_tolerance_pct;
+  const priceClass = !priceOver ? "" : allowed ? "within" : "mismatch";
+
   const priceRow = el("tr");
   priceRow.append(el("th", "Unit price"),
     el("td", `PO ${show(invoice.po_unit_price, money.format)}`),
-    el("td", `Billed ${money.format(invoice.invoice_unit_price)}`, priceOver ? "mismatch" : ""));
+    el("td", `Billed ${money.format(invoice.invoice_unit_price)}`, priceClass));
+  if (priceOver) {
+    // v9: show the gap itself, so the clerk does not have to work it out before choosing a reason code
+    const onInvoice = gap * invoice.invoice_quantity;
+    priceRow.append(el("td",
+      `Over by ${money.format(gap)} a unit (${pct.toFixed(1)}%), ${money.format(onInvoice)} on this invoice` +
+      (allowed ? ` (within the ${queue.price_tolerance_pct}% allowed)` : ""),
+      priceClass));
+  }
 
   const qtyRow = el("tr");
   qtyRow.append(el("th", "Units on PO"),

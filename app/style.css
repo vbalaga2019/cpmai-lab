@@ -70,6 +70,7 @@ table.evidence td.small, table.evidence td[colspan] { white-space: normal; }
 table.evidence th { color: #57606a; font-weight: 500; }
 .mismatch { color: #cf222e; font-weight: 600; }
 .ok { color: #1a7f37; }
+.within { color: #57606a; }   /* v9: over the PO price, but within what the match rule allows */
 
 /* Track record: risk band and how past flags in that band turned out */
 td.record { min-width: 170px; }

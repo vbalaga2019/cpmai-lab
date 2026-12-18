@@ -1658,3 +1658,17 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **Stopped by the sponsor (practice role):** no model goes into the Day 9 sealed test, and the model gets no further changes, since more changes would be tuning until it wins. Day 9 tests only the Window 20 report. Under the scope statement, the report standing alone counts as success.
 - **Changed from the Day 8 plan:** the scoring split groups by supplier, not the 70/15/15 split by date. Grouping by supplier keeps any supplier out of the model that grades it, and the sealed batch plays the role of the final test.
 - **For a sponsor:** the free rule beat the model on the model's own training data, even after a second chance. Stopping the model here is a result worth having, not a failure: it saves the $50,000 build and the $15,000 a year to run it.
+
+**Practice clerk app, version 9: clearer reasons and the price gap** (December 17, 2026, `app/score_queue.py`, `app/app.js`, `app/style.css`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Rows with the new "Over by…" line | 475 | 557 | **Half right: 475 break the 2% rule, but 82 more are over the PO within the 2% allowed** |
+| Quantity reasons on rows where the goods have since arrived | 350 | 353 of 425 | None |
+
+- **One limit on screen, not two.** Price reasons now name the 2% match rule, not the model's own 2.3% split.
+- **A reason must say when it was true.** "When invoiced, billed 4 more units than had been received" no longer contradicts "goods have arrived since" on the same row.
+- **Show the gap, not just two prices:** "Over by $6.81 a unit (14.9%), $48,759.60 on this invoice", matching the row's dollars at risk.
+- **Colour carries meaning.** Red is kept for rule breaks (475); the 82 gaps the rule allows are grey and say so.
+- **Open for the Finance Controller:** dollars at risk still include the $5,282 of allowed gaps on those 82 rows. That is a policy definition, not a display fix.
+- **For a sponsor:** a screen that disagrees with itself teaches clerks to ignore it, and that leads straight back to rubber-stamping.
