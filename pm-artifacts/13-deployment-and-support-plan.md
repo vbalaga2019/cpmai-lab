@@ -9,7 +9,7 @@
 
 ## Decision requested
 
-None now. If a model is approved later, the sponsor would be asked to approve four things before go-live:
+None now. If a model is approved later, the sponsor would be asked to approve five things before go-live:
 
 1. A deployment in stages: shadow, then pilot, then full use. Each stage needs its own go decision.
 2. Named people for the four roles in the RACI below.
@@ -232,12 +232,12 @@ IT operations accepts the service only when every item is done:
 
 | Audience | Content | Length **[Estimate]** | Sign-off |
 |---|---|---|---|
-| **AP clerks** | Reading a flag: the reason, the evidence box, and red against grey gaps. What the track record and "Too few past cases to judge" mean. Using the reason codes. Reporting a wrong flag. Why speed is watched | 2 hours, plus a 20-invoice practice test | Pass the practice test (below) |
+| **AP clerks** | Reading a flag: the reason, the evidence box, and red against grey gaps. What the track record and "Too few past cases to judge" mean. Using the reason codes. Two rules missed most in the trial below: goods received does not settle a price gap, and a true duplicate goes back to the supplier. Reporting a wrong flag. Why speed is watched | 2 hours, plus a 20-invoice practice test | Pass the practice test (below) |
 | **AP leads** | Everything above, plus second approvals, first-line support, logging model misses, and the weekly review of overrides | 3 hours | Run one weekly review with the model owner |
 | **AP process owner** | Everything above, plus the monitoring report, the stop rules, the rollback decision and the stage go criteria | 2 hours with the model owner | Take part in the rollback test |
 | **IT support** | Scoring job, extract checks, switching to rules-only, access, the run book, restoring the decision log | 4 hours, at least two people | Perform the rollback test |
 
-**Clerk sign-off test.** The test is 20 practice invoices, built so that a careful clerk overrules the model on some of them. The practice lab's test mode (artifact 12, version 11) is the template.
+**Clerk sign-off test.** The test is 20 practice invoices, built so that a careful clerk overrules the model on some of them. The practice lab's test mode (artifact 12, added in version 11) is the template.
 
 | Measure | Pass mark **[Judgment]** |
 |---|---|
@@ -247,7 +247,22 @@ IT operations accepts the service only when every item is done:
 
 A clerk who fails retrains with the AP lead before working the live queue.
 
-**The key training message:** the model makes the same call as the rules on most invoices. The clerk's value is in the cases where it shouldn't, such as goods that have since arrived, a duplicate that is genuine, or a price gap within policy.
+**Trial of the sign-off test (2026-12-18) [Practice data].** The project's program manager took the test without the training above and missed all three pass marks.
+
+| Measure | Pass mark | Trial result |
+|---|---|---|
+| Decisions right | 18 of 20 or more | 8 of 20 |
+| Correct overrules where the model was wrong | All | 6 of 9 |
+| Median time per decision | 20 seconds or more | 9 seconds |
+
+- **Wrong overrules are the bigger risk.** The reviewer approved 7 invoices that should have stayed on hold, with $5,966 at risk. Five of them were price holds, and three of those were approved because the goods had arrived.
+- **The evidence was on the screen each time.** Showing it was not enough, which is the case for the training time and the pass mark.
+- **Limits.** This was one untrained person, 20 invoices chosen to contain disagreements, and practice data. It shows that the test can catch a weak review. It does not show how often trained AP clerks would be wrong, or that 18 of 20 is the right mark.
+- **Before the pilot,** try the test on two or three trained clerks, then confirm the pass mark. A retest always uses different invoices.
+
+Full results: [Clerk review app](12-clerk-review-app.md), version 11.
+
+**The key training message:** the model makes the same call as the rules on most invoices. The clerk's value is in the cases where it shouldn't, such as goods that have since arrived, a flagged duplicate that is a genuine invoice, or a price gap within policy. The opposite mistake costs more: approving a flag that was right releases the payment.
 
 ## Open questions for the sponsor
 
@@ -255,7 +270,7 @@ A clerk who fails retrains with the AP lead before working the live queue.
 2. Are the stage lengths (4 weeks shadow, 6 weeks pilot) long enough to include a month-end and a quarter-end?
 3. If scoring fails before a payment run, does the run proceed on the rules? (Also open in artifact 09.)
 4. Should "dollars at risk" include price gaps within the 2% allowed? This is open with the Finance Controller since clerk app version 9, and it changes how the queue is sorted.
-5. Does the sign-off test pass mark of 18 of 20, at 20 seconds or more per decision, suit your AP team?
+5. Does the sign-off test pass mark of 18 of 20, at 20 seconds or more per decision, suit your AP team? The one trial so far, by an untrained reviewer, scored 8 of 20 at 9 seconds.
 6. Does IT's effort, about 2 days a month plus 5 days per Oracle update, fit inside the $15,000 a year running cost, or is that figure too low?
 7. Who in IT operations owns the job schedule, and does the company scheduler already run Oracle extracts at night?
 8. On payment-run nights, is an on-call IT contact enough, or does AP want someone available until the run completes?
