@@ -1720,3 +1720,42 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **The practice prototype is not production:** its decision log lives in one browser, so production needs a central log with server-stamped times.
 - **Ask the people who will run it to review the plan.** IT operations found ten gaps that the project view missed.
 - **For a sponsor:** most of a model's cost comes after go-live. If IT's effort (about 2 days a month, plus 5 per Oracle update) is not inside the $15,000 a year running cost, the business case is worse than it looks.
+
+**What I learned from using my own app as a clerk** (December 18, 2026, practice data, from my version 1 decision log and the fixes in versions 2 to 11)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| What did my own clerk session prove? | Not predicted | That the app records decisions, not that a clerk checks them: 10 rejections, $1.5 million of invoices, under 3 seconds | **My log looks perfect (10 of 10 right) and shows no checking at all** |
+
+- **Rubber-stamping is easy, even for the person who designed against it.** I had written the screen design for clerk trust, and my own log still shows 10 rejections about 0.3 seconds apart.
+- **The screen has to carry the evidence.** Version 1 gave a reason but no PO price, so I could not have checked a price hold without opening Oracle. Later versions show the PO price, the billed price, the gap and the receipts.
+- **The buttons shape the record.** With only Approve and Reject, a price question for the buyer was logged as a rejection. "Send to buyer" fixed that.
+- **"The model is right" and "pay or do not pay" are different questions.** A quantity flag can be correct for the invoice date and still be out of date today, because the goods have since arrived.
+- **Watch decision time as well as accuracy.** Accuracy alone would have passed my session; the time stamps are what exposed it.
+- **This session could not test my judgement when the model should be overruled.** The 20-invoice test below did.
+- **For a sponsor:** "a person reviews every flag" is a control only if the person has the evidence and takes the time. Ask for decision times and overrule rates, not just a sign-off.
+
+**Practice clerk app: my 20-invoice disagreement test** (December 18, 2026, `data/clerk_test20_decisions.csv`, scored by `notebooks/32_clerk_test_score.py`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How many of 20 did I get right? | Not predicted | 8. Following the model's flag every time would have scored 11 | **Below the 18 of 20 needed for clerk sign-off** |
+| How many times did I overrule the model? | Not predicted | 13: 6 right, 7 wrong | **Overruling is only useful when it rests on the evidence** |
+| Median seconds per decision? | Not predicted | 9; 18 of 19 timed decisions were under 20 | **Too fast to have checked the evidence** |
+
+| Kind of hold | Right |
+|---|---|
+| Goods arrived since the invoice | 6 of 8 |
+| Goods still not received | 1 of 2 |
+| Price more than 2% over the PO | 1 of 6 |
+| True duplicate | 0 of 3 |
+| Duplicate flag on a genuine invoice | 0 of 1 |
+
+- **Goods received does not settle a price difference.** I approved 5 of 6 price holds, three of them with the reason "Goods now received in full".
+- **The 7 wrong approvals carried $5,966 at risk.** $4,996 of it was one invoice (I02812) that I first sent to the buyer, then undid and approved.
+- **A right action can have a wrong reason.** I rejected price hold I02040 as a duplicate. It scores as right, but the log would teach a future model the wrong cause, so reason codes need checking too.
+- **Wrong is not always costly.** Two true duplicates went to the buyer instead of back to the supplier: wrong under the rule, but still on hold and unpaid.
+- **One answer is arguable.** The screen made I02220 look like a duplicate (2,160 units billed, 1,440 received), but the key says it is genuine. The rule was fixed before the test, so the score stays at 8.
+- **Evidence on the screen is not enough.** Version 11 showed the price gap, the receipts and the duplicate warning, and I still missed them at this speed.
+- **The log almost did not exist as evidence.** The decisions sat in one browser and the CSV download did not save (cause not known), so the saved file is a copy read from the page, with fewer columns than the app's own export.
+- **For a sponsor:** a human check is a control only once the people doing it have passed a test. Budget for training, time per invoice and a pass mark before go-live.

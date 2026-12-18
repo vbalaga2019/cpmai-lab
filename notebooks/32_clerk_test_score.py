@@ -13,6 +13,7 @@ Scoring rules (fixed before the test):
     right action "not approve"  -> correct if Reject or Send to buyer
     right action "reject"       -> correct only if Reject (a duplicate should go back, not to the buyer)
     Only the latest decision per invoice counts; an Undo with no new decision counts as not decided.
+    A file with no test decisions gets a clear message and no score.
     python notebooks/32_clerk_test_score.py C:/Users/<you>/Downloads/decisions-test20-2026-12-18.csv
 """
 import sys
@@ -23,6 +24,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 KEY = ROOT / "data" / "clerk_test20_key.csv"
 TOO_FAST_SECONDS = 20       # [Judgment] under 20 seconds, nobody has checked the PO and receipt figures
+NO_DECISIONS = ("No test decisions found in {path}, so there is no score.\n"
+                "Decide the invoices at http://localhost:8000/?queue=test20, then download the CSV again.")
 
 
 def latest_decisions(log):
@@ -43,9 +46,16 @@ def correct(right, did):
 
 
 def main(csv_path):
-    log = pd.read_csv(csv_path, parse_dates=["decided_at_utc"])
+    try:
+        log = pd.read_csv(csv_path, parse_dates=["decided_at_utc"])
+    except pd.errors.EmptyDataError:              # a completely blank file, without even a header row
+        sys.exit(NO_DECISIONS.format(path=csv_path))
     key = pd.read_csv(KEY).set_index("invoice_id")
     log = log[log["invoice_id"].isin(key.index)]
+
+    # No decisions means no test was recorded. Stop here: "0 of 20 right" would be a false result.
+    if latest_decisions(log).empty:
+        sys.exit(NO_DECISIONS.format(path=csv_path))
 
     # Seconds per decision: the gap since the previous action in the log (the first has none)
     times = log.sort_values("decided_at_utc")

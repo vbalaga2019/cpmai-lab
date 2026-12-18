@@ -1,0 +1,23 @@
+invoice_id,decision,reason_code,reason,decided_at_utc
+I04070,buyer,CONFIRM_RECEIPT,Confirm goods received,2026-12-18T06:29:29.343Z
+I00254,approve,RECEIPT_POSTED,Goods now received in full,2026-12-18T06:29:42.663Z
+I03498,approve,RECEIPT_POSTED,Goods now received in full,2026-12-18T06:29:49.186Z
+I02812,buyer,CONFIRM_RECEIPT,Confirm goods received,2026-12-18T06:29:55.159Z
+I04144,approve,WITHIN_POLICY,Within policy after review,2026-12-18T06:30:14.692Z
+I02812,undo,,,2026-12-18T06:30:20.918Z
+I00507,buyer,CONFIRM_RECEIPT,Confirm goods received,2026-12-18T06:30:31.559Z
+I02908,buyer,CONFIRM_RECEIPT,Confirm goods received,2026-12-18T06:30:41.024Z
+I02941,approve,RECEIPT_POSTED,Goods now received in full,2026-12-18T06:30:50.323Z
+I02220,reject,DUPLICATE,Duplicate invoice,2026-12-18T06:31:07.102Z
+I03136,approve,RECEIPT_POSTED,Goods now received in full,2026-12-18T06:31:15.958Z
+I04851,buyer,CONFIRM_PRICE,Confirm price or amend the PO,2026-12-18T06:31:31.696Z
+I01547,approve,PRICE_AGREED,Buyer confirmed the new price,2026-12-18T06:31:42.787Z
+I02040,reject,DUPLICATE,Duplicate invoice,2026-12-18T06:31:47.823Z
+I02113,approve,WITHIN_POLICY,Within policy after review,2026-12-18T06:31:55.282Z
+I03491,approve,WITHIN_POLICY,Within policy after review,2026-12-18T06:32:00.150Z
+I02969,reject,DUPLICATE,Duplicate invoice,2026-12-18T06:32:12.352Z
+I00273,approve,RECEIPT_POSTED,Goods now received in full,2026-12-18T06:32:17.529Z
+I02875,approve,WITHIN_POLICY,Within policy after review,2026-12-18T06:32:20.905Z
+I03668,approve,WITHIN_POLICY,Within policy after review,2026-12-18T06:32:24.390Z
+I04879,approve,RECEIPT_POSTED,Goods now received in full,2026-12-18T06:32:28.590Z
+I02812,approve,RECEIPT_POSTED,Goods now received in full,2026-12-18T06:35:16.357Z
