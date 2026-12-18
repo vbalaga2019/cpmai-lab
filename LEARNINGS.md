@@ -1483,6 +1483,20 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **Recording the clerk's first judgment before the reveal measures independent agreement on every high-value hold,** not only in a monthly blind sample.
 - **For a sponsor:** accuracy is proven in testing; adoption is decided on the screen. Budget for screen design and clerk testing as part of the build.
 
+**Practice clerk app: review queue with Approve and Reject** (December 17, 2026, `app/score_queue.py` and `app/index.html`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How many of 5,000 invoices are flagged at 0.10? | About 900 | 900 | None |
+| How many different risk scores? | A handful | 3: 1.000 (475), 0.997 (394), 0.903 (31) | None |
+| How many show two reasons? | Mostly two | None. All 900 show one reason | **A 3-level tree makes one decisive check per invoice. Asking for "top 2 reasons" cannot be met honestly, and padding it would mislead the clerk** |
+
+- **"Sorted by risk" is mostly a tie.** With 3 scores, the order inside each group is set by the tie-break (amount), not by the model.
+- **The one reason is always a match rule in other words:** price more than 2.3% over the PO (475) or billed more than received (425). The screen shows again that the model repeats the rules.
+- **The second check on the quantity path barely moved the risk** (under 1 point) or lowered it (invoices more than 56 days after the PO), so it is not shown as a reason.
+- **The decision log only grows:** Undo adds a row instead of erasing, so the CSV is an audit trail. The answer key never reaches the page.
+- **For a sponsor:** a screen requirement such as "show the top 2 reasons" depends on the kind of model. Check that the model can meet it honestly before it goes into a specification.
+
 ## Day 8
 
 - **Before any model, use only the approved settings.** Make the new practice batches with the Day 8 data settings approved on December 17, then lock the sealed batch before it is opened. Changing a setting needs a new approval and a recorded reason.

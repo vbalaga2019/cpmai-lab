@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AP review queue (practice)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AP review queue</h1>
+    <p class="note">Practice app on synthetic data. Not a real system.</p>
+    <p id="summary">Loading queue.json…</p>
+    <p class="legend">
+      <strong>Approve</strong> = release the hold and approve the invoice for payment.
+      <strong>Reject</strong> = keep it on hold and reject the invoice.
+    </p>
+    <button id="download" type="button">Download decisions (CSV)</button>
+  </header>
+
+  <main>
+    <p id="error" hidden></p>
+    <table id="queue" hidden>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Invoice</th>
+          <th>Vendor</th>
+          <th class="num">Amount</th>
+          <th class="num">Score</th>
+          <th>Top reasons</th>
+          <th>Decision</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
