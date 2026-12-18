@@ -1483,6 +1483,12 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **Recording the clerk's first judgment before the reveal measures independent agreement on every high-value hold,** not only in a monthly blind sample.
 - **For a sponsor:** accuracy is proven in testing; adoption is decided on the screen. Budget for screen design and clerk testing as part of the build.
 
+## Day 8
+
+- **Before any model, use only the approved settings.** Make the new practice batches with the Day 8 data settings approved on December 17, then lock the sealed batch before it is opened. Changing a setting needs a new approval and a recorded reason.
+- **Test the share-based supplier report first (5 bills and 20%).** It is the free option any model has to beat, so it sets the bar before training starts.
+- **Train properly and log everything.** Use a 70/15/15 split by date, cross-validation and a small tuning search, and keep an experiment log that ties each model version to its data version, settings and score.
+
 **Practice clerk app: review queue with Approve and Reject** (December 17, 2026, `app/score_queue.py` and `app/index.html`)
 
 | Question | My prediction | Answer | Gap |
@@ -1577,9 +1583,3 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **Tested with a late-evening decision:** the screen (11:04:37 PM EST) and `decided_at_local` (2026-12-17T23:04:37-05:00) match, and both point to the same moment as `decided_at_utc`.
 - **Still open for production:** the official time comes from the clerk's computer clock. A server should stamp it, so a wrong or changed PC clock cannot alter the audit trail.
 - **For a sponsor:** small details like time stamps decide whether an auditor trusts the log. Agree the official clock before go-live.
-
-## Day 8
-
-- **Before any model, use only the approved settings.** Make the new practice batches with the Day 8 data settings approved on December 17, then lock the sealed batch before it is opened. Changing a setting needs a new approval and a recorded reason.
-- **Test the share-based supplier report first (5 bills and 20%).** It is the free option any model has to beat, so it sets the bar before training starts.
-- **Train properly and log everything.** Use a 70/15/15 split by date, cross-validation and a small tuning search, and keep an experiment log that ties each model version to its data version, settings and score.
