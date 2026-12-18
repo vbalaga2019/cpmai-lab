@@ -7,7 +7,7 @@
 
 ## Decision requested
 
-None. This prototype is evidence for six points the sponsor should know before any screen is specified:
+None. This prototype is evidence for seven points the sponsor should know before any screen is specified:
 
 1. **Screen requirements depend on the kind of model.** "Show the top 2 reasons" could not be met honestly by classifier v0.1.
 2. **The prototype shows the Phase V result on the page:** every flag is a match rule in other words, and the model-versus-rules column reads "Both" on all 900 rows.
@@ -15,6 +15,7 @@ None. This prototype is evidence for six points the sponsor should know before a
 4. **A free setup change at invoice entry would stop 22 of the 40 possible duplicates.** All 22 differ from the earlier bill only in number format (INV53942 against INV-53942), so an exact-match duplicate check lets them through. Comparing invoice numbers by their digits would not.
 5. **Put the free alternative next to the model on the same screen.** If the two never disagree, the model adds nothing. A threshold moved outside the approved range shows up at once as "Rules only" rows: at 0.95, 31 real holds worth $84,302 would be missed by the model and caught only by the rules.
 6. **Show how many past cases sit behind every track record.** The Medium band's record is 7 of 7 (100%), which on 7 cases means anything from 59% to 100%. A percentage without its count can mislead as much as a raw score.
+7. **Evidence on the screen does not make a review a control.** In a 20-invoice test, one reviewer took the right action on 8, at a median of 9 seconds each, with the evidence in view. Following the model's flag every time would have scored 11. Clerks need training, time and a pass mark before go-live.
 
 ## What the prototype does
 
@@ -209,11 +210,43 @@ A row of tiles under the title: invoices left to decide (of 900), approved today
 
 **What version 11 adds.** A test mode: `?queue=test20` opens 20 invoices from the 900-invoice queue in random order. The model flags all 20, and the sample is built so that a careful clerk should overrule it on some of them, for example a quantity hold whose goods have since arrived. The test mode:
 
-- **Has a right action for each invoice, fixed before anyone works the test,** in `data/clerk_test20_key.csv`. The key sits outside the app folder, so the page cannot serve it (checked: the browser gets "not found"). The mix is kept out of this document so the test stays blind.
+- **Has a right action for each invoice, fixed before anyone works the test,** in `data/clerk_test20_key.csv`. The key sits outside the app folder, so the page cannot serve it (checked: the browser gets "not found"). The mix was kept out of this document until the test had been worked.
 - **Keeps the test apart.** It has its own decision log in the browser and its own CSV name (`decisions-test20-<date>.csv`), so test clicks never mix with the main queue. Only queue names on a fixed list are accepted from the address.
 - **Is scored by `notebooks/32_clerk_test_score.py`,** which reports the clerk right against the model right, where they disagreed and who was right, results by kind of hold, and seconds per decision. Under 20 seconds **[Judgment]** is counted as too fast to have checked the evidence.
 
-Results will be added here once the test has been worked.
+### Results of the 20-invoice test (December 18, 2026)
+
+One reviewer, the project's program manager, worked all 20 invoices. No predictions were recorded beforehand.
+
+| Measure | Result | Clerk sign-off standard ([artifact 13](13-deployment-and-support-plan.md)) |
+|---|---|---|
+| Right actions | **8 of 20** | 18 of 20: not met |
+| Correct overrules where the model was wrong | **6 of 9** | All: not met |
+| Median time per decision | **9 seconds**; 18 of 19 timed decisions were under 20 | At least 20 seconds: not met |
+| Following the model's flag every time (never approve) | 11 of 20 | For comparison |
+| Overruled the model (approved) | 13 times: 6 right, 7 wrong | For comparison |
+
+| Kind of hold | Right action | Right |
+|---|---|---|
+| Goods arrived since the invoice | Approve | 6 of 8 |
+| Goods still not received | Reject or send to buyer | 1 of 2 |
+| Price more than 2% over the PO | Reject or send to buyer | 1 of 6 |
+| True duplicate | Reject | 0 of 3 |
+| Duplicate flag on a genuine invoice | Approve | 0 of 1 |
+
+- **Price holds were the main weakness.** Five of 6 were approved, three of them with the reason "Goods now received in full". Receiving the goods does not settle a price difference.
+- **The 7 wrong approvals carried $5,966 at risk.** One invoice (I02812) held $4,996 of it: it was sent to the buyer, then undone and approved.
+- **Not every wrong action would have cost money.** Two of the 3 true duplicates were sent to the buyer, so they stayed on hold and unpaid.
+- **A right action can carry a wrong reason.** Price hold I02040 was rejected as a duplicate. It counts as right, but a future model trained on reason codes would learn the wrong cause.
+- **One answer is arguable.** The screen makes I02220 look like a duplicate (2,160 units billed, 1,440 received), but the key says it is genuine. The scoring rule was fixed before the test, so the score stays at 8.
+
+**What this does not show.** It is one person, 20 invoices chosen to contain disagreements, and practice data. It says nothing about how often trained AP clerks would be wrong. It also cannot separate the causes: speed, lack of training and screen wording may all have played a part.
+
+**What to do about it.** Train on the two rules missed most (a price gap needs the buyer or a credit; a duplicate goes back to the supplier), then retest with 20 different invoices, because the answers to these are now known.
+
+**Found along the way: the download needs a message.** The app exports an empty file without warning and confirms nothing after a download. It should say how many decisions were exported, or that there are none.
+
+Decision log: `data/clerk_test20_decisions.csv`. Answer key: `data/clerk_test20_key.csv`. Score it again with `.venv/Scripts/python.exe notebooks/32_clerk_test_score.py data/clerk_test20_decisions.csv`.
 
 ## Gaps against the clerk screen design (artifact 11)
 
