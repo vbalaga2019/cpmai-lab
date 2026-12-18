@@ -1703,3 +1703,20 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **Built so a careful clerk should overrule the model** on some invoices. The right action for each was fixed before the test, and the answer key sits in `data/`, outside what the page can serve.
 - **The page opens it at `http://localhost:8000/?queue=test20`,** in random order, with its own decision log and its own CSV name, so test clicks never mix with the main queue.
 - **The scorer reports** clerk right against model right, where they disagreed, and seconds per decision (under 20 seconds is counted as too fast to have checked).
+
+**Phase VI draft: deployment and support plan** (December 18, 2026, `pm-artifacts/13-deployment-and-support-plan.md`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| What would IT operations say is missing from the plan? | Not predicted | Where it runs, when it runs, checks on bad data, alerts, priorities tied to the payment run, backup, change control, a handover checklist and IT's running effort | **The first draft covered people and process, but not the system IT would actually run** |
+
+- **A deployment plan can contradict the gate.** Phase V was a no-go, so the plan says up front that it applies only if a model passes a new Phase V gate later.
+- **Deploy in stages, with a go decision at each:** shadow (the project team only), pilot (one AP team), then full use. IT takes on support at the pilot, because that is when the output first reaches a clerk.
+- **One person accountable per RACI row,** and segregation of duties: the model owner never approves payments, and the AP process owner never edits the model.
+- **Fail safe, not fail open.** If the extract is late or looks wrong, the job publishes the rules-only queue and raises a ticket. It never scores bad data and presents the result as normal.
+- **Rollback is cheap because the rules never left Oracle.** The fallback is how AP works today, switched by IT as an emergency change and tested before the pilot.
+- **Wrong-flag reports create the missing label.** Phase II closed the triage model because Oracle never recorded whether a hold was chased. Reason codes and reported misses record it.
+- **Clerk sign-off reuses the 20-invoice test:** 18 of 20 right, and at least 20 seconds per decision.
+- **The practice prototype is not production:** its decision log lives in one browser, so production needs a central log with server-stamped times.
+- **Ask the people who will run it to review the plan.** IT operations found ten gaps that the project view missed.
+- **For a sponsor:** most of a model's cost comes after go-live. If IT's effort (about 2 days a month, plus 5 per Oracle update) is not inside the $15,000 a year running cost, the business case is worse than it looks.
