@@ -1453,3 +1453,18 @@ Savings are scaled to 60,000 invoices with half of any overpayment recovered lat
 - **Fallback:** if the model is down, the queue goes back to the free sort by discount date and work carries on.
 - **Reason codes on every decision create the label Oracle never recorded** (was the hold chased, and why). Good HITL design is a control and also a way to collect data.
 - **For a sponsor:** the decision log shows who saw what and who decided. "The AI did it" is not an answer auditors accept.
+
+**MLOps for a project manager, compared with ERP change management** (December 17, 2026, discussion only, no code)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| The model is retrained monthly. Should each retrain go to the change board? | No, pre-approved standard change; board if acceptance criteria change | Right. Also back to the board: new data or features, a new kind of model, a threshold outside the approved range, a bigger role for the model, or a failed retrain or incident | **The standard change holds only while the "what" stays fixed. Anything beyond new rows of the same data goes to the board** |
+
+- **MLOps keeps a model working after go-live:** versioning, retraining, monitoring and rollback.
+- **Version four things together:** code, training data, model file and settings (such as the 0.10 threshold). Same code on newer data is a new model.
+- **Every retrain is a candidate, not an upgrade.** It must pass the approved acceptance criteria, including beating the rules on a sealed test, before it goes live.
+- **An ERP does not get worse if nobody touches it. A model does.** Data drift happens with no change ticket, so monitoring has to catch it.
+- **Monitor three layers:** did the job run, does today's data look like the training data, and are the decisions still right (override rate, seeded cases, duplicates found later).
+- **Rollback is usually easy, but the previous model may be stale too.** The match rules are the only fallback that never goes stale.
+- **What carries over from ERP:** environments, segregation of duties, audit trail and backout plans. What is new: data versioning, drift monitoring and a model owner accountable after go-live.
+- **For a sponsor:** most of a model's cost and risk comes after go-live. When a vendor quotes only the build, ask what happens in month 13.
