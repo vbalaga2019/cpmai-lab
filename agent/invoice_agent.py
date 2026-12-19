@@ -93,18 +93,12 @@ def digits(number):
     return "".join(c for c in str(number) if c.isdigit()).lstrip("0")
 
 
-def find_causes(data, invoice, order, receipts):
-    """Run all three checks every time, so a second problem is not missed.
-    Returns the causes to raise with the vendor (most serious first) and notes for the clerk."""
-    causes, notes = [], []
-    qty = int(invoice["invoice_quantity"])
-    price, po_price = float(invoice["invoice_unit_price"]), float(order["po_unit_price"])
-
-    # Earlier bills: everything AP received before this one
-    earlier = data["invoices"].loc[:invoice.name - 1]
-    billed = int(earlier.loc[earlier["po_number"] == invoice["po_number"], "invoice_quantity"].sum()) + qty
-
-    # DUPLICATE: the same two tests as the pipeline (05_prepare.py)
+def find_repeats(data, invoice, order):
+    """Earlier bills this one seems to repeat: the same two tests as the pipeline (05_prepare.py).
+    Returns (bills with the same number, bills with the same amount, units billed on the PO so far)."""
+    earlier = data["invoices"].loc[:invoice.name - 1]        # everything AP received before this one
+    billed = int(earlier.loc[earlier["po_number"] == invoice["po_number"], "invoice_quantity"].sum()
+                 + invoice["invoice_quantity"])
     same_vendor = earlier[earlier["vendor_id"] == invoice["vendor_id"]]
     number = digits(invoice["invoice_number"])
     same_number = same_vendor[same_vendor["invoice_number"].map(digits) == number] if number else same_vendor.iloc[:0]
@@ -112,9 +106,36 @@ def find_causes(data, invoice, order, receipts):
     same_amount = same_vendor[(same_vendor["invoice_amount"] == invoice["invoice_amount"]) & recent]
     if billed <= order["po_quantity"]:
         same_amount = same_amount.iloc[:0]       # equal part-deliveries repeat the amount but stay within the order
-    if len(same_number) or len(same_amount):
-        first = (same_number if len(same_number) else same_amount).iloc[-1]
-        why = "same bill number" if len(same_number) else "same amount, and the PO is now billed beyond what was ordered"
+    return same_number, same_amount, billed
+
+
+def find_causes(data, invoice, order, receipts):
+    """Run all three checks every time, so a second problem is not missed.
+    Returns the causes to raise with the vendor (most serious first), notes for the clerk,
+    and doubts: problems that are real, but may belong to ANOTHER bill on the same PO."""
+    causes, notes, doubts = [], [], []
+    qty = int(invoice["invoice_quantity"])
+    price, po_price = float(invoice["invoice_unit_price"]), float(order["po_unit_price"])
+    same_number, same_amount, billed = find_repeats(data, invoice, order)
+
+    # Is an earlier bill on this PO a repeat itself? Then the problem may be that bill, not this one
+    on_po = data["invoices"].loc[:invoice.name - 1]
+    on_po = on_po[on_po["po_number"] == invoice["po_number"]]
+    suspects = [bill["invoice_id"] for _, bill in on_po.iterrows()
+                if any(len(found) for found in find_repeats(data, bill, order)[:2])]
+
+    # DUPLICATE
+    if len(same_number):
+        first, why = same_number.iloc[-1], "same bill number"        # clear evidence about THIS bill
+    elif len(same_amount):
+        first, why = same_amount.iloc[-1], "same amount, and the PO is now billed beyond what was ordered"
+        if suspects:
+            doubts.append(f"Looks like a duplicate, but only by amount, and {', '.join(suspects)} on the same PO looks like a repeat too")
+        elif len(same_amount) > 1:
+            doubts.append(f"Looks like a duplicate, but only by amount, and {len(same_amount)} earlier bills have that amount: "
+                          f"{', '.join(same_amount['invoice_id'])}. Any of them could be the extra one")
+    repeated = len(same_number) or len(same_amount)
+    if repeated and not doubts:
         causes.append({"cause": "duplicate", "first": first,
                        "evidence": f"Looks like {first['invoice_id']} (bill {first['invoice_number']}, "
                                    f"{first['invoice_date']:%Y-%m-%d}, ${first['invoice_amount']:,.2f}): {why}"})
@@ -134,8 +155,12 @@ def find_causes(data, invoice, order, receipts):
         text = f"{billed:,} units billed on the PO so far, {then:,} received by the invoice date, {now:,} received to date"
         if now >= billed:
             notes.append(f"Short quantity when billed, but the goods have since arrived: {text}. Nothing to ask the vendor")
-        elif causes and causes[0]["cause"] == "duplicate":
+        elif repeated:
             notes.append(f"Also billed beyond receipts, as expected if this is a duplicate: {text}")
+        elif suspects:
+            doubts.append(f"{text}. But {', '.join(suspects)} on the same PO looks like a repeat, so the extra units may come from there")
+        elif billed - qty > now:
+            doubts.append(f"{text}. But the earlier bills alone ({billed - qty:,} units) already exceed what was received")
         else:
             causes.append({"cause": "short quantity", "billed": billed, "received": now,
                            "evidence": f"{text}: {billed - now:,} not received"})
@@ -143,7 +168,7 @@ def find_causes(data, invoice, order, receipts):
     # FREIGHT: the PO data holds no freight terms, so the agent must not decide who pays
     if float(invoice.get("freight_amount", 0)) > 0:
         notes.append(f"The bill includes ${invoice['freight_amount']:,.2f} of freight. The PO does not say who pays it: ask the buyer")
-    return causes, notes
+    return causes, notes, doubts
 
 
 # ---------- Step 3: draft the email from templates ----------
@@ -211,7 +236,7 @@ def run(invoice_id, folder, ask=ask_person):
     print(f"\n1. LOOKED UP\n   {found}")
     note("LOOKED UP", found)
 
-    causes, notes = find_causes(data, invoice, order, receipts)
+    causes, notes, doubts = find_causes(data, invoice, order, receipts)
     print("\n2. LIKELY CAUSE")
     for cause in causes:
         print(f"   {cause['cause'].upper()}: {cause['evidence']}")
@@ -219,6 +244,13 @@ def run(invoice_id, folder, ask=ask_person):
     for text in notes:
         print(f"   Note: {text}")
         note("NOTE", text)
+    for text in doubts:
+        print(f"   CAN'T TELL WHICH BILL: {text}")
+        note("CANNOT TELL", text)
+    if doubts and not causes:
+        print("\nI can't tell which bill is wrong. Nothing drafted. A person needs to check the whole PO.")
+        note("STOPPED", "Cannot tell which bill on the PO is wrong, nothing drafted")
+        return "cannot tell"
     if not causes:
         print("   No cause to raise with the vendor. Nothing drafted. A person needs to look.")
         note("STOPPED", "No cause to raise with the vendor, nothing drafted")

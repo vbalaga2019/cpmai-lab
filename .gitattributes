@@ -1,0 +1,2 @@
+# Sent emails must stay byte for byte as approved, or their fingerprint in the audit log no longer matches
+agent/outbox/** -text
