@@ -2,7 +2,7 @@
 
 **Methodology:** CPMAI Phase VI, Model Operationalization
 **Date:** 2026-12-18
-**Status:** Tests A, B and C and the quarterly review approved by the sponsor on 2026-12-18 (practice role). Other limits are still to confirm. **No model is live.** Classifier v0.1 was a no-go at the [Phase V gate](08-phase-5-evaluation-gate.md). This plan applies only if a model passes a new gate
+**Status:** Tests A, B and C, the quarterly review and nightly input checks approved by the sponsor on 2026-12-18 (practice role). Other limits are still to confirm. **No model is live.** Classifier v0.1 was a no-go at the [Phase V gate](08-phase-5-evaluation-gate.md). This plan applies only if a model passes a new gate
 **Related:** [Deployment and support plan](13-deployment-and-support-plan.md) | [MLOps and change management](10-mlops-and-change-management.md) | [Human-in-the-loop design](09-hitl-design-invoice-triage.md)
 
 **Labels:** **[Approved]** was approved by the sponsor (practice role). **[Judgment]** is a placeholder to confirm. **[Practice data]** is counted from synthetic invoices. **[Estimate]** is an assumption to confirm.
@@ -14,8 +14,8 @@
 | Check | Question it answers | How often |
 |---|---|---|
 | **Job and data checks** | Did the extract arrive complete, and did scoring finish before the payment run? | Every night, before scoring |
-| **Inputs** | Do the seven facts the model uses still look like the training data? | Weekly |
-| **Unknown vendors** | What share of invoices comes from vendors the model never saw? | Weekly |
+| **Inputs** | Do the seven facts the model uses still look like the training data? | Every night, over the last 5 working days **[Approved]** |
+| **Unknown vendors** | What share of invoices comes from vendors the model never saw? | Every night, over the last 5 working days **[Approved]** |
 | **Flag rate** | Has the share of invoices held moved, up or down? | Weekly, over the last 5 working days |
 | **Clerk overrides** | Are clerks releasing more of the model's flags? | Weekly |
 | **Seeded test invoices** | Are known bad invoices being stopped? | Weekly |
@@ -63,7 +63,7 @@ Red alerts are **P2**. They become **P1** if a wrong payment could go out in the
 | Level | Response | Deadline **[Judgment]** | Who closes it |
 |---|---|---|---|
 | **Green** | Nothing. Keep the weekly report | - | - |
-| **Amber** | Model owner looks for a cause and writes one line. Two ambers in a row on the same check are treated as red | 5 working days | Model owner |
+| **Amber** | Model owner looks for a cause and writes one line. Amber on the same check two weeks running is treated as red | 5 working days | Model owner |
 | **Red** | Follow the steps below | First look: 1 working day. Cause: 5 working days | AP process owner |
 | **Grey** | Find out why the data is missing | 5 working days | Model owner |
 
