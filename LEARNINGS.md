@@ -1783,5 +1783,5 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **A category price increase depends on the POs.** If they are out of date, price holds jump: fix the PO prices, do not retrain. If AP accepts the higher price without changing the PO, it is concept drift.
 - **A move to 2-way match is concept drift.** Billed more than received stops being an exception for those POs. The match rules need updating too, not only the model.
 - **The override rate works only if clerks apply the new policy and record a reason.** Clerks who accept every flag keep it flat and hide the problem.
-- **Two controls to add (proposed, not yet in the plan):** tell the model owner before any AP policy change, and regularly sample invoices the model did not flag.
+- **Two controls, added to the deployment plan the same day (`pm-artifacts/13-deployment-and-support-plan.md`):** tell the model owner before any AP policy change, and regularly sample invoices the model did not flag.
 - **For a sponsor:** a quiet dashboard does not prove the model is right. It can be enforcing last year's policy while every input chart looks normal.

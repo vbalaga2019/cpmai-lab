@@ -66,6 +66,8 @@ The full design is in [artifact 09](09-hitl-design-invoice-triage.md). In short:
 | Decisions on flagged invoices | I | **A** | I | I |
 | Monitoring model quality (override rate, drift, misses found later) | **A/R** | C | I | C |
 | Reviewing reports of wrong flags | **A/R** | C | I | C |
+| Notice to the model owner before an AP policy change | C | **A/R** | I | I |
+| Monthly sample of invoices the model did not flag | I | **A/R** | R | I |
 | Retraining and threshold changes | R | **A** | C | C |
 | Rollback to the match rules | C | **A** | R | I |
 | Source data quality (PO prices, receipts, supplier master) | C | C | I | **A/R** |
@@ -124,6 +126,8 @@ The last six rows were changed or added after the IT operations review.
   - time per decision
   - wrong-flag reports
   - misses found later
+  - results of the monthly sample of unflagged invoices
+  - AP policy changes planned for the next quarter
 
 ## How a clerk reports a wrong flag
 
@@ -137,6 +141,27 @@ A wrong flag comes in one of two kinds: **flagged, but fine**, or **passed, but 
 
 **Why this matters beyond fixing errors.** Phase II closed the triage model because Oracle never recorded whether a hold was chased. Reason codes and wrong-flag reports create that missing label. The practice lab showed that an answer key says what is wrong, not what to do: all 353 quantity holds whose goods arrived later were labelled "quantity short", yet the right action was to approve them. Only clerk decisions capture that.
 
+## Controls for policy changes and missed exceptions
+
+Added 2026-12-18. The override rate only shows problems a clerk can see. If AP loosens a policy, clerks release the extra flags and the rate rises. If AP tightens a policy, the invoices that should now be held never reach the queue, and the rate stays flat.
+
+**Control 1: notice before any AP policy change**
+
+- **What counts:** price or quantity tolerances, the match type (2-way or 3-way), approval limits, and the rules for invoices without a PO or possible duplicates.
+- **Notice:** the AP process owner tells the model owner and IT support in writing at least 10 working days before the change takes effect **[Judgment]**.
+- **Before the effective date:** the model owner checks whether past labels still match the new policy and re-runs the acceptance tests on cases labelled under it. IT support confirms that the Oracle match rules are being updated for the same date.
+- **If the check is not finished in time,** the queue runs rules-only from the effective date. This is safe only if the match rules already follow the new policy.
+
+**Control 2: monthly sample of invoices the model did not flag**
+
+- **Sample:** 50 invoices a month **[Judgment]** that the model passed: 25 chosen at random, and 25 close to a limit, such as a price gap just inside the tolerance.
+- **Who:** IT support draws the sample, and an AP lead checks each invoice against the PO, the receipts and current policy. The model owner does not choose or check the invoices.
+- **When:** before those invoices are paid, where timing allows, so that an error can still be stopped.
+- **If a miss is found:** log it as a "model miss" (see [How a clerk reports a wrong flag](#how-a-clerk-reports-a-wrong-flag)). Two or more misses with the same cause in one month trigger a rollback review **[Judgment]**.
+- **Limit:** a small sample finds common problems, not rare ones. Even 50 random invoices with no misses would only suggest a miss rate below about 6%, and this sample has 25.
+
+This is separate from the 5% sample of Low-band releases in [artifact 09](09-hitl-design-invoice-triage.md), which covers invoices that did reach the queue.
+
 ## Rollback plan
 
 **What rolling back means:** the review screen returns to the match rules, sorted by discount date. That is how AP works today, so no new process is needed. The previous model version is kept, but **the rules are the safe fallback**, because the previous model may be just as stale.
@@ -147,6 +172,8 @@ A wrong flag comes in one of two kinds: **flagged, but fine**, or **passed, but 
 | Override rate above 30%, or below 2% with signs of rubber-stamping | AP process owner, after the model owner reviews | 1 week |
 | Scoring fails before two payment runs in a row | AP process owner | Immediately before the next run |
 | A data change the model was not trained on (new invoice format, new ERP field) | Model owner recommends; AP process owner decides | Before the change goes live |
+| An AP policy change takes effect before the model has been checked against it | AP process owner | Before the effective date, or the same day if found late |
+| Two or more misses with the same cause in one monthly sample of unflagged invoices | AP process owner, after the model owner reviews | 1 week |
 | The sponsor withdraws approval | Controller | As directed |
 
 **Steps:**
@@ -287,3 +314,4 @@ Full results: [Clerk review app](12-clerk-review-app.md), version 11.
 6. Does IT's effort, about 2 days a month plus 5 days per Oracle update, fit inside the $15,000 a year running cost, or is that figure too low?
 7. Who in IT operations owns the job schedule, and does the company scheduler already run Oracle extracts at night?
 8. On payment-run nights, is an on-call IT contact enough, or does AP want someone available until the run completes?
+9. Are 10 working days' notice of a policy change and a monthly sample of 50 unflagged invoices right for AP, and does the AP lead have time to check the sample?
