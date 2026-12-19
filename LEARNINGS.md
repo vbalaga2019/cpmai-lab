@@ -2387,3 +2387,22 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 - **Synthetic data did not mean no personal data.** The 20-invoice test file holds my own real decisions and times. I need to decide what to do with it before the repo is made public.
 - **Drafted:** `pm-artifacts/19-privacy-impact-assessment-track-3.md`, with a clerk rule: managers see team results, and individual results are for coaching only. I approved the rule as sponsor (practice role), and four documents now match it. The rest of the assessment is still a draft.
 - **For a sponsor:** ask who the system records, not only who it decides about.
+
+**Compliance checklist: which EU AI Act tier is the supplier report in?** (December 19, 2026, `pm-artifacts/20-compliance-checklist-track-3.md`, a reading for counsel to confirm, not legal advice)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Prohibited, high risk, limited risk, minimal risk, or outside the Act? | Minimal risk | Probably outside the Act, because people set every rule in the report | Close. **Minimal risk fits the invoice classifier,** which learned its limits from examples |
+
+| Part | Likely tier | What would change it |
+|---|---|---|
+| Supplier report | Outside the Act | Replacing the count with a trained model |
+| Invoice classifier (no-go, not in use) | Minimal risk | Using it to assess people |
+| Invoice agent | Outside the Act | Adding a language model |
+| Any AI that scores clerks (not planned) | High risk | - |
+
+- **The tier depends on the use, not only the technology.** AI that monitors and evaluates people at work is on the high-risk list. The clerk rule helps keep us off it.
+- **Privacy law is the larger task.** CCPA covers employees and vendor contacts. GDPR protects sole traders, but not companies as such.
+- **0 of 15 checklist items are met.** The first one, which laws apply, has not been decided, and the rest depend on it.
+- **Laws change, so date the reading.** A 2026 amendment moved the high-risk duties to December 2, 2027. Two legal websites agree, but I could not confirm it in the official text.
+- **For a sponsor:** put "does this change the legal tier?" into change control. A new use can raise the tier with no change in code.
