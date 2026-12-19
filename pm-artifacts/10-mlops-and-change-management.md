@@ -6,7 +6,7 @@
 
 ## Decision requested
 
-1. The change board approves the **retraining guardrails once**. After that, a monthly retrain that passes them goes live as a **pre-approved standard change**.
+1. The change board approves the **retraining guardrails once**. After that, a retrain that passes them goes live as a **pre-approved standard change**. (Updated 2026-12-18: a quarterly review decides whether a retrain is needed. See the [monitoring and retraining plan](09-monitoring-and-retraining-plan.md).)
 2. Name a **model owner** who is accountable for how the model performs after go-live, not just at launch.
 3. The **match rules stay ready as the permanent fallback**.
 
@@ -19,7 +19,7 @@ MLOps is the set of routines that keeps a model working after go-live: **version
 | Part | What it means | AP example | ERP equivalent |
 |---|---|---|---|
 | Versioning | Record code, training data snapshot, model file and settings together. If any one changes, it is a new version | The 0.10 threshold is versioned with the model; the lab reproduces every file byte for byte | Transport or patch build number, but ERP does not version data |
-| Retraining | Rebuild on recent data, monthly **[Judgment]** or when monitoring raises an alarm. Each retrain is a candidate, not an automatic upgrade | It must pass the Phase V acceptance criteria, including beating the rules on a sealed test | Patch tested before production, but this change recurs and can make things worse |
+| Retraining | Rebuild on recent data when a quarterly review or an investigated alert shows it is needed. Each retrain is a candidate, not an automatic upgrade | It must pass the Phase V acceptance criteria, including beating the rules on a sealed test | Patch tested before production, but this change recurs and can make things worse |
 | Monitoring | Check system health, data drift and decision quality | Job finished before the payment run; new invoice formats; override rate and seeded-case catch rate | Job monitoring and incident tickets, but an ERP does not degrade on its own |
 | Rollback | Keep the previous version ready and switch back with one setting | Previous model, or the match rules plus the discount-date sort | Backout plan, usually easier here, but the previous model may also be stale |
 
@@ -66,7 +66,7 @@ Decision quality is the hardest layer to measure, because the truth arrives week
 
 ## Open questions for the sponsor
 
-1. How often should the model be retrained, and what drift level triggers an early retrain?
+1. How often should the model be retrained, and what drift level triggers an early retrain? **Answered 2026-12-18:** reviewed quarterly; drift starts an investigation, not a retrain.
 2. Who is the model owner, and who independently confirms each retrain passed?
 3. What is the approved threshold range?
 4. How long are old model versions and training data snapshots kept for audit?

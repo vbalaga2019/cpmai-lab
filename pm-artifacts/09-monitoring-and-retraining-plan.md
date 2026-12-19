@@ -1,0 +1,177 @@
+# Monitoring and Retraining Plan: Invoice Exception Model
+
+**Methodology:** CPMAI Phase VI, Model Operationalization
+**Date:** 2026-12-18
+**Status:** Tests A, B and C and the quarterly review approved by the sponsor on 2026-12-18 (practice role). Other limits are still to confirm. **No model is live.** Classifier v0.1 was a no-go at the [Phase V gate](08-phase-5-evaluation-gate.md). This plan applies only if a model passes a new gate
+**Related:** [Deployment and support plan](13-deployment-and-support-plan.md) | [MLOps and change management](10-mlops-and-change-management.md) | [Human-in-the-loop design](09-hitl-design-invoice-triage.md)
+
+**Labels:** **[Approved]** was approved by the sponsor (practice role). **[Judgment]** is a placeholder to confirm. **[Practice data]** is counted from synthetic invoices. **[Estimate]** is an assumption to confirm.
+
+**In one sentence:** an alert starts an investigation, not a retrain. Retraining needs a confirmed cause, and a retrained model must pass the same tests as a new one.
+
+## 1. What is monitored, and how often
+
+| Check | Question it answers | How often |
+|---|---|---|
+| **Job and data checks** | Did the extract arrive complete, and did scoring finish before the payment run? | Every night, before scoring |
+| **Inputs** | Do the seven facts the model uses still look like the training data? | Weekly |
+| **Unknown vendors** | What share of invoices comes from vendors the model never saw? | Weekly |
+| **Flag rate** | Has the share of invoices held moved, up or down? | Weekly, over the last 5 working days |
+| **Clerk overrides** | Are clerks releasing more of the model's flags? | Weekly |
+| **Seeded test invoices** | Are known bad invoices being stopped? | Weekly |
+| **Sample of unflagged invoices** | What is the model missing? | Monthly, 50 invoices |
+| **Cost and workload** | Total cost of reviews and misses, for the model and for the match rules | Monthly |
+
+The inputs, unknown vendors, flag rate and overrides are built and tested in `notebooks/10_monitor.py`. The other checks are designed, not built.
+
+**"Override" means the clerk releases an invoice the model flagged** (Approve in the clerk app). Reject in the app agrees with the model.
+
+## 2. Alert thresholds
+
+| Check | Green | Amber | Red |
+|---|---|---|---|
+| **Job and data checks** | All pass, on time | Late, but done at least 2 hours before the payment-run cut-off | Any data check fails, or not done 2 hours before the cut-off |
+| **Inputs** (shift index, each fact) | 0.10 or less | Over 0.10 | Over 0.25 |
+| **Unknown vendors** | 5% or less | Over 5% | **Over 10%** (set by the program manager) |
+| **Flag rate** (points up or down) | 2.5 or less | Over 2.5 | **Over 5 [Approved]** |
+| **Override rate** | Up by 3 points or less | Up by more than 3 points, or below 2% overall | Up by more than 10 points, or above 30% overall |
+| **Seeded test invoices** | All stopped | - | Any released |
+| **Unflagged sample** | No misses | 1 miss | 2 or more with the same cause **[Approved]** as a rollback review |
+| **Cost and workload** | Within 10% of plan | Over 10% | Over 25%, or the model costs more than the match rules |
+
+Limits without another label are **[Judgment]**. Confirm them during the 4 weeks of shadow running.
+
+- **The shift index** measures how differently two sets of values are spread. 0 means identical.
+- **Too little data is grey, not green.** The override check needs at least 30 decisions.
+- **Below 2% overrides is a warning too.** It can mean clerks are accepting flags without checking them.
+
+## 3. Who gets alerted
+
+| Check | Amber: email | Red: service desk ticket and a call or message |
+|---|---|---|
+| Job and data checks | IT support | IT on-call; AP process owner told at once; data owner if a data check failed |
+| Inputs, unknown vendors | Model owner | Model owner and data owner; AP process owner told |
+| Flag rate | Model owner | Model owner and IT support; AP process owner told |
+| Clerk overrides | Model owner, AP lead | Model owner and AP process owner |
+| Seeded invoices, unflagged sample | AP lead, model owner | AP process owner and model owner |
+| Cost and workload | AP process owner | Sponsor and Finance Controller |
+
+Red alerts are **P2**. They become **P1** if a wrong payment could go out in the next run. Names and back-ups are in the [deployment plan](13-deployment-and-support-plan.md#raci).
+
+## 4. What to do at each level
+
+| Level | Response | Deadline **[Judgment]** | Who closes it |
+|---|---|---|---|
+| **Green** | Nothing. Keep the weekly report | - | - |
+| **Amber** | Model owner looks for a cause and writes one line. Two ambers in a row on the same check are treated as red | 5 working days | Model owner |
+| **Red** | Follow the steps below | First look: 1 working day. Cause: 5 working days | AP process owner |
+| **Grey** | Find out why the data is missing | 5 working days | Model owner |
+
+**Steps for a red alert**
+
+1. **Find the cause, in this order:** the data feed, releases and settings, AP policy and invoice mix, and only then the model.
+2. **Look at 20 of the invoices behind the alert.** A dashboard shows that something moved; the invoices show why.
+3. **Protect the next payment run.** If the cause is not clear in time, the AP process owner decides whether to switch to the match rules. Check first that the same fault is not hurting the rules.
+4. **If the flag rate dropped,** sample that week's unflagged invoices, starting with those not yet paid.
+5. **Fix the cause.** Section 5 says when that means retraining.
+6. **Close it in writing:** cause, invoices affected, action, owner and a date to look again.
+
+**A red check can be closed without changing the model.** If more invoices really are wrong, a higher flag rate is correct.
+
+## 5. When to retrain
+
+| Cause found | Response | Retrain? |
+|---|---|---|
+| Broken or changed data feed | Fix the feed | **No.** It would teach the model bad data |
+| Out-of-date PO prices | Correct the POs | **No** |
+| New vendors, with normal error rates | Accept the new mix; check them separately for 4 weeks | **No** |
+| AP policy change | Relabel past cases under the new policy | **Yes,** before the policy's start date |
+| Lasting change in invoices, with worse results confirmed | Build a candidate | **Yes** |
+| The model misses a kind of problem it never learned | Keep the rule that catches it; consider a new design | **Only as a new model,** through the change board |
+
+**All four must be true before retraining starts:**
+
+1. The cause is known, and is not a data fault.
+2. Worse results are confirmed by people checking invoices, or a policy change is dated.
+3. There are enough newly labelled invoices, including at least 100 confirmed exceptions **[Judgment]**.
+4. A newly sealed test batch is ready. A batch that has been opened cannot be used again.
+
+**No automatic retraining.** A quarterly review **[Approved]** asks whether one is needed. It replaces the monthly retraining first suggested in [artifact 10](10-mlops-and-change-management.md).
+
+### Who approves
+
+| Step | Who |
+|---|---|
+| Ask for a retrain, with the cause and evidence | Model owner |
+| Approve the work | AP process owner |
+| Confirm the test results | Someone other than the model owner |
+| Approve going live: same model type, same facts, threshold in range, all tests passed | AP process owner, as a pre-approved standard change; IT support raises the record |
+| Approve going live: anything else, including any looser control | Change board, with the sponsor |
+
+## 6. How a retrained model is tested
+
+**The criteria are the [Day 7 acceptance criteria](08-phase-5-evaluation-gate.md#acceptance-criteria-and-results),** which the sponsor approved for any future model. They are fixed before testing starts.
+
+| # | Day 7 criterion | Applied to a retrained model |
+|---|---|---|
+| 1 | Beats the rules on sealed data **(essential)** | Misses fewer exceptions **and** wrongly holds no more good invoices |
+| 2 | Pays for itself **(essential)** | Net savings above $0 a year after running costs, with the rules given the same clean data |
+| 3 | Catches enough problems | 99% of exceptions or more |
+| 4 | Wastes little clerk time | 99% of holds are real problems, or more |
+| 5 | Fair to small vendors | Their good invoices are not wrongly held more often than large vendors' |
+| 6 | Holds up on messy invoices | Costs no more in mistakes than the rules |
+| 7 | Works on real invoices **(essential)** | Beats the rules on one month of real invoices |
+
+**Three more tests for replacing a model [Approved]**
+
+| # | Test | Pass mark |
+|---|---|---|
+| A | **Beats the model it replaces** | No more misses and no more false alarms, on the same sealed batch |
+| B | **Has not forgotten** | No worse than the current model on the earlier test set |
+| C | **Has not loosened a control** | The smallest price gap it holds is no higher than the current model's, unless AP policy changed |
+
+**Order of work:** lock the criteria, train on older invoices, test once on the newer sealed batch, run beside the current model for 4 weeks **[Judgment]** without clerks seeing it, then decide. Missing criterion 1, 2 or 7, or test C, is a no-go.
+
+**After replacement,** keep the old model, its training data and its settings. The match rules stay the permanent fallback. Watch the new model daily for its first 4 weeks **[Judgment]**.
+
+## 7. Worked example: the freight problem (Day 9, practice data)
+
+**Alert.** Next quarter's batch was red on five checks. The flag rate rose from 18.1% to 36.0%. (The override result used a simulated clerk.)
+
+**Cause.** The extract folded freight into the unit price, so 221 good invoices looked overpriced.
+
+**Options tested** on 1,011 later invoices with 245 real exceptions. Every version caught all 245.
+
+| Option | False alarms | Cost a year, before running cost **[Estimate]** |
+|---|---|---|
+| Do nothing | 114 | $182,437 |
+| Retrain | 68 | $151,725 |
+| **Send freight as its own field, no retraining** | **0** | **$106,324** |
+
+**Would the retrained model have passed?** No:
+
+| Test | Result | Pass? |
+|---|---|---|
+| 1. Beats the rules | Fewer false alarms (68 against 145), but not fewer misses: both missed 0. The batch was not sealed | **No** |
+| 2. Pays for itself | Only while the rules also suffered from the freight fault. With clean data, the rules cost $106,324 | **No** |
+| 3. Catches 99% | 245 of 245 | Yes |
+| 4. 99% of holds are real | 245 of 313 (78%) | **No** |
+| 5, 6, 7 and A | Fairness, messy and real invoices not tested. Better than v0.1, but not on a sealed batch | Not proven |
+| B. Has not forgotten | Same result on the earlier test set | Yes |
+| C. Has not loosened a control | Smallest price gap held rose from 2.4% to 3.1% | **No** |
+
+**Decision (sponsor, practice role, 2026-12-18): no retraining. Fix the freight field first.** After the fix, two checks stayed red for good reasons: more real exceptions, and 20 new vendors.
+
+## 8. What this plan cannot do
+
+- **It cannot tell a worse model from a worse quarter.** Only a person checking invoices can.
+- **It sees misses only through samples.** In the worked example, one $29,176 duplicate was never flagged, and no automatic check pointed to it.
+- **Its limits are tested on one normal batch and one very different one.** Small changes may go unnoticed.
+
+## Decisions needed
+
+1. **Sponsor:** approve tests A, B and C, and a quarterly review in place of monthly retraining. **Approved 2026-12-18.**
+2. **AP process owner:** confirm the amber and red limits marked **[Judgment]**, and the deadlines in section 4.
+3. **Finance Controller:** confirm the cost limits, and the dollar value of each mistake.
+4. **Sponsor:** who independently confirms test results?
+5. **Model owner:** should the flag rate be compared with recent weeks, the training data, or both? (Question 10 in the deployment plan.)
