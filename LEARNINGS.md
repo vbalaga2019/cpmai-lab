@@ -1839,3 +1839,21 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **Decision:** two of three targets were missed, so the report does not go live. One run on past invoices is allowed as a review list for AP, once the four conditions on PO prices, units of measure and analyst time are met.
 - **What would reopen it:** real invoices show a loss worth the review time, and any changed rule passes on a newly sealed batch.
 - **For a sponsor:** a no-go can still approve a small, safe next step. This one costs a one-time review and answers what synthetic data cannot: how common the problem really is.
+
+**Confusion matrix for the Window 20 report** (December 18, 2026, practice only, counted by supplier from `data/day8_sealed/opened.json`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Which is lower, precision or recall, and which does an AP manager feel first? | Precision is lower, and the AP manager feels it first | Right on both: precision 63%, recall 95% | **Precision also depends on how common the problem is, not only on the report** |
+
+| | Listed | Not listed |
+|---|---|---|
+| **Overcharging (20)** | 19 found | 1 missed |
+| **Honest (380)** | 11 wrongly listed | 369 correctly left alone |
+
+- **The scores:** precision 19 of 30 (63%), recall 19 of 20 (95%), F1 76%, accuracy 388 of 400 (97%).
+- **Accuracy is the number to distrust.** A report that listed nobody would score 95%, because 380 of 400 suppliers are honest.
+- **Low precision is felt at once; low recall is quiet.** At 1 hour per review, 11 of 30 hours go on honest suppliers. Nobody sees a missed supplier until an audit finds it.
+- **The rarer the problem, the worse the list looks.** Precision was 86% with 50 overchargers in 400 and 63% with 20. With only 4, at the same error rates, it would be about 25% (illustration).
+- **None of these scores measures speed.** Recall gives full credit to a supplier listed after 98% of its overcharge was paid, so the 24% target is still needed.
+- **For a sponsor:** when someone quotes accuracy, ask how many alerts are real and how many real cases were missed.
