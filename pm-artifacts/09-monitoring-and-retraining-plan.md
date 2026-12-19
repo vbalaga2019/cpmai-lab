@@ -49,16 +49,18 @@ Limits without another label are **[Judgment]**. Confirm them during the 4 weeks
 - **Too little data is grey, not green.** The override check needs at least 30 decisions.
 - **Below 2% overrides is a warning too.** It can mean clerks are accepting flags without checking them.
 
-## 3. Who gets alerted
+## 3. Who gets alerted, and who acts
 
-| Check | Amber: email | Red: service desk ticket and a call or message |
-|---|---|---|
-| Job, data and completeness checks | IT support | IT on-call; AP process owner told at once; data owner if a data check failed |
-| Inputs, unknown vendors | Model owner | Model owner and data owner; AP process owner told |
-| Flag rate, model or match rules | Model owner | Model owner and IT support; AP process owner told |
-| Clerk overrides | Model owner, AP lead | Model owner and AP process owner |
-| Seeded invoices, unflagged sample | AP lead, model owner | AP process owner and model owner |
-| Cost and workload | AP process owner | Sponsor and Finance Controller |
+**One person leads each alert.** The others are told, or help when asked. The leads were approved by the sponsor on 2026-12-18 (practice role).
+
+| Check | Who leads | Amber: email | Red: service desk ticket and a call or message |
+|---|---|---|---|
+| Job, data and completeness checks | **IT support** | IT support | IT on-call; AP process owner told at once; data owner if a data check failed |
+| Inputs, unknown vendors | **Model owner** | Model owner | Model owner and data owner; AP process owner told |
+| Flag rate, model or match rules | **Model owner** | Model owner | Model owner and IT support; AP process owner told |
+| Clerk overrides | **Model owner** | Model owner, AP lead | Model owner and AP process owner |
+| Seeded invoices, unflagged sample | **AP lead** | AP lead, model owner | AP lead, AP process owner and model owner |
+| Cost and workload | **AP process owner** | AP process owner | AP process owner, sponsor and Finance Controller |
 
 Red alerts are **P2**. They become **P1** if a wrong payment could go out in the next run. Names and back-ups are in the [deployment plan](13-deployment-and-support-plan.md#raci).
 
@@ -67,19 +69,19 @@ Red alerts are **P2**. They become **P1** if a wrong payment could go out in the
 | Level | Response | Deadline **[Judgment]** | Who closes it |
 |---|---|---|---|
 | **Green** | Nothing. Keep the weekly report | - | - |
-| **Amber** | Model owner looks for a cause and writes one line. Amber on the same check two weeks running is treated as red | 5 working days | Model owner |
-| **Red** | Follow the steps below | First look: 1 working day. Cause: 5 working days | AP process owner |
-| **Grey** | Find out why the data is missing | 5 working days | Model owner |
+| **Amber** | The lead looks for a cause and writes one line. Amber on the same check two weeks running is treated as red | 5 working days | The lead |
+| **Red** | The lead runs the steps below | First look: 1 working day. Cause: 5 working days | AP process owner |
+| **Grey** | The lead finds out why the data is missing | 5 working days | The lead |
 
 **Steps for a red alert**
 
-1. **Find the cause, in this order:** the data feed, releases and settings, AP policy and invoice mix, and only then the model.
-2. **Look at 20 of the invoices behind the alert.** A dashboard shows that something moved; the invoices show why.
-3. **Compare the two flag rates.** Only the model red: suspect the model, and the rules are a safe fallback. Both red: suspect the data or the business, and fix the source.
-4. **Protect the next payment run.** If the cause is not clear in time, the AP process owner decides whether to switch to the match rules. Check first that the same fault is not hurting the rules.
-5. **If the flag rate dropped,** sample that week's unflagged invoices, starting with those not yet paid.
-6. **Fix the cause.** Section 5 says when that means retraining.
-7. **Close it in writing:** cause, invoices affected, action, owner and a date to look again.
+1. **Find the cause (lead, with the data owner and AP process owner), in this order:** the data feed, releases and settings, AP policy and invoice mix, and only then the model.
+2. **Look at 20 of the invoices behind the alert (lead and AP lead).** A dashboard shows that something moved; the invoices show why.
+3. **Compare the two flag rates (model owner).** Only the model red: suspect the model, and the rules are a safe fallback. Both red: suspect the data or the business, and fix the source.
+4. **Protect the next payment run (AP process owner).** If the cause is not clear in time, the AP process owner decides whether to switch to the match rules. Check first that the same fault is not hurting the rules.
+5. **If the flag rate dropped (AP lead),** sample that week's unflagged invoices, starting with those not yet paid.
+6. **Fix the cause (whoever owns it: data owner, IT support, AP process owner or model owner).** Section 5 says when that means retraining.
+7. **Close it in writing (AP process owner):** cause, invoices affected, action, owner and a date to look again.
 
 **Overdue alerts [Approved].** An amber past its deadline becomes red. A red past its deadline goes to the sponsor the next working day.
 
