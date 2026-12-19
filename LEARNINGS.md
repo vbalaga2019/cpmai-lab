@@ -2040,6 +2040,7 @@ Not predicted.
 - **I expected a drop in savings, but savings rose while the process got worse.** The match rules were hurt more by freight than the model was, so the model looked better by comparison.
 - **The real damage was the total cost, up about $108,600 a year.** About $74,600 came from needless holds on freight. The other $34,000 or so came mostly from having more real exceptions, which no fix to the model removes.
 - **The monitor does not measure dollars. It caught the cause.** Five checks went red: both price gaps, unknown vendors, the flag rate (18.1% to 36.0%) and clerk overrides (simulated clerk).
+- **Five red checks here, six in later runs.** The match-rule check was added afterwards (next entry), and it is red on this data too. The picture below shows the earlier run.
 - **The green checks helped too.** Quantities, dates and amounts had not moved, so the problem had to be about price. Looking at the invoices then showed freight inside the unit price.
 - **Four of the five alerts needed no clerk decisions and no answer key,** so they can fire before the cost builds up.
 - **The fix cleared three alerts.** Two stayed red for true reasons: more real exceptions and 20 new vendors.
