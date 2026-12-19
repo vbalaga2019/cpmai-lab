@@ -1771,3 +1771,17 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **Claim only what the system can know.** The page cannot see whether the browser saved the file, so it says "sent to your browser", not "saved".
 - **A fix is not live until the user's screen shows it.** Chrome kept showing an old saved copy of the page until it was refreshed. A release plan needs a step that checks what users actually see.
 - **For a sponsor:** show unfinished work at the handover, when it is cheapest to fix. A message on one screen still does not replace a central log.
+
+**Data drift vs concept drift in AP** (December 18, 2026, discussion only, no code)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| AP raises the price tolerance from 2% to 5% and nobody tells the model owner. Which drift is it, and what moves first: the price gap chart, the clerk override rate, or neither? | Concept drift, and the clerk override rate moves first | Right on both. The price gap chart stays flat because suppliers have not changed their billing | **The override rate catches a looser policy only. If the policy gets tighter, the missed invoices never reach a clerk** |
+
+- **Data drift means the invoices change. Concept drift means the right answer for the same invoice changes.** The test: would AP still decide last year's invoice the same way today?
+- **A new vendor wave is mainly data drift.** The invoices look different, but a 10% overcharge is still an exception.
+- **A category price increase depends on the POs.** If they are out of date, price holds jump: fix the PO prices, do not retrain. If AP accepts the higher price without changing the PO, it is concept drift.
+- **A move to 2-way match is concept drift.** Billed more than received stops being an exception for those POs. The match rules need updating too, not only the model.
+- **The override rate works only if clerks apply the new policy and record a reason.** Clerks who accept every flag keep it flat and hide the problem.
+- **Two controls to add (proposed, not yet in the plan):** tell the model owner before any AP policy change, and regularly sample invoices the model did not flag.
+- **For a sponsor:** a quiet dashboard does not prove the model is right. It can be enforcing last year's policy while every input chart looks normal.
