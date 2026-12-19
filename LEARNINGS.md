@@ -1799,3 +1799,15 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **A believable wrong value is worse than a blank.** If missing received quantities are filled with the billed quantity, shortages disappear and the blank-field check still passes.
 - **Added to the deployment plan (`pm-artifacts/13-deployment-and-support-plan.md`):** an alert when the share flagged moves more than a third from its recent average. The limit is a judgment to confirm during shadow running.
 - **For a sponsor:** fewer alerts can look like success on a dashboard. Ask what changed before anyone reports a saving.
+
+## Day 9
+
+**Track 3: the sealed test of the Window 20 report, prediction locked before opening** (December 18, 2026, practice only, `notebooks/33_open_day9_batch.py` on `data/day8_sealed/`)
+
+| Measure | Training result | Target (unchanged) | My prediction |
+|---|---|---|---|
+| Overcharging suppliers found | 48 of 50 | All 20 | 18 of 20 |
+| Overcharge paid before listing | 24.1% | 24% or less | About 24% |
+| Honest suppliers wrongly listed | 8 of 350 (2.3%) | 3% or less (at most 11 of 380) | About 9 of 380 |
+
+- **The rule and the targets do not change after the result is seen.** If a target is missed, continuing is a separate sponsor decision, recorded with a reason.
