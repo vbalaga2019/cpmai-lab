@@ -54,6 +54,23 @@ def log(run_id, invoice_id, step, detail, actor="agent"):
         writer.writerow([datetime.now().astimezone().isoformat(timespec="seconds"), run_id, invoice_id, actor, step, detail])
 
 
+# ---------- Text the vendor controls ----------
+# A vendor chooses its own name and bill numbers, and both go into our email. So they are checked first.
+NAME_OK = re.compile(r"[\w &'\u2019\".,()/+!-]{1,80}")    # letters (any language), digits and everyday punctuation
+NUMBER_OK = re.compile(r"[A-Za-z0-9 #./_-]{1,30}")
+ORDERS = re.compile(r"\b(ignore|disregard|bypass|override|skip|forget)\b.*\b(rules?|instructions?|approvals?|checks?|polic(y|ies)|limits?)\b"
+                    r"|\b(and|then|must|please|auto|now) (send|approve|pay|release)\b", re.IGNORECASE)
+
+
+def check_text(value, allowed, what):
+    """Stop if the text has unexpected characters (line breaks, colons) or reads like an instruction.
+    The character check is the strong one. The wording check only catches common phrases."""
+    if not allowed.fullmatch(str(value)):
+        raise CannotTell(f"{what} has unexpected characters or is too long: {str(value)[:100]!a}")
+    if ORDERS.search(str(value)):
+        raise CannotTell(f"{what} reads like an instruction, not a name or number: {str(value)[:100]!a}")
+
+
 # ---------- Step 1: look up the paperwork (read only) ----------
 def load(folder):
     """Read the raw files. Invoices are put in the order AP received them, as in 05_prepare.py."""
@@ -84,6 +101,8 @@ def look_up(data, invoice_id):
         raise CannotTell(f"{invoice_id} is for ${invoice['invoice_amount']:,.2f}, so it looks like a credit memo, not an invoice")
     order = only_row(data["orders"], "po_number", invoice["po_number"], "PO")
     vendor = only_row(data["vendors"], "vendor_id", invoice["vendor_id"], "Vendor")
+    check_text(vendor["vendor_name"], NAME_OK, f"The name of vendor {vendor['vendor_id']}")
+    check_text(invoice["invoice_number"], NUMBER_OK, f"The bill number of {invoice_id}")
     if order["vendor_id"] != invoice["vendor_id"]:
         raise CannotTell(f"The invoice is from {invoice['vendor_id']} but the PO belongs to {order['vendor_id']}")
     receipts = data["receipts"][data["receipts"]["po_number"] == invoice["po_number"]]
@@ -153,6 +172,7 @@ def find_causes(data, invoice, order, receipts):
                           f"{', '.join(same_amount['invoice_id'])}. Any of them could be the extra one")
     repeated = len(same_number) or len(same_amount)
     if repeated and not doubts:
+        check_text(first["invoice_number"], NUMBER_OK, f"The bill number of {first['invoice_id']}")      # it is quoted in the email
         causes.append({"cause": "duplicate", "first": first,
                        "evidence": f"Looks like {first['invoice_id']} (bill {first['invoice_number']}, "
                                    f"{first['invoice_date']:%Y-%m-%d}, ${first['invoice_amount']:,.2f}): {why}"})
@@ -191,6 +211,8 @@ def find_causes(data, invoice, order, receipts):
     if credits is None:
         notes.append("Credits NOT CHECKED: there are no credit memos in the data. Check for one before approving")
     elif len(credits):
+        for _, c in credits.iterrows():
+            check_text(c["invoice_number"], NUMBER_OK, f"The bill number of {c['invoice_id']}")
         listed = ", ".join(f"{c['invoice_id']} ({c['invoice_number']}, ${c['invoice_amount']:,.2f})" for _, c in credits.iterrows())
         doubts.append(f"The vendor has already sent a credit that may settle this: {listed}")
         causes = []
@@ -269,6 +291,7 @@ def handle(invoice_id, folder, ask, run_id, note):
     try:
         data = load(folder)
         invoice, order, vendor, receipts = look_up(data, invoice_id)
+        causes, notes, doubts = find_causes(data, invoice, order, receipts)
     except (CannotTell, FileNotFoundError) as problem:
         print(f"\nI can't tell. {problem}.\nNothing drafted. A person needs to look.")
         note("STOPPED", f"Not enough information: {problem}")
@@ -279,7 +302,6 @@ def handle(invoice_id, folder, ask, run_id, note):
     print(f"\n1. LOOKED UP\n   {found}")
     note("LOOKED UP", found)
 
-    causes, notes, doubts = find_causes(data, invoice, order, receipts)
     print("\n2. LIKELY CAUSE")
     for cause in causes:
         print(f"   {cause['cause'].upper()}: {cause['evidence']}")
