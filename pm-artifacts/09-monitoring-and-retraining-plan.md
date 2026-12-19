@@ -64,6 +64,8 @@ Limits without another label are **[Judgment]**. Confirm them during the 4 weeks
 
 Red alerts are **P2**. They become **P1** if a wrong payment could go out in the next run. Names and back-ups are in the [deployment plan](13-deployment-and-support-plan.md#raci).
 
+**If a lead is away, their named back-up leads, with the same authority.** For the model owner, that is the back-up data scientist from the third-line support contract, not IT support or the AP lead. No one holds two roles. The AP lead has no named back-up yet (see [Decisions needed](#decisions-needed)).
+
 ## 4. What to do at each level
 
 | Level | Response | Deadline **[Judgment]** | Who closes it |
@@ -222,6 +224,7 @@ Added after the internal audit review (role play, 2026-12-18). Approved by the s
 5. **Model owner:** should the flag rate be compared with recent weeks, the training data, or both? (Question 10 in the deployment plan.)
 6. **Sponsor:** approve the changes made after the audit review. **Approved 2026-12-18.**
 7. **Data owner:** how long are the records in section 8 kept?
+8. **AP process owner:** who backs up the AP lead, who leads the seeded invoice and unflagged sample alerts? The deployment plan names no back-up for that role.
 
 ## 10. Internal audit review (role play, 2026-12-18)
 
