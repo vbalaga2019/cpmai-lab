@@ -7,8 +7,9 @@ Give it ONE flagged invoice ID. It:
   3. drafts a vendor email from a template (no AI call),
   4. STOPS and shows the draft. Only a person typing APPROVE (exactly) puts it in agent/outbox/.
      With no vendor email address, an approved draft goes to agent/waiting_for_address/ and is NOT sent.
-     A credit request over $10,000 also needs a SECOND person, on a different computer login. Until then it
-     waits in agent/waiting_for_second/. The second person runs the same command and sees the evidence again.
+     If the credit asked of one vendor passes $10,000 in 30 days, counting this request, it also needs a
+     SECOND person, on a different computer login. Until then it waits in agent/waiting_for_second/.
+     The second person runs the same command and sees the evidence again.
 
 If a fact is missing it says so and drafts nothing. It never guesses.
 It only READS data/. It writes only to those three folders and to agent/audit_log.csv.
@@ -25,7 +26,7 @@ import os
 import re
 import sys
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -39,7 +40,8 @@ OUTBOX = ROOT / "agent" / "outbox"
 WAITING = ROOT / "agent" / "waiting_for_address"      # approved, but there is nowhere to send it yet
 SECOND = ROOT / "agent" / "waiting_for_second"         # approved once, over the limit below
 AUDIT_LOG = ROOT / "agent" / "audit_log.csv"
-SECOND_APPROVER_OVER = 10_000      # dollars asked back from the vendor. Over this, two different people must approve
+SECOND_APPROVER_OVER = 10_000      # dollars asked back from one vendor. Over this, two different people must approve
+LIMIT_DAYS = 30                    # add up the requests of this many days, so a large one cannot be split into small ones
 LOG_COLUMNS = ["timestamp", "run_id", "invoice_id", "actor", "step", "detail"]
 
 
@@ -48,6 +50,10 @@ class CannotTell(Exception):
 
 
 # ---------- Audit trail ----------
+def now():
+    return datetime.now().astimezone()
+
+
 def log(run_id, invoice_id, step, detail, actor="agent"):
     """Add one line to the audit log. Lines are only ever added, never changed."""
     is_new = not AUDIT_LOG.exists()
@@ -55,7 +61,7 @@ def log(run_id, invoice_id, step, detail, actor="agent"):
         writer = csv.writer(f)
         if is_new:
             writer.writerow(LOG_COLUMNS)
-        writer.writerow([datetime.now().astimezone().isoformat(timespec="seconds"), run_id, invoice_id, actor, step, detail])
+        writer.writerow([now().isoformat(timespec="seconds"), run_id, invoice_id, actor, step, detail])
 
 
 # ---------- Text the vendor controls ----------
@@ -259,6 +265,36 @@ def credit_requested(invoice, causes):
     return round(float(sum(dollars[c["cause"]](c) for c in causes)), 2)
 
 
+def asked_recently(data, folder, vendor_id, this_invoice):
+    """What people already approved asking this vendor for in the last 30 days: {invoice ID: dollars}.
+    Read from the audit log. Refused and cancelled requests do not count; one waiting for a second approver does."""
+    with open(AUDIT_LOG, newline="", encoding="utf-8") as f:
+        lines = list(csv.DictReader(f))
+    amounts = {line["run_id"]: line["detail"].split() for line in lines if line["step"] == "AMOUNT"}     # [vendor, dollars]
+    folders = {line["run_id"]: line["detail"].removeprefix("Data folder: ") for line in lines if line["step"] == "START"}
+    approved = {}                                # the last word on each invoice
+    for line in lines:
+        if line["step"] == "DECISION" and line["detail"].startswith("APPROVED"):
+            approved[line["invoice_id"]] = line
+        elif (line["step"] == "DECISION" and line["actor"] != "agent") or line["detail"].startswith("First approval cancelled"):
+            approved.pop(line["invoice_id"], None)
+    asked = {}
+    for invoice_id, line in approved.items():
+        if invoice_id == this_invoice or datetime.fromisoformat(line["timestamp"]) < now() - timedelta(days=LIMIT_DAYS):
+            continue
+        if line["run_id"] in amounts:
+            vendor, dollars = amounts[line["run_id"]]
+        elif Path(folders[line["run_id"]]).resolve() == Path(folder).resolve():
+            # Approved before amounts were logged: work it out from the same invoice data
+            invoice, order, seller, receipts = look_up(data, invoice_id)
+            vendor, dollars = seller["vendor_id"], credit_requested(invoice, find_causes(data, invoice, order, receipts)[0])
+        else:
+            raise CannotTell(f"The log has no amount for {invoice_id}, approved from another data folder")
+        if vendor == vendor_id:
+            asked[invoice_id] = float(dollars)
+    return asked
+
+
 def draft_email(invoice, vendor, causes):
     requests = "\n\n".join(paragraph(cause, invoice) for cause in causes)
     to = address_of(vendor) or "no email address in the vendor data, clerk to add"
@@ -360,15 +396,20 @@ def handle(invoice_id, folder, ask, run_id, note):
 
     # Over the limit, two different people must approve. Is this the first or the second?
     dollars = credit_requested(invoice, causes)
-    needs_two = dollars > SECOND_APPROVER_OVER
+    note("AMOUNT", f"{vendor['vendor_id']} {dollars:.2f}")
+    asked = asked_recently(data, folder, vendor["vendor_id"], invoice_id)
+    total = round(dollars + sum(asked.values()), 2)
     pending = next(iter(sorted(SECOND.glob(f"{invoice_id}_*.txt"))), None)
+    needs_two = total > SECOND_APPROVER_OVER or pending is not None
     first = None
     if needs_two:
-        print(f"\nThis asks for ${dollars:,.2f}, over ${SECOND_APPROVER_OVER:,}: two different people must approve it.")
-        note("LIMIT", f"${dollars:,.2f} is over ${SECOND_APPROVER_OVER:,}, two approvers needed")
+        earlier = f" Already asked in the last {LIMIT_DAYS} days: " + ", ".join(f"{i} ${d:,.2f}" for i, d in asked.items()) + "." if asked else ""
+        text = f"This asks for ${dollars:,.2f}.{earlier} Vendor total ${total:,.2f}, limit ${SECOND_APPROVER_OVER:,}"
+        print(f"\n{text}.\nTwo different people must approve it.")
+        note("LIMIT", f"{text}: two approvers needed")
     if pending:
         same_text = hashlib.sha256(pending.read_bytes()).hexdigest()[:16] == fingerprint
-        first = first_approver(pending, fingerprint) if same_text and needs_two else None
+        first = first_approver(pending, fingerprint) if same_text else None
         if not first:
             pending.rename(pending.with_suffix(".cancelled"))
             print("\nThe draft no longer matches the first approval, so that approval is cancelled. Run this again to start over.")

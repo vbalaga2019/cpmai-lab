@@ -2292,6 +2292,29 @@ The first APPROVE does not release the request. A second person, on a different 
 - **The second approval is for the same draft.** If the text changed, the first approval is cancelled. If a credit arrives in between, the agent stops.
 - **The same person cannot approve twice.** A typed name would be easy to fake, so the agent uses the computer login.
 - **What this does not prove:** the two people were simulated, so two real logins are untested. Two logins also do not prove two people, if someone shares a password.
-- **Splitting still works.** Two $6,000 requests to one vendor need one approver each. A limit on each vendor's total over time would close that.
+- **Splitting still worked at this point:** two $6,000 requests to one vendor needed one approver each. The next entry closes that.
 - **One approval came before the rule.** I00374 ($12,557.80) was approved once earlier the same day, and the log is left as it was.
 - **For a sponsor:** put the second look where the money is. A few requests carry about half the dollars, so the control costs little.
+
+**30-day vendor total, so a large request cannot be split** (December 19, 2026, practice only, `agent/invoice_agent.py`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| On the main batch, 15 of 543 requests need two approvers. With a 30-day total per vendor, will that stay about the same, double, or more than double? | About double | Close, but low. It rose to 37, about 2.5 times | "More than double" was the right option. On the other two batches it was about 4 and 3 times |
+
+The agent adds up what people approved asking a vendor for in the last 30 days. If this request takes the total over $10,000, it needs a second approver.
+
+| Batch | Two approvers before | With the 30-day total | Dollars covered |
+|---|---|---|---|
+| Main, 543 drafts | 15 | 37 (7%) | 42% to 49% |
+| Development, 544 | 12 | 49 (9%) | 44% to 55% |
+| Next quarter, 303 | 10 | 29 (10%) | 57% to 63% |
+
+*Assumes every request is approved on its invoice date.*
+
+- **Example:** one vendor is asked for $6,825.20, then $5,959.50 five days later. Each is under the limit, but together they are $12,784.70, so the second needs two people.
+- **What counts:** a request waiting for its second approver does, a refused one does not.
+- **Small requests get caught too.** Once a vendor is over the limit, even a $27.00 request needs two people for up to 30 days.
+- **The log now matters more.** The total is read from the audit log, so deleting a line could hide an earlier request. In real use it must be stored where AP cannot edit it.
+- **Still open:** waiting 31 days, or a second vendor record for the same company, gets around the limit. Vendor master checks are the control for the second one.
+- **For a sponsor:** 22 more second reviews per 5,000 invoices buy a limit that is hard to dodge. The extra dollars covered are modest.
