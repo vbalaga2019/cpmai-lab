@@ -2070,3 +2070,22 @@ Not predicted.
 ![Monitor output for next quarter with the match-rule check added: overall red, six checks red and five green](pm-artifacts/10-monitor-red-six-checks.png)
 
 *Practice data, rendered from the monitor's own output on December 19, 2026. Clerk overrides come from a simulated clerk. The model and the match rules are both red.*
+
+**Runbook rehearsal: scoring failed, then the fallback was wrong too** (December 19, 2026, role play, made-up figures, `pm-artifacts/16-incident-runbook.md`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Where will the runbook let me down: who to call, when to switch to the rules, or what to tell the clerks? | When to switch to the rules | Partly right. It was clear when scoring fails twice, and weak when the data is bad | **The bigger gap was after the switch:** it did not say what to do when the rules are wrong too and the payment run is hours away |
+
+| Event | My decision | What I missed |
+|---|---|---|
+| 3:10, scoring failed twice | Check the data, then switch to the rules now and confirm by 3:45 | Telling the sponsor |
+| 3:43, the rules held 158 of 412 (38%, normally about 18%) | A problem, probably freight in the unit price | Asking for proof. The tutor supplied the check of 20 invoices |
+| 4:15, 16 of the 20 were freight, 3 were real price differences, 1 was a possible duplicate | Keep all on hold, review the 31 due today first | Saying whether the run goes ahead, and telling the Controller |
+| 9:40, the Controller asks to release the last 11 | No. Review the key supplier's invoice first | What must be true before the model goes back on |
+
+- **Recognising a pattern tells you where to look, not what to release.** Freight was the main cause, but 4 of the 20 sampled invoices had a real problem.
+- **Clerk time sets the limit.** Two clerks can review 24 invoices before the run, and 31 were due.
+- **Four changes to the runbook:** a new Card E for when the rules are wrong too, no rules on bad data, a check on the share held before a switch is confirmed, and the Controller added.
+- **What this does not prove:** it was one person, with no clock. A timed rehearsal with the real people and the Card D test are still to do.
+- **For a sponsor:** a fallback needs its own plan B, and practice is the cheap way to find that out.

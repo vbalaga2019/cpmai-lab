@@ -3,7 +3,7 @@
 **For:** whoever is on call, the AP lead, the AP process owner and the model owner
 **Methodology:** CPMAI Phase VI, Model Operationalization
 **Date:** 2026-12-18
-**Status:** Draft, not yet rehearsed. **No model is live.** Deadlines are **[Judgment]** until the sponsor confirms them
+**Status:** Draft. One tabletop walk-through by one person on 2026-12-19 (role play, not timed) led to Card E and changes to Cards A and D. Not yet rehearsed with the real people. **No model is live.** Deadlines are **[Judgment]** until the sponsor confirms them
 **Related:** [Monitoring and retraining plan](09-monitoring-and-retraining-plan.md) | [Deployment and support plan](13-deployment-and-support-plan.md)
 
 ## Start here
@@ -23,10 +23,11 @@
 | Flag rate, inputs or unknown vendors red | Card B |
 | Clerks releasing many flags (overrides red) | Card B |
 | A bad invoice was released, or a duplicate was paid | Card C |
+| Switched to the match rules, and they are holding far more or fewer than normal | Card E |
 
 **3. Three rules**
 
-- **The match rules are the fallback.** Switching to them is safe to ask for, and nobody is blamed for it.
+- **The match rules are the fallback.** Asking for the switch is safe, and nobody is blamed for it. Check that the rules are healthy first (Card D).
 - **Do not retrain, or change the threshold, during an incident.**
 - **Write down the time of every step.** Audit will ask.
 
@@ -36,11 +37,12 @@
 |---|---|---|
 | 1 | IT on-call | Check which step failed: extract (due 01:00), data checks (01:30) or scoring (03:00) |
 | 2 | IT on-call | Rerun the failed step **once** |
-| 3 | IT on-call | If it fails again, or is not ready 2 hours before the payment-run cut-off, use Card D |
+| 3 | IT on-call | **Data good:** if it fails again, or is not ready 2 hours before the payment-run cut-off, use Card D. **Data bad:** do not use Card D; go to step 6 |
 | 4 | AP lead | Tell clerks by 08:00 which queue they are working from |
 | 5 | Data owner | If a data check failed, find out what changed in the extract |
+| 6 | AP process owner | **Data bad:** warn the Controller at least 3 hours before the cut-off **[Judgment]** that the run may need a delay. The Controller decides |
 
-**Never score data that failed its checks.**
+**Never score data that failed its checks, and never run the match rules on it.** Both would be judging wrong numbers.
 
 ## Card B: the monitor is red
 
@@ -70,13 +72,31 @@
 |---|---|---|
 | 1 | AP process owner, or back-up | Give the instruction and the reason |
 | 2 | IT support | Raise an emergency change and switch the queue to "rules only". Target: 30 minutes |
-| 3 | IT support | Confirm the next queue was built by the rules |
+| 3 | IT support | Confirm the rules checked every invoice, and compare the share held with a normal night. **More than 5 points away: the switch is not confirmed. Tell the AP process owner and use Card E** |
 | 4 | AP lead | Tell clerks: same screen, no model suggestions |
 | 5 | AP process owner | Tell the sponsor |
 
-**Check first:** does the fault also hurt the rules? If it does, switching will not fix it, and the source has to be fixed.
+**Check first:** does the fault also hurt the rules? If it does, switching will not fix it. Fix the source, and use Card E until it is fixed.
 
 **Turning the model back on** needs a sponsor decision, on evidence, not only a fixed ticket.
+
+## Card E: the match rules are wrong too
+
+Use this when the model is down or not trusted, and the rules are holding far more or fewer invoices than normal.
+
+| Step | Who | Action |
+|---|---|---|
+| 1 | AP process owner | **Keep every hold. Release nothing unreviewed,** even if the cause looks obvious |
+| 2 | AP lead, or IT on-call at night | Open 20 of the held invoices beside the PO and the actual bill. Count the real problems |
+| 3 | AP process owner | Tell the Controller 3 hours before the cut-off **[Judgment]**: how many are held, how many are due today, and how many can be reviewed in time |
+| 4 | Controller | Decide: run without the held invoices, delay the run, or add an extra run later |
+| 5 | AP lead | Review invoices due today first, then those where paying late costs most, such as a supplier who may stop shipping |
+| 6 | Data owner | Fix the source |
+| 7 | AP process owner | Tell the sponsor which suppliers will be paid late, and why |
+
+**If the rules are holding far fewer than normal,** bad invoices may be getting through. Sample the invoices not held before the run, unpaid ones first.
+
+**Time check:** clerks x minutes left / minutes per invoice. Two clerks with 2 hours, at 10 minutes each, review 24.
 
 ## Message to send
 
@@ -125,6 +145,6 @@ Before any pilot, run this practice case with the real people and time it. Then 
 
 ## Open questions
 
-1. **Controller:** if scoring fails, does the payment run go ahead on the match rules? Card A assumes yes. It must be confirmed in writing.
+1. **Controller:** if scoring fails, does the payment run go ahead on the match rules? Cards A and E assume yes, without the held invoices. It must be confirmed in writing, with who decides on a delay or an extra run.
 2. **AP process owner:** who can be reached at night before a payment run?
 3. **Model owner:** should the input checks run every night instead of weekly? **Answered 2026-12-18 by the sponsor (practice role):** yes, every night, over the last 5 working days.
