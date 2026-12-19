@@ -2001,3 +2001,25 @@ Not predicted.
 - **A red check can be closed without changing the model.** It needs a named owner, a written reason and a date to look again.
 - **The monitor cannot tell a worse model from a worse quarter.** Normal overrides beside a high flag rate suggest the holds are real, but only a person checking invoices can confirm it.
 - **For a sponsor:** do not ask for an all-green dashboard. Ask who explained each red, and what they found.
+
+**Explaining the supplier listings: can an analyst tell honest from real?** (December 18, 2026, practice only, `notebooks/38_explain_listings.py`, the 30 suppliers listed in the opened sealed batch)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| From the triggering bills alone, could an analyst tell an honest supplier from a real overcharger, and what gives it away? | Yes, how steady the price gaps are | Right: steadiness is the best clue, but not proof | **Also count the orders: bills on the same order share one price, so they look steady for an innocent reason** |
+
+| Clue | Ranks a real and an honest supplier correctly |
+|---|---|
+| Steadiness: most bills at nearly the same gap | 91% |
+| Steadiness: spread of the gaps | 84% |
+| Size of the gaps | 71% |
+| Number of suspicious bills | 50%, a coin toss (every supplier is listed at exactly 5) |
+
+- **V256, real:** five orders, all 1.41% to 1.52% over, the last three almost identical. The true rate was 1.51%.
+- **V178, honest:** gaps of 1.00%, 1.03% and 1.30%, with no single rate. The five bills came from only three orders.
+- **V297, real but late:** its overcharges were spread thinly, so it took from February to November to reach 5 suspicious bills in 20. By then 10 of its 12 overcharged bills were paid.
+- **V366, honest but perfectly steady:** five bills from only two orders. This is the case that steadiness alone gets wrong.
+- **Use steadiness to decide who is checked first, not who is guilty.** The contract check stays. An agreed price rise missing from the PO would look just as steady.
+- **Idea to test later:** count different orders instead of bills. It needs a new sealed batch, so the rule is unchanged.
+- **Synthetic data flatters this clue,** because each overcharger was given one fixed rate.
+- **For a sponsor:** every name on a list should come with a reason an analyst can say out loud. If it cannot be explained, do not act on it.
