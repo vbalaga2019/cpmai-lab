@@ -5,10 +5,11 @@ Give it ONE flagged invoice ID. It:
   1. looks up the invoice, the PO and the receipts,
   2. works out the likely cause (duplicate, price variance, short quantity) with the evidence,
   3. drafts a vendor email from a template (no AI call),
-  4. STOPS and shows the draft. Only a person typing APPROVE puts it in agent/outbox/.
+  4. STOPS and shows the draft. Only a person typing APPROVE (exactly) puts it in agent/outbox/.
+     With no vendor email address, an approved draft goes to agent/waiting_for_address/ and is NOT sent.
 
 If a fact is missing it says so and drafts nothing. It never guesses.
-It only READS data/. The only places it writes are agent/outbox/ and agent/audit_log.csv.
+It only READS data/. It writes only to those two folders and to agent/audit_log.csv.
 
 Run from the project folder:
     .venv/Scripts/python.exe agent/invoice_agent.py I00374
@@ -19,6 +20,7 @@ import csv
 import getpass
 import hashlib
 import importlib
+import re
 import sys
 import uuid
 from datetime import datetime
@@ -32,6 +34,7 @@ from ap_match import PRICE_TOLERANCE                       # the 2% rule, writte
 DUPLICATE_WINDOW_DAYS = importlib.import_module("05_prepare").DUPLICATE_WINDOW_DAYS     # the pipeline's 60 days
 
 OUTBOX = ROOT / "agent" / "outbox"
+WAITING = ROOT / "agent" / "waiting_for_address"      # approved, but there is nowhere to send it yet
 AUDIT_LOG = ROOT / "agent" / "audit_log.csv"
 LOG_COLUMNS = ["timestamp", "run_id", "invoice_id", "actor", "step", "detail"]
 
@@ -68,7 +71,7 @@ def only_row(table, column, value, what):
     rows = table[table[column] == value]
     if len(rows) != 1:
         raise CannotTell(f"{what} {value}: found {len(rows)} records, expected 1")
-    blanks = [name for name in rows.columns if pd.isna(rows.iloc[0][name])]
+    blanks = [name for name in rows.columns if pd.isna(rows.iloc[0][name]) and name != "email"]    # see address_of()
     if blanks:
         raise CannotTell(f"{what} {value} has no value for: {', '.join(blanks)}")
     return rows.iloc[0]
@@ -77,6 +80,8 @@ def only_row(table, column, value, what):
 def look_up(data, invoice_id):
     """The invoice, its PO, its vendor and every receipt on that PO."""
     invoice = only_row(data["invoices"], "invoice_id", invoice_id, "Invoice")
+    if invoice["invoice_amount"] <= 0:
+        raise CannotTell(f"{invoice_id} is for ${invoice['invoice_amount']:,.2f}, so it looks like a credit memo, not an invoice")
     order = only_row(data["orders"], "po_number", invoice["po_number"], "PO")
     vendor = only_row(data["vendors"], "vendor_id", invoice["vendor_id"], "Vendor")
     if order["vendor_id"] != invoice["vendor_id"]:
@@ -93,13 +98,25 @@ def digits(number):
     return "".join(c for c in str(number) if c.isdigit()).lstrip("0")
 
 
+def find_credits(data, invoice):
+    """Credit memos (negative invoices) that may already settle this one: same PO, same amount or same bill number."""
+    credits = data["invoices"][(data["invoices"]["invoice_amount"] < 0)]
+    if credits.empty:
+        return None                              # no credits in the data at all: we cannot say there were none
+    number = digits(invoice["invoice_number"])
+    return credits[(credits["vendor_id"] == invoice["vendor_id"])
+                   & ((credits["po_number"] == invoice["po_number"])
+                      | (credits["invoice_amount"] == -invoice["invoice_amount"])
+                      | ((credits["invoice_number"].map(digits) == number) & (number != "")))]
+
+
 def find_repeats(data, invoice, order):
     """Earlier bills this one seems to repeat: the same two tests as the pipeline (05_prepare.py).
     Returns (bills with the same number, bills with the same amount, units billed on the PO so far)."""
     earlier = data["invoices"].loc[:invoice.name - 1]        # everything AP received before this one
     billed = int(earlier.loc[earlier["po_number"] == invoice["po_number"], "invoice_quantity"].sum()
                  + invoice["invoice_quantity"])
-    same_vendor = earlier[earlier["vendor_id"] == invoice["vendor_id"]]
+    same_vendor = earlier[(earlier["vendor_id"] == invoice["vendor_id"]) & (earlier["invoice_amount"] > 0)]
     number = digits(invoice["invoice_number"])
     same_number = same_vendor[same_vendor["invoice_number"].map(digits) == number] if number else same_vendor.iloc[:0]
     recent = (invoice["invoice_date"] - same_vendor["invoice_date"]).dt.days <= DUPLICATE_WINDOW_DAYS
@@ -120,7 +137,7 @@ def find_causes(data, invoice, order, receipts):
 
     # Is an earlier bill on this PO a repeat itself? Then the problem may be that bill, not this one
     on_po = data["invoices"].loc[:invoice.name - 1]
-    on_po = on_po[on_po["po_number"] == invoice["po_number"]]
+    on_po = on_po[(on_po["po_number"] == invoice["po_number"]) & (on_po["invoice_amount"] > 0)]
     suspects = [bill["invoice_id"] for _, bill in on_po.iterrows()
                 if any(len(found) for found in find_repeats(data, bill, order)[:2])]
 
@@ -168,6 +185,15 @@ def find_causes(data, invoice, order, receipts):
     # FREIGHT: the PO data holds no freight terms, so the agent must not decide who pays
     if float(invoice.get("freight_amount", 0)) > 0:
         notes.append(f"The bill includes ${invoice['freight_amount']:,.2f} of freight. The PO does not say who pays it: ask the buyer")
+
+    # CREDITS: never ask for money back that the vendor may already have credited
+    credits = find_credits(data, invoice)
+    if credits is None:
+        notes.append("Credits NOT CHECKED: there are no credit memos in the data. Check for one before approving")
+    elif len(credits):
+        listed = ", ".join(f"{c['invoice_id']} ({c['invoice_number']}, ${c['invoice_amount']:,.2f})" for _, c in credits.iterrows())
+        doubts.append(f"The vendor has already sent a credit that may settle this: {listed}")
+        causes = []
     return causes, notes, doubts
 
 
@@ -194,9 +220,16 @@ def paragraph(cause, invoice):
             f"or a credit memo if they were not shipped?")
 
 
+def address_of(vendor):
+    """The vendor's email address, or None if it is missing or is not one plain address."""
+    email = str(vendor.get("email", ""))
+    return email if re.fullmatch(r"[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+", email) else None
+
+
 def draft_email(invoice, vendor, causes):
     requests = "\n\n".join(paragraph(cause, invoice) for cause in causes)
-    return (f"To: {vendor['vendor_name']} ({vendor['vendor_id']}) - no email address in the vendor data, clerk to add\n"
+    to = address_of(vendor) or "no email address in the vendor data, clerk to add"
+    return (f"To: {vendor['vendor_name']} ({vendor['vendor_id']}) - {to}\n"
             f"Subject: Question about invoice {invoice['invoice_number']} (PO {invoice['po_number']})\n\n"
             f"Dear {vendor['vendor_name']} team,\n\n"
             f"Thank you for your invoice {invoice['invoice_number']} dated {long_date(invoice['invoice_date'])} "
@@ -212,15 +245,25 @@ def ask_person():
     if not sys.stdin.isatty():
         return None
     try:
-        return input("\nType APPROVE to send. Anything else cancels: ").strip()
+        return input("\nType APPROVE to send. Anything else cancels: ")       # exact: no extra spaces, no lower case
     except (EOFError, KeyboardInterrupt):
         return None
 
 
 def run(invoice_id, folder, ask=ask_person):
-    """Handle one invoice from start to finish. Returns how it ended."""
+    """Handle one invoice, and make sure even a crash is logged. Returns how it ended."""
     run_id = uuid.uuid4().hex[:8]                # ties together the log lines of one run
     note = lambda step, detail, actor="agent": log(run_id, invoice_id, step, detail, actor)
+    try:
+        return handle(invoice_id, folder, ask, run_id, note)
+    except Exception as problem:
+        note("STOPPED", f"Unexpected error, run abandoned: {type(problem).__name__}: {problem}")
+        print(f"\nSTOPPED: something is wrong with the data or the files ({type(problem).__name__}: {problem}).\nA person needs to look.")
+        return "error"
+
+
+def handle(invoice_id, folder, ask, run_id, note):
+    """The four steps for one invoice."""
     note("START", f"Data folder: {folder}")
 
     try:
@@ -245,21 +288,22 @@ def run(invoice_id, folder, ask=ask_person):
         print(f"   Note: {text}")
         note("NOTE", text)
     for text in doubts:
-        print(f"   CAN'T TELL WHICH BILL: {text}")
+        print(f"   CAN'T TELL: {text}")
         note("CANNOT TELL", text)
     if doubts and not causes:
-        print("\nI can't tell which bill is wrong. Nothing drafted. A person needs to check the whole PO.")
-        note("STOPPED", "Cannot tell which bill on the PO is wrong, nothing drafted")
+        print("\nI can't tell what to ask the vendor. Nothing drafted. A person needs to check the whole PO.")
+        note("STOPPED", "Cannot tell what to ask the vendor, nothing drafted")
         return "cannot tell"
     if not causes:
         print("   No cause to raise with the vendor. Nothing drafted. A person needs to look.")
         note("STOPPED", "No cause to raise with the vendor, nothing drafted")
         return "nothing to ask"
 
-    already = sorted(OUTBOX.glob(f"{invoice_id}_*.txt"))
+    already = sorted(OUTBOX.glob(f"{invoice_id}_*.txt")) + sorted(WAITING.glob(f"{invoice_id}_*.txt"))
     if already:
-        print(f"\nAn email for this invoice is already in the outbox ({already[0].name}). Not drafting another.")
-        note("STOPPED", f"Already sent: {already[0].name}")
+        where = f"{already[0].parent.name}/{already[0].name}"
+        print(f"\nAn email for this invoice was already approved ({where}). Not drafting another.")
+        note("STOPPED", f"Already approved: {where}")
         return "already sent"
 
     email = draft_email(invoice, vendor, causes)
@@ -276,12 +320,17 @@ def run(invoice_id, folder, ask=ask_person):
 
     # The approval is logged BEFORE sending. If the log cannot be written, the run fails here and nothing is sent
     note("DECISION", f"APPROVED draft {fingerprint}", getpass.getuser())
-    OUTBOX.mkdir(exist_ok=True)
-    sent = OUTBOX / f"{invoice_id}_{run_id}.txt"
-    with open(sent, "x", encoding="utf-8", newline="") as f:          # "x" = never overwrite an earlier email
+    folder_out = OUTBOX if address_of(vendor) else WAITING
+    folder_out.mkdir(exist_ok=True)
+    saved = folder_out / f"{invoice_id}_{run_id}.txt"
+    with open(saved, "x", encoding="utf-8", newline="") as f:         # "x" = never overwrite an earlier email
         f.write(email)
-    print(f"\n4. SENT (practice): {sent.relative_to(OUTBOX.parent)}")
-    note("SENT", f"{sent.name}, draft {fingerprint}")
+    if folder_out == WAITING:
+        print(f"\n4. APPROVED BUT NOT SENT: no email address for this vendor. Saved in {WAITING.name}/{saved.name}")
+        note("WAITING", f"Not sent, no vendor email address: {saved.name}, draft {fingerprint}")
+        return "waiting for address"
+    print(f"\n4. SENT (practice): {OUTBOX.name}/{saved.name}")
+    note("SENT", f"{saved.name}, draft {fingerprint}")
     return "sent"
 
 
