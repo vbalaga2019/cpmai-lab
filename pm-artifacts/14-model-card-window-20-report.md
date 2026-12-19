@@ -55,13 +55,15 @@ The development batch was used to choose the 20-bill window, so its results flat
 
 ## Fairness by supplier size
 
-| Honest suppliers wrongly listed | Development batch | Sealed test |
-|---|---|---|
-| Small | 1 of 199 (0.5%) | 1 of 197 (0.5%) |
-| Medium | 1 of 87 (1.1%) | 5 of 113 (4.4%) |
-| Large | 6 of 64 (9.4%) | 5 of 70 (7.1%) |
+| Honest suppliers wrongly listed | Development batch | Sealed test | Five later batches |
+|---|---|---|---|
+| Small | 1 of 199 (0.5%) | 1 of 197 (0.5%) | 1.5% |
+| Medium | 1 of 87 (1.1%) | 5 of 113 (4.4%) | 5.9% |
+| Large | 6 of 64 (9.4%) | 5 of 70 (7.1%) | **15.0%** |
 
-**Larger honest suppliers are wrongly listed more often in both batches.** A likely reason is that they send more bills, so the rule has more chances to list them. No fairness target was set for the report. The contract check before any contact is the main protection.
+**Larger honest suppliers are wrongly listed more often every time, and the rate varies a lot.** Plan for the highest figure, not the sealed test alone. A likely reason is that they send more bills, so the rule has more chances to list them. No fairness target was set for the report. The contract check before any contact is the main protection.
+
+**A 3% limit in every size group is possible, at a price.** Asking for 5, 6 or 7 suspicious bills (small, medium, large) met it on the five later batches. It found 90 of 100 overchargers instead of 98, and 43.9% of the overcharge was paid before listing instead of 28.9% **[Practice data]**. The rule has not been changed.
 
 ## Ownership and change
 
@@ -72,7 +74,7 @@ The development batch was used to choose the 20-bill window, so its results flat
 | Any change to the rule | Needs a newly sealed batch and a new gate decision. The current sealed batch is spent |
 | To reconsider weekly use | The run on past invoices shows a loss worth the review time, and any changed rule passes on a newly sealed batch |
 
-**Evidence:** rule in `notebooks/29_window_test.py`; sealed test in `notebooks/33_open_day9_batch.py`; result in `data/day8_sealed/opened.json`.
+**Evidence:** rule in `notebooks/29_window_test.py`; sealed test in `notebooks/33_open_day9_batch.py`; result in `data/day8_sealed/opened.json`; later fairness batches in `notebooks/36_fairness_limit.py`.
 
 ## Open questions
 

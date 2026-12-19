@@ -232,7 +232,7 @@ Before scoring, the job checks the extract. **If any check fails, it publishes t
 | Job failed or late | IT on-call | Service desk ticket at P1 or P2, and a phone alert at night |
 | Data check failed | IT support and data owner | Ticket at P2 |
 | Screen not responding (checked every 5 minutes in working hours) | IT support | Ticket at P2 |
-| Share of invoices flagged over the last 5 working days is more than a third above or below its average for the 4 weeks before **[Judgment]** | Model owner and IT support; AP process owner told | Ticket at P2 |
+| Share of invoices flagged over the last 5 working days is more than 5 percentage points above or below its average for the 4 weeks before (limit approved by the sponsor, practice role, 2026-12-18) | Model owner and IT support; AP process owner told | Ticket at P2 |
 | Weekly drift and override report | Model owner and AP process owner | Email report; no ticket unless a stop rule is hit |
 
 **When the flag-rate alert fires** (added 2026-12-18). A sudden drop is not good news until someone explains it. The checks before scoring catch blank fields, but not fields filled with a believable wrong value, and the override rate covers only invoices that were flagged.
@@ -243,6 +243,8 @@ Before scoring, the job checks the extract. **If any check fails, it publishes t
 4. **After a drop, sample that week's unflagged invoices,** starting with any not yet paid.
 
 The 4 weeks of shadow running supply the first average.
+
+**Same limit, different comparison.** The practice monitor (`notebooks/10_monitor.py`) also uses 5 points, but compares a batch with the model's training data. Comparing with recent weeks catches a sudden change. Comparing with the training data also catches a slow one, which a moving average would hide.
 
 ### Backup and recovery
 
@@ -325,4 +327,4 @@ Full results: [Clerk review app](12-clerk-review-app.md), version 11.
 7. Who in IT operations owns the job schedule, and does the company scheduler already run Oracle extracts at night?
 8. On payment-run nights, is an on-call IT contact enough, or does AP want someone available until the run completes?
 9. Are 10 working days' notice of a policy change and a monthly sample of 50 unflagged invoices right for AP, and does the AP lead have time to check the sample?
-10. Is a move of more than a third the right limit for the flag-rate alert? Shadow running will show how much the rate normally varies, including at month-end.
+10. The flag-rate limit is set at 5 points. Should the live alert compare with recent weeks, with the training data, or with both? Shadow running will show how much the rate normally varies, including at month-end.
