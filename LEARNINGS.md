@@ -1811,3 +1811,31 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 | Honest suppliers wrongly listed | 8 of 350 (2.3%) | 3% or less (at most 11 of 380) | About 9 of 380 |
 
 - **The rule and the targets do not change after the result is seen.** If a target is missed, continuing is a separate sponsor decision, recorded with a reason.
+
+**Result: one target met, two missed** (December 18, 2026, batch opened once; prediction committed first in 62b98dc)
+
+| Measure | My prediction | Sealed result | Target | Gap |
+|---|---|---|---|---|
+| Overcharging suppliers found | 18 of 20 | 19 of 20 | **Missed** | Close, and slightly better than I expected |
+| Overcharge paid before listing | About 24% | 32.1% ($6,138 of $19,097) | **Missed** | **The real miss: 8 points worse than training** |
+| Honest suppliers wrongly listed | About 9 of 380 | 11 of 380 (2.9%) | Met | Close, but 11 is the most the target allows |
+
+- **Finding suppliers held up on new data; finding them early did not.** Window 20 was picked as the best of three on the training batch, and a small batch moves more by chance. This test cannot separate the two causes.
+- **One supplier drove much of the miss.** V297 was listed after 98% of its overcharge was paid, which is 29% of all the money paid before listing. Without it the result would still be about 25%, a miss.
+- **The supplier not found (V309) cost little:** 6 overcharged bills, $65 in all.
+- **11 of the 30 suppliers listed were honest (37%), against 8 of 56 in training (14%).** The honest rate barely moved; there were fewer real overchargers to find. In real life they may be rarer still, so most of a list could be honest suppliers.
+- **The wrong listings lean to bigger suppliers:** 5 of 70 large, 5 of 113 medium, 1 of 197 small.
+- **This batch is now spent.** Any change to the rule needs a new sealed batch to prove it.
+- **For a sponsor:** a 3% error rate sounds small, but ask what share of the names on the list will be wrong. Here it was more than one in three, so a person must review each one before anyone contacts a supplier.
+
+**What should trigger retraining** (December 18, 2026, discussion only, no code)
+
+- **Each trigger gets a different action:** a schedule starts a review, a drift alert starts an investigation, and a confirmed performance drop justifies a retraining candidate. A known policy or system change is checked before its date. Nothing goes live automatically.
+- **My prediction was right: new vendors rise from 5% to 20% with normal overrides and a clean sample, so wait and check their error rate separately.** The gap: only about 5 of the 25 random invoices in the monthly sample would be from new vendors, so they need a larger sample of their own.
+- **For a sponsor:** waiting is a decision only if it has an owner, an end date and a rule for what happens next. Ask what evidence says retraining will fix the problem, because a broken feed or out-of-date PO prices need a data fix instead.
+
+**Day 9 gate: no-go for weekly live use of the Window 20 report** (December 18, 2026, practice only, approved by me as sponsor, `pm-artifacts/07-track-3-phase-1-2-gates.md`)
+
+- **Decision:** two of three targets were missed, so the report does not go live. One run on past invoices is allowed as a review list for AP, once the four conditions on PO prices, units of measure and analyst time are met.
+- **What would reopen it:** real invoices show a loss worth the review time, and any changed rule passes on a newly sealed batch.
+- **For a sponsor:** a no-go can still approve a small, safe next step. This one costs a one-time review and answers what synthetic data cannot: how common the problem really is.

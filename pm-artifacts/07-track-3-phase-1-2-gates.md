@@ -2,7 +2,7 @@
 
 **Methodology:** CPMAI Phase I (Business Understanding) and Phase II (Data Understanding)
 **Date:** 2026-12-17
-**Status:** Approved by the sponsor on 2026-12-17 (practice role). Conditions 1 to 7 are still open
+**Status:** Approved by the sponsor on 2026-12-17 (practice role). Conditions 5 to 7 are done; 1 to 4 are still open. Phase V result for the report added 2026-12-18: no-go for weekly live use
 **Supporting documents:** [Scope](07-track-3-scope-statement.md) | [Solution sketch](07-track-3-solution-sketch.md) | [Team plan](07-track-3-team-and-skills-plan.md) | [Data requirements](07-track-3-data-requirements.md)
 
 > **Practice case.** The company is fictional and the data is synthetic. These results test the method. They are not evidence for funding.
@@ -80,6 +80,26 @@ Condition 7 matters because on data we had already seen, that cutoff cut the ear
 
 **Second run result and decision (2026-12-17).** Still no cutoff qualified. The strictest, 0.99, wrongly listed 11 of 350 honest suppliers (3.1%; the target allows 10), found only 43 of 50, and let 42.2% of the overcharge be paid before listing **[Practice data]**. To match the report on honest suppliers, the model has to be slower and miss more. **Decision (sponsor, practice role): the practice model is stopped.** It goes no further, it is not in the Day 9 sealed test, and no more changes are made to it, because a further change would be tuning until it wins. Day 9 tests only the fixed Window 20 report on the sealed batch. Under the scope statement, the report standing alone counts as a successful result.
 
+## Phase V result: the report on sealed data (Day 9, 2026-12-18)
+
+The fixed Window 20 report was tested once on the sealed batch, after the rule, the targets and the prediction were committed (`notebooks/33_open_day9_batch.py`, record in `data/day8_sealed/opened.json`).
+
+| Measure | Training batch | Sealed batch | Target |
+|---|---|---|---|
+| Overcharging suppliers found | 48 of 50 | 19 of 20 | All: **missed** |
+| Overcharge paid before listing | 24.1% | 32.1% | 24% or less: **missed** |
+| Honest suppliers wrongly listed | 8 of 350 (2.3%) | 11 of 380 (2.9%) | 3% or less: met |
+| Large honest suppliers wrongly listed | 6 of 64 | 5 of 70 | Reported, no target for the report |
+
+All figures are **[Practice data]**. 11 of the 30 suppliers listed (37%) were honest.
+
+**Decision (sponsor, practice role, 2026-12-18): no-go for weekly live use.** One run on past invoices is allowed, as a review list for AP, once conditions 1 to 4 are met.
+
+- **Why no-go:** two of three targets were missed, and the targets do not change after the result is seen.
+- **Why one run is still worth doing:** the report found 19 of 20 suppliers on new data, and only real invoices can show how common steady overcharges are.
+- **Limits on that run:** an AP analyst checks each listed supplier against the contract. No supplier is contacted, and no payment is held or changed, because of the list alone.
+- **To reconsider weekly use:** the run on past invoices shows a loss worth the review time, and any changed rule passes on a newly sealed batch. This batch is spent.
+
 ## Main risks of going ahead
 
 | Risk | Response |
@@ -104,3 +124,4 @@ All three would be needed:
 | Phase I, model | No-go for funding, go as practice | Approved as recommended | 2026-12-17 |
 | Phase II, report | Conditional go (conditions 1 to 4) | Approved as recommended | 2026-12-17 |
 | Phase II, model | Conditional go as practice (conditions 5 to 7) | Approved as recommended | 2026-12-17 |
+| Phase V, report | No-go for weekly live use; one run on past invoices once conditions 1 to 4 are met | Approved as recommended | 2026-12-18 |
