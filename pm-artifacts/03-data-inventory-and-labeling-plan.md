@@ -94,7 +94,7 @@ The scorecard runs 11 checks. It caught 146 of 146 planted problems in a test fi
 |---|---|---|
 | Supplier bank accounts and tax IDs sit beside supplier names | Leave them out of the extract; take only the fields listed above | Oracle Lead |
 | Contract prices are confidential to suppliers | Store extracts only in an approved, access-controlled location; no copies on laptops or email | Oracle Lead |
-| Chase logs and email checks show which clerk did what | Agree with the Data Protection Officer, and tell the AP team, before logging starts. Use labels to measure holds, not people | AP Manager |
+| Chase logs and email checks show which clerk did what | Agree with the Data Protection Officer, and tell the AP team, before logging starts. Use labels to measure holds, not people. See the [clerk rule](19-privacy-impact-assessment-track-3.md), approved 2026-12-19 | AP Manager |
 | Access is granted for the project and never removed | Name who has access, review it each quarter, remove it at project close | Oracle Lead |
 
 ## Extract and reconciliation
@@ -213,7 +213,7 @@ Targets are set from the 50-invoice test. Each month's report shows every measur
 |---|---|---|---|
 | Two people on the same holds (kappa) | 0.16, program manager and rules | 0.8 or more **[Judgment]** | Under 0.6: stop, recalibrate, revise the guide |
 | Rule labels against the audit | 98% (kappa 0.95) | 95% or more on 200 a quarter | Find the failing case and fix the rule |
-| Each clerk against the rules, where rules decide | 54% | 90% or more | Coach with the guide's worked examples |
+| Clerks against the rules, where rules decide. Each clerk's own result is for training before go-live only, seen by the clerk and the AP lead ([clerk rule](19-privacy-impact-assessment-track-3.md)). After go-live, report the team | 54% | 90% or more | Coach with the guide's worked examples |
 | Any labeler against "everything clean" | 76% | Must beat it | Stop that labeler's work until recalibrated |
 | Duplicates, after 60 days | Rules found 1 of 2 on the day | Report separately; pool months, as numbers are small | Review the misses for a new rule |
 

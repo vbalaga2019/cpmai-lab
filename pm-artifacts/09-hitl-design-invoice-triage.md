@@ -34,7 +34,7 @@ The more money or risk an action carries, the closer the person sits to the deci
 
 1. **Segregation of duties.** The people who build the model do not approve payments, and the people who approve payments do not change the model.
 2. **Reasons, not bare scores.** Each suggestion shows a risk band and the reasons behind it (for example, "price 4% above PO; 3 similar bills from this supplier this quarter") so the clerk can check it.
-3. **Seeded test cases.** A few known-bad test invoices go into the queue each week. Track how many are caught, by clerk and by risk band.
+3. **Seeded test cases.** A few known-bad test invoices go into the queue each week. Track how many are caught, for the team and by risk band. Each clerk sees their own result ([clerk rule](19-privacy-impact-assessment-track-3.md), approved 2026-12-19).
 4. **Scoring before the payment run.** Every invoice selected for the run is scored, with time left for people to review the flags before money is released.
 5. **Fallback.** If the model is down, the queue sorts by discount date and work continues. Before go-live, the controller decides in writing whether the payment run proceeds when scoring has failed.
 6. **Decision log.** Every suggestion and decision is kept for audit.
@@ -45,7 +45,7 @@ The more money or risk an action carries, the closer the person sits to the deci
 |---|---|---|
 | Clerks override more than 30% of suggestions | The model is wrong or not trusted | Model owner reviews; the controller decides whether to pause |
 | Clerks override fewer than 2%, or agree 99% | Rubber-stamping, easy cases, or a model that just repeats the rules | Check seeded-case catch rate, review time per hold, agreement by risk band and a blind sample |
-| A seeded bad invoice is released | The review is not working | Retrain the clerk; the AP manager reviews that clerk's recent releases |
+| A seeded bad invoice is released | The review is not working | Coach the clerk. The AP lead reviews recent releases **of that type by everyone** first, and one clerk's only if the evidence points there |
 | A duplicate is paid after being flagged | The control failed | Report to the controller and audit; pause automatic sorting until fixed |
 
 **Blind sample:** each month some clerks decide a few holds without seeing the model's suggestion. If their decisions match the model, they are thinking independently. If they differ, the suggestion had been steering them.

@@ -121,13 +121,14 @@ The last six rows were changed or added after the IT operations review.
 - **Hypercare.** For the first 4 weeks of each stage **[Judgment]**, the model owner and IT support join a 15-minute daily check-in with the AP lead.
 - **Payment-run rule.** If scoring has not finished by the cut-off, the queue falls back to the match rules sorted by discount date, and the payment run proceeds. The Controller must confirm this rule in writing before go-live (open question 2 in artifact 09).
 - **Monthly review.** The AP process owner and the model owner look at:
-  - override rate by clerk and by risk band
-  - seeded-case catch rate
-  - time per decision
+  - override rate for the team and by risk band
+  - seeded-case catch rate, for the team
+  - time per decision, for the team
   - wrong-flag reports
   - misses found later
   - results of the monthly sample of unflagged invoices
   - AP policy changes planned for the next quarter
+- **No individual clerk's results go to this review.** The [clerk rule](19-privacy-impact-assessment-track-3.md) (approved 2026-12-19) keeps them for coaching, seen only by the clerk and the AP lead.
 
 ## How a clerk reports a wrong flag
 

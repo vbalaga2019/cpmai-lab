@@ -62,7 +62,7 @@
 |---|---|---|
 | 1 | AP lead | **Not yet paid:** put it on hold now. **Paid:** tell the AP process owner and start recovery with the supplier |
 | 2 | AP lead | Log it as a "model miss" or "clerk release", with the invoice number and amount |
-| 3 | AP process owner | Was it flagged? **Yes:** review that clerk's recent releases. **No:** ask the model owner why it was missed |
+| 3 | AP process owner | Was it flagged? **Yes:** review recent releases **of that type by everyone** first, and one clerk's only if the evidence points there ([clerk rule](19-privacy-impact-assessment-track-3.md)). **No:** ask the model owner why it was missed |
 | 4 | Model owner | Look for the same pattern in unpaid invoices |
 | 5 | AP process owner | If a flagged duplicate was paid, pause the model the same day (Card D) and tell the Controller and internal audit |
 

@@ -2364,3 +2364,26 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 
 - **The pattern:** faults in the agent's own logic were quick to fix in code. What is left is about who can touch the log, the code and the vendor data, and that needs people and systems outside the agent.
 - **For a sponsor:** sort the findings into fixed, partly fixed and open. Four are fixed and six are not, and a single "passed" would have hidden that.
+
+## Day 11
+
+**Which trustworthy AI principle has the lab covered least?** (December 19, 2026, a reading of the repo, not a score)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Ethical, responsible, transparent, governed or explainable? | Ethical, because we only checked fairness by vendor size | The tutor agrees with "ethical", with transparent a close second. This is a judgment | **The reason was half right.** Fairness is the ethical topic tested most, and new vendors were checked too. What is missing is harm to clerks and suppliers |
+
+| Principle | Evidence in the repo | Main gap |
+|---|---|---|
+| Governed | Gates, approvals, monitoring plan, agent rules, audit review | No mention of the EU AI Act in any project document |
+| Responsible | Human review, named roles, fallback, runbook | No real people named, nothing run live |
+| Explainable | Plain-English reasons for each flag and listing | Never tested with a real clerk |
+| Transparent | Model card, limits stated, predictions recorded | No way for suppliers to be told or to object |
+| Ethical | Fairness by vendor size, several times; new vendors separately | No review of harm to clerks or suppliers |
+
+- **Our own documents disagreed about watching clerks.** One said "measure holds, not people". Yet five measures looked at individual clerks, such as override rate by clerk.
+- **Watching can break the control it is meant to check.** Clerks who think they are being scored may stop disagreeing with the model.
+- **The bigger privacy risk is the people who use the system,** not the supplier data, which is easy to limit.
+- **Synthetic data did not mean no personal data.** The 20-invoice test file holds my own real decisions and times. I need to decide what to do with it before the repo is made public.
+- **Drafted:** `pm-artifacts/19-privacy-impact-assessment-track-3.md`, with a clerk rule: managers see team results, and individual results are for coaching only. I approved the rule as sponsor (practice role), and four documents now match it. The rest of the assessment is still a draft.
+- **For a sponsor:** ask who the system records, not only who it decides about.
