@@ -2,7 +2,7 @@
 
 **Methodology:** CPMAI Phase VI, Model Operationalization
 **Date:** 2026-12-18
-**Status:** Tests A, B and C, the quarterly review and nightly input checks approved by the sponsor on 2026-12-18 (practice role). Other limits are still to confirm. Changed after an internal audit review (role play). The sponsor approved those changes as a design on 2026-12-18; they are not built, and **audit has not signed off**. **No model is live.** Classifier v0.1 was a no-go at the [Phase V gate](08-phase-5-evaluation-gate.md). This plan applies only if a model passes a new gate
+**Status:** Tests A, B and C, the quarterly review and nightly input checks approved by the sponsor on 2026-12-18 (practice role). Other limits are still to confirm. Changed after an internal audit review (role play). The sponsor approved those changes as a design on 2026-12-18. The match-rule check and the run record are built for practice; the rest are not. **Audit has not signed off.** **No model is live.** Classifier v0.1 was a no-go at the [Phase V gate](08-phase-5-evaluation-gate.md). This plan applies only if a model passes a new gate
 **Related:** [Deployment and support plan](13-deployment-and-support-plan.md) | [MLOps and change management](10-mlops-and-change-management.md) | [Human-in-the-loop design](09-hitl-design-invoice-triage.md)
 
 **Labels:** **[Approved]** was approved by the sponsor (practice role). **[Judgment]** is a placeholder to confirm. **[Practice data]** is counted from synthetic invoices. **[Estimate]** is an assumption to confirm.
@@ -18,13 +18,13 @@
 | **Inputs** | Do the seven facts the model uses still look like the training data? | Every night, over the last 5 working days **[Approved]** |
 | **Unknown vendors** | What share of invoices comes from vendors the model never saw? | Every night, over the last 5 working days **[Approved]** |
 | **Flag rate** | Has the share of invoices held moved, up or down? | Weekly, over the last 5 working days |
-| **Match-rule flag rate** [Approved, not built] | Is the fallback still healthy? | Weekly, over the last 5 working days |
+| **Match-rule flag rate** [Approved, built for practice] | Is the fallback still healthy? | Weekly, over the last 5 working days |
 | **Clerk overrides** | Are clerks releasing more of the model's flags? | Weekly |
 | **Seeded test invoices** | Are known bad invoices being stopped? | Weekly |
 | **Sample of unflagged invoices** | What is the model missing? | Monthly, 50 invoices |
 | **Cost and workload** | Total cost of reviews and misses, for the model and for the match rules | Monthly |
 
-The inputs, unknown vendors, flag rate and overrides are built and tested in `notebooks/10_monitor.py`. The other checks are designed, not built.
+The inputs, unknown vendors, both flag rates and overrides are built and tested in `notebooks/10_monitor.py`. Nothing schedules them yet. The other checks are designed, not built.
 
 **"Override" means the clerk releases an invoice the model flagged** (Approve in the clerk app). Reject in the app agrees with the model.
 
@@ -75,10 +75,11 @@ Red alerts are **P2**. They become **P1** if a wrong payment could go out in the
 
 1. **Find the cause, in this order:** the data feed, releases and settings, AP policy and invoice mix, and only then the model.
 2. **Look at 20 of the invoices behind the alert.** A dashboard shows that something moved; the invoices show why.
-3. **Protect the next payment run.** If the cause is not clear in time, the AP process owner decides whether to switch to the match rules. Check first that the same fault is not hurting the rules.
-4. **If the flag rate dropped,** sample that week's unflagged invoices, starting with those not yet paid.
-5. **Fix the cause.** Section 5 says when that means retraining.
-6. **Close it in writing:** cause, invoices affected, action, owner and a date to look again.
+3. **Compare the two flag rates.** Only the model red: suspect the model, and the rules are a safe fallback. Both red: suspect the data or the business, and fix the source.
+4. **Protect the next payment run.** If the cause is not clear in time, the AP process owner decides whether to switch to the match rules. Check first that the same fault is not hurting the rules.
+5. **If the flag rate dropped,** sample that week's unflagged invoices, starting with those not yet paid.
+6. **Fix the cause.** Section 5 says when that means retraining.
+7. **Close it in writing:** cause, invoices affected, action, owner and a date to look again.
 
 **Overdue alerts [Approved].** An amber past its deadline becomes red. A red past its deadline goes to the sponsor the next working day.
 
@@ -170,7 +171,7 @@ Red alerts are **P2**. They become **P1** if a wrong payment could go out in the
 
 ## 8. Evidence, and control over this plan
 
-Added after the internal audit review (role play, 2026-12-18). Approved by the sponsor as a design on 2026-12-18 (practice role). Not yet built.
+Added after the internal audit review (role play, 2026-12-18). Approved by the sponsor as a design on 2026-12-18 (practice role). Only the run record is built, for practice: `10_monitor.py` saves one file per run in `data/monitor_runs/`.
 
 **What is kept for every run**
 
@@ -226,9 +227,9 @@ Added after the internal audit review (role play, 2026-12-18). Approved by the s
 
 | # | Finding | Why it matters | Rating | Changed in this plan | Still needed |
 |---|---|---|---|---|---|
-| 1 | **The monitor leaves no evidence.** `10_monitor.py` prints to the screen and saves nothing | Nobody can prove a check ran, or what it showed | **High** | Section 8: run record | Build it. Owner: model owner |
+| 1 | **The monitor leaves no evidence.** `10_monitor.py` prints to the screen and saves nothing | Nobody can prove a check ran, or what it showed | **High** | Section 8: run record, built for practice | Storage the model owner cannot edit. Owner: IT support |
 | 2 | **Nothing proves every invoice was scored** | An invoice left out is never flagged and never sampled | **High** | Section 1: completeness check | Build it. Owner: IT support |
-| 3 | **The fallback was not monitored.** In the freight test the match rules had 273 false alarms against the model's 221 | We could switch to rules that are failing too | **High** | Section 1: match-rule flag rate | Build it. Owner: model owner |
+| 3 | **The fallback was not monitored.** In the freight test the match rules had 273 false alarms against the model's 221 | We could switch to rules that are failing too | **High** | Section 1: match-rule flag rate, built for practice | Run it on a schedule. Owner: IT support |
 | 4 | **The model owner could close their own ambers,** with no review | Self-review | Medium | Section 8: monthly review by the AP lead | Approved. Show it working |
 | 5 | **No control over changing a limit** | An alert could be silenced by moving its limit | **High** | Section 8: approvals, and no change while an alert is open | Approved. Show one change traced to its approval |
 | 6 | **No consequence for a late response** | Deadlines without escalation are not a control | Medium | Section 4: overdue alerts | Approved. Show it working |

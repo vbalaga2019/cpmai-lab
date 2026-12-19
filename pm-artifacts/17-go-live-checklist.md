@@ -30,7 +30,7 @@
 | 10 | Approved hosting, with DEV, TEST and PROD | IT acceptance | IT support | **No** |
 | 11 | Decision log in a central database, and a restore tested | Test record | IT support | **No.** The practice app keeps it in one browser |
 | 12 | Nightly job scheduled, with data checks that fail safe | Test record | IT support | **No** |
-| 13 | All ten monitoring checks running and saving a record, and each alert made to fire once | Test record | Model owner, IT support | **No.** Four are built, not scheduled |
+| 13 | All ten monitoring checks running and saving a record, and each alert made to fire once | Test record | Model owner, IT support | **No.** Five are built, not scheduled |
 | 14 | Switch to the rules and back, in TEST and PROD, in under 30 minutes | Timed test | IT support | **No** |
 | 15 | Incident runbook rehearsed, including reaching the AP process owner at night | Timed rehearsal | AP process owner | **No.** Drafted only |
 | 16 | IT accepts support | Signed handover | IT support | **No** |

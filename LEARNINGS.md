@@ -2048,3 +2048,20 @@ Not predicted.
 ![Monitor output for next quarter: overall red, five checks red and five green](pm-artifacts/10-monitor-red.png)
 
 *Practice data, rendered from the monitor's own output. Clerk overrides come from a simulated clerk. Invoices held doubled, from 18% to 36%, after suppliers began billing freight separately.*
+
+**Is the fallback healthy too? Match-rule check and run records added to the monitor** (December 18, 2026, practice only, `notebooks/10_monitor.py`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| On next quarter's data, before the freight fix, is the match-rule check green, amber or red? | Red | Right. It rose from 18.1% to 38.6%, a bigger jump than the model's (36.0%) | I did not say whether I would still switch to the rules. **Here, no: both are red for the same reason** |
+
+| Batch | Model flag rate | Match-rule flag rate |
+|---|---|---|
+| Test set | Green, 18.0% | Green, 18.0% |
+| Next quarter | Red, 36.0% | Red, 38.6% |
+| Next quarter, freight separate | Red, 24.9% | Red, 25.0% |
+
+- **Compare the model with its fallback.** If only the model is red, suspect the model and use the rules. If both are red, suspect the data or the business, and fix the source.
+- **Every run now leaves a record:** all results, green ones included, the limits in force, and fingerprints of the model, the batch and the script.
+- **A record is only as good as where it is kept.** These are ordinary files that someone could edit, so the audit finding is partly closed, not closed.
+- **For a sponsor:** before ordering a fallback, ask whether the fallback is working.

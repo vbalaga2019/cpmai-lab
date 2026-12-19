@@ -1,0 +1,253 @@
+{
+  "run_at_utc": "2026-12-19T04:56:37+00:00",
+  "model": "classifier_v0.1",
+  "model_fingerprint": "b7d7bbe189472ea4dfc57cd9c796a15db42af4877c47f0246eff5055b74c5fec",
+  "threshold": 0.1,
+  "limits_amber_red": {
+    "input shift index": [
+      0.1,
+      0.25
+    ],
+    "unknown vendors": [
+      0.05,
+      0.1
+    ],
+    "flag rate, model and match rules": [
+      0.025,
+      0.05
+    ],
+    "override rise": [
+      0.03,
+      0.1
+    ]
+  },
+  "minimum_decisions": 30,
+  "monitor_fingerprint": "11ff30e277985fbb1628bdb562c734cfe8af5d2b9566ce4691adf335a97368be",
+  "results": [
+    {
+      "batch": "TEST SET",
+      "invoices": 5000,
+      "batch_fingerprint": "4b6b4e253958622c3a4e44cec6614c2fe513aa606c5724e7b556101cbae9f81f",
+      "clerk_decisions": "SIMULATED",
+      "overall": "GREEN",
+      "checks": [
+        {
+          "check": "Input: price_variance_pct",
+          "status": "GREEN",
+          "result": "shift index 0.00",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: price_variance_usd",
+          "status": "GREEN",
+          "result": "shift index 0.01",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: quantity_variance",
+          "status": "GREEN",
+          "result": "shift index 0.02",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: days_po_to_invoice",
+          "status": "GREEN",
+          "result": "shift index 0.00",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: days_receipt_to_invoice",
+          "status": "GREEN",
+          "result": "shift index 0.00",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: invoice_amount",
+          "status": "GREEN",
+          "result": "shift index 0.02",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: possible_duplicate",
+          "status": "GREEN",
+          "result": "shift index 0.00",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Unknown vendors",
+          "status": "GREEN",
+          "result": "0.0% of invoices",
+          "red when": "over 10%"
+        },
+        {
+          "check": "Flag rate",
+          "status": "GREEN",
+          "result": "18.1% -> 18.0% (-0.1 points)",
+          "red when": "moves over 5 points"
+        },
+        {
+          "check": "Match-rule flag rate",
+          "status": "GREEN",
+          "result": "18.1% -> 18.0% (-0.1 points)",
+          "red when": "moves over 5 points"
+        },
+        {
+          "check": "Clerk overrides",
+          "status": "GREEN",
+          "result": "6.1% -> 5.8% (-0.3 points)",
+          "red when": "rises over 10 points"
+        }
+      ]
+    },
+    {
+      "batch": "NEXT QUARTER",
+      "invoices": 2000,
+      "batch_fingerprint": "4446f96178364bd74181eef321a46514a160feb0f3d47eb4e2f5b34c42b32ac6",
+      "clerk_decisions": "SIMULATED",
+      "overall": "RED",
+      "checks": [
+        {
+          "check": "Input: price_variance_pct",
+          "status": "RED",
+          "result": "shift index 0.43",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: price_variance_usd",
+          "status": "RED",
+          "result": "shift index 0.28",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: quantity_variance",
+          "status": "GREEN",
+          "result": "shift index 0.02",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: days_po_to_invoice",
+          "status": "GREEN",
+          "result": "shift index 0.01",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: days_receipt_to_invoice",
+          "status": "GREEN",
+          "result": "shift index 0.02",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: invoice_amount",
+          "status": "GREEN",
+          "result": "shift index 0.01",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: possible_duplicate",
+          "status": "GREEN",
+          "result": "shift index 0.00",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Unknown vendors",
+          "status": "RED",
+          "result": "24.4% of invoices",
+          "red when": "over 10%"
+        },
+        {
+          "check": "Flag rate",
+          "status": "RED",
+          "result": "18.1% -> 36.0% (+17.9 points)",
+          "red when": "moves over 5 points"
+        },
+        {
+          "check": "Match-rule flag rate",
+          "status": "RED",
+          "result": "18.1% -> 38.6% (+20.6 points)",
+          "red when": "moves over 5 points"
+        },
+        {
+          "check": "Clerk overrides",
+          "status": "RED",
+          "result": "6.1% -> 32.2% (+26.1 points)",
+          "red when": "rises over 10 points"
+        }
+      ]
+    },
+    {
+      "batch": "NEXT QUARTER, FREIGHT SEPARATE",
+      "invoices": 2000,
+      "batch_fingerprint": "74da8a4a1695d5f57290fabf24340c77eec3d9abfa86bfd983d003de2d9842b1",
+      "clerk_decisions": "SIMULATED",
+      "overall": "RED",
+      "checks": [
+        {
+          "check": "Input: price_variance_pct",
+          "status": "GREEN",
+          "result": "shift index 0.02",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: price_variance_usd",
+          "status": "GREEN",
+          "result": "shift index 0.03",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: quantity_variance",
+          "status": "GREEN",
+          "result": "shift index 0.02",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: days_po_to_invoice",
+          "status": "GREEN",
+          "result": "shift index 0.01",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: days_receipt_to_invoice",
+          "status": "GREEN",
+          "result": "shift index 0.02",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: invoice_amount",
+          "status": "GREEN",
+          "result": "shift index 0.01",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Input: possible_duplicate",
+          "status": "GREEN",
+          "result": "shift index 0.00",
+          "red when": "over 0.25"
+        },
+        {
+          "check": "Unknown vendors",
+          "status": "RED",
+          "result": "24.4% of invoices",
+          "red when": "over 10%"
+        },
+        {
+          "check": "Flag rate",
+          "status": "RED",
+          "result": "18.1% -> 24.9% (+6.9 points)",
+          "red when": "moves over 5 points"
+        },
+        {
+          "check": "Match-rule flag rate",
+          "status": "RED",
+          "result": "18.1% -> 25.0% (+6.9 points)",
+          "red when": "moves over 5 points"
+        },
+        {
+          "check": "Clerk overrides",
+          "status": "GREEN",
+          "result": "6.1% -> 5.8% (-0.3 points)",
+          "red when": "rises over 10 points"
+        }
+      ]
+    }
+  ]
+}
