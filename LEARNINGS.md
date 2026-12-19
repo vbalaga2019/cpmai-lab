@@ -2066,3 +2066,7 @@ Not predicted.
 - **Every run now leaves a record:** all results, green ones included, the limits in force, and fingerprints of the model, the batch and the script.
 - **A record is only as good as where it is kept.** These are ordinary files that someone could edit, so the audit finding is partly closed, not closed.
 - **For a sponsor:** before ordering a fallback, ask whether the fallback is working.
+
+![Monitor output for next quarter with the match-rule check added: overall red, six checks red and five green](pm-artifacts/10-monitor-red-six-checks.png)
+
+*Practice data, rendered from the monitor's own output on December 19, 2026. Clerk overrides come from a simulated clerk. The model and the match rules are both red.*
