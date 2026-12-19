@@ -3,7 +3,7 @@
 **For:** the sponsor, the Controller and the AP process owner
 **Methodology:** CPMAI Phase VI, Model Operationalization
 **Date:** 2026-12-19
-**Status:** Practice only, synthetic data. The agent is not connected to email or the ERP. The rules in sections 1 to 3 are built. The sponsor approved the changes in section 4 **as a design** on 2026-12-19 (practice role). **None of them is built**
+**Status:** Practice only, synthetic data. The agent is not connected to email or the ERP. The rules in sections 1 to 3 are built. The sponsor approved the changes in section 4, including the code bypass control, **as a design** on 2026-12-19 (practice role). **None of them is built**
 **Related:** [The agent](../agent/invoice_agent.py) | [Incident runbook](16-incident-runbook.md) | [Deployment and support plan](13-deployment-and-support-plan.md)
 
 **In one sentence:** the agent gathers evidence and drafts an email; people decide, and nothing is released without a typed approval.
@@ -63,7 +63,7 @@ Each was tested on a separate copy of the log and folders. The practice evidence
 
 ### Other risks noted
 
-- **Code bypass, open.** Anyone who can run or change the script can pass an approval in through code and skip the keyboard check. Claude entered the five practice decisions this way, on the user's instruction, and the log says so. Proposed control, not yet approved: AP staff can use the agent but not change it or call its code, and IT support releases every change. Owner: IT support.
+- **Code bypass, open.** Anyone who can run or change the script can pass an approval in through code and skip the keyboard check. Claude entered the five practice decisions this way, on the user's instruction, and the log says so. Control, approved as a design on 2026-12-19 and not built: AP staff can use the agent but not change it or call its code, and IT support releases every change. Owner: IT support.
 - Waiting 31 days, or using a second vendor record for the same company, gets around the 30-day total.
 - The agent does not check that an invoice was flagged before it starts.
 - Credits cannot be checked, because the data has none. The screen says so.
@@ -71,7 +71,7 @@ Each was tested on a separate copy of the log and folders. The practice evidence
 
 ## 5. Conditions before real use
 
-1. Changes **1a, 2a, 2b, 3a, 3b and 3c** are in place and proven.
+1. Changes **1a, 2a, 2b, 3a, 3b and 3c** are in place and proven, and so is the **code bypass** control: AP staff cannot change the agent or call its code.
 2. Real people have used the approval step, including two real logins for a request over the limit.
 3. A way to stop the agent is named in the [incident runbook](16-incident-runbook.md), with who may use it.
 4. A go/no-go decision is made by the sponsor. Finishing this list is not approval.
