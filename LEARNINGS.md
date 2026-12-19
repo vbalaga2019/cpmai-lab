@@ -2138,3 +2138,36 @@ Not predicted.
 - **Stop on a spike.** If the share of invoices held is more than 5 points from normal, the agent drafts nothing until the cause is found.
 - **Test the gate.** Slip in a few wrong drafts and count how many clerks catch.
 - **For a sponsor:** ask what is the worst it can do in one night, who can stop it, and whether we could prove what it sent.
+
+**What an AP agent should never decide alone** (December 19, 2026, concept only, nothing built)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| A sponsor wants the agent to release holds under $100 on its own. Approve, refuse, or approve with conditions, and which matters most? | Approve with conditions; a daily limit per supplier matters most | Approving with conditions is sound, and the limit stops splitting | **A proven, listed reason comes first.** A limit caps the loss but does not check that the release is right. $99 a day for 250 days is $24,750 |
+
+**The rule:** never alone if it moves money, changes who gets paid, accepts a liability or weakens a control.
+
+| The controller's list | The auditor's list |
+|---|---|
+| Release a hold or a payment | Change its own permissions, limits or tolerances |
+| Create a supplier or change bank details | Approve work it prepared |
+| Accept a price increase, credit or settlement | Override a failed match or a control |
+| Write off a difference or post a manual journal | Clear a possible duplicate or a fraud concern |
+| Decide an accrual or an accounting period | Edit or delete its log |
+| Pay early, late or out of turn | Turn itself back on after an incident |
+
+**Three traps**
+- **Splitting:** ten releases of $900 get around a $5,000 limit. Set limits per supplier and over time, not only per invoice.
+- **Two agents are not two people.** They can share the same fault, as the model and the match rules did with freight.
+- **Doing nothing is a decision too.** A waiting invoice can be paid late, so set a deadline to hand over to a person.
+
+**Conditions for small releases, in order**
+1. Only for a proven, listed reason, such as freight shown on the bill, allowed by the PO, with the goods price matching exactly.
+2. A limit per supplier, per day and per month.
+3. A total daily cap, and a stop on a spike.
+4. Never for possible duplicates, new suppliers or recent bank changes.
+5. A person checks a random sample each week.
+
+- **Define "$100".** It should mean the difference being held, with a cap on the invoice too.
+- **This is a tolerance, not the agent's judgment.** The controller decides once, in writing, and the ERP enforces it. If the reason can be written as a rule, an agent may not be needed at all.
+- **For a sponsor:** you can delegate the work to an agent, but not the accountability.
