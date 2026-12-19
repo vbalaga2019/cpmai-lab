@@ -1,0 +1,268 @@
+"""
+Invoice follow-up agent (practice only, synthetic data, runs offline).
+
+Give it ONE flagged invoice ID. It:
+  1. looks up the invoice, the PO and the receipts,
+  2. works out the likely cause (duplicate, price variance, short quantity) with the evidence,
+  3. drafts a vendor email from a template (no AI call),
+  4. STOPS and shows the draft. Only a person typing APPROVE puts it in agent/outbox/.
+
+If a fact is missing it says so and drafts nothing. It never guesses.
+It only READS data/. The only places it writes are agent/outbox/ and agent/audit_log.csv.
+
+Run from the project folder:
+    .venv/Scripts/python.exe agent/invoice_agent.py I00374
+    .venv/Scripts/python.exe agent/invoice_agent.py I00392 --data data/next_quarter
+"""
+import argparse
+import csv
+import getpass
+import hashlib
+import importlib
+import sys
+import uuid
+from datetime import datetime
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "notebooks"))
+from ap_match import PRICE_TOLERANCE                       # the 2% rule, written once for every script
+DUPLICATE_WINDOW_DAYS = importlib.import_module("05_prepare").DUPLICATE_WINDOW_DAYS     # the pipeline's 60 days
+
+OUTBOX = ROOT / "agent" / "outbox"
+AUDIT_LOG = ROOT / "agent" / "audit_log.csv"
+LOG_COLUMNS = ["timestamp", "run_id", "invoice_id", "actor", "step", "detail"]
+
+
+class CannotTell(Exception):
+    """A fact is missing or does not fit, so the agent must stop and hand over to a person."""
+
+
+# ---------- Audit trail ----------
+def log(run_id, invoice_id, step, detail, actor="agent"):
+    """Add one line to the audit log. Lines are only ever added, never changed."""
+    is_new = not AUDIT_LOG.exists()
+    with open(AUDIT_LOG, "a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        if is_new:
+            writer.writerow(LOG_COLUMNS)
+        writer.writerow([datetime.now().astimezone().isoformat(timespec="seconds"), run_id, invoice_id, actor, step, detail])
+
+
+# ---------- Step 1: look up the paperwork (read only) ----------
+def load(folder):
+    """Read the raw files. Invoices are put in the order AP received them, as in 05_prepare.py."""
+    invoices = pd.read_csv(folder / "invoices.csv", parse_dates=["invoice_date"], dtype={"invoice_number": str})
+    receipts = pd.concat([pd.read_csv(folder / name, parse_dates=["receipt_date"])
+                          for name in ["goods_receipts.csv", "late_receipts.csv"]])
+    return {"invoices": invoices.sort_values(["invoice_date", "invoice_id"]).reset_index(drop=True),
+            "orders": pd.read_csv(folder / "purchase_orders.csv", parse_dates=["po_date"]),
+            "receipts": receipts,
+            "vendors": pd.read_csv(folder / "vendors.csv")}
+
+
+def only_row(table, column, value, what):
+    """Find exactly one matching row. None, two, or one with a blank in it means we cannot be sure."""
+    rows = table[table[column] == value]
+    if len(rows) != 1:
+        raise CannotTell(f"{what} {value}: found {len(rows)} records, expected 1")
+    blanks = [name for name in rows.columns if pd.isna(rows.iloc[0][name])]
+    if blanks:
+        raise CannotTell(f"{what} {value} has no value for: {', '.join(blanks)}")
+    return rows.iloc[0]
+
+
+def look_up(data, invoice_id):
+    """The invoice, its PO, its vendor and every receipt on that PO."""
+    invoice = only_row(data["invoices"], "invoice_id", invoice_id, "Invoice")
+    order = only_row(data["orders"], "po_number", invoice["po_number"], "PO")
+    vendor = only_row(data["vendors"], "vendor_id", invoice["vendor_id"], "Vendor")
+    if order["vendor_id"] != invoice["vendor_id"]:
+        raise CannotTell(f"The invoice is from {invoice['vendor_id']} but the PO belongs to {order['vendor_id']}")
+    receipts = data["receipts"][data["receipts"]["po_number"] == invoice["po_number"]]
+    if receipts["received_quantity"].isna().any() or receipts["receipt_date"].isna().any():
+        raise CannotTell(f"A receipt on {invoice['po_number']} has no quantity or no date")
+    return invoice, order, vendor, receipts
+
+
+# ---------- Step 2: find the cause, with evidence ----------
+def digits(number):
+    """INV-12445, 12445 and 00012445 are all the same bill number: 12445."""
+    return "".join(c for c in str(number) if c.isdigit()).lstrip("0")
+
+
+def find_causes(data, invoice, order, receipts):
+    """Run all three checks every time, so a second problem is not missed.
+    Returns the causes to raise with the vendor (most serious first) and notes for the clerk."""
+    causes, notes = [], []
+    qty = int(invoice["invoice_quantity"])
+    price, po_price = float(invoice["invoice_unit_price"]), float(order["po_unit_price"])
+
+    # Earlier bills: everything AP received before this one
+    earlier = data["invoices"].loc[:invoice.name - 1]
+    billed = int(earlier.loc[earlier["po_number"] == invoice["po_number"], "invoice_quantity"].sum()) + qty
+
+    # DUPLICATE: the same two tests as the pipeline (05_prepare.py)
+    same_vendor = earlier[earlier["vendor_id"] == invoice["vendor_id"]]
+    number = digits(invoice["invoice_number"])
+    same_number = same_vendor[same_vendor["invoice_number"].map(digits) == number] if number else same_vendor.iloc[:0]
+    recent = (invoice["invoice_date"] - same_vendor["invoice_date"]).dt.days <= DUPLICATE_WINDOW_DAYS
+    same_amount = same_vendor[(same_vendor["invoice_amount"] == invoice["invoice_amount"]) & recent]
+    if billed <= order["po_quantity"]:
+        same_amount = same_amount.iloc[:0]       # equal part-deliveries repeat the amount but stay within the order
+    if len(same_number) or len(same_amount):
+        first = (same_number if len(same_number) else same_amount).iloc[-1]
+        why = "same bill number" if len(same_number) else "same amount, and the PO is now billed beyond what was ordered"
+        causes.append({"cause": "duplicate", "first": first,
+                       "evidence": f"Looks like {first['invoice_id']} (bill {first['invoice_number']}, "
+                                   f"{first['invoice_date']:%Y-%m-%d}, ${first['invoice_amount']:,.2f}): {why}"})
+
+    # PRICE VARIANCE: billed more than 2% above the PO price
+    gap_pct = round((price / po_price - 1) * 100, 4)
+    if gap_pct > PRICE_TOLERANCE * 100:
+        gap_usd = round((price - po_price) * qty, 2)
+        causes.append({"cause": "price variance", "gap_usd": gap_usd, "price": price, "po_price": po_price,
+                       "evidence": f"Billed ${price:,.2f} a unit, PO says ${po_price:,.2f}: {gap_pct:.1f}% over "
+                                   f"(limit {PRICE_TOLERANCE:.0%}), ${gap_usd:,.2f} on {qty:,} units"})
+
+    # SHORT QUANTITY: more billed than received. Check what had arrived then, AND what has arrived since
+    then = int(receipts.loc[receipts["receipt_date"] <= invoice["invoice_date"], "received_quantity"].sum())
+    now = int(receipts["received_quantity"].sum())
+    if billed > then:
+        text = f"{billed:,} units billed on the PO so far, {then:,} received by the invoice date, {now:,} received to date"
+        if now >= billed:
+            notes.append(f"Short quantity when billed, but the goods have since arrived: {text}. Nothing to ask the vendor")
+        elif causes and causes[0]["cause"] == "duplicate":
+            notes.append(f"Also billed beyond receipts, as expected if this is a duplicate: {text}")
+        else:
+            causes.append({"cause": "short quantity", "billed": billed, "received": now,
+                           "evidence": f"{text}: {billed - now:,} not received"})
+
+    # FREIGHT: the PO data holds no freight terms, so the agent must not decide who pays
+    if float(invoice.get("freight_amount", 0)) > 0:
+        notes.append(f"The bill includes ${invoice['freight_amount']:,.2f} of freight. The PO does not say who pays it: ask the buyer")
+    return causes, notes
+
+
+# ---------- Step 3: draft the email from templates ----------
+def long_date(day):
+    """February 5, 2025"""
+    return f"{day:%B} {day.day}, {day.year}"
+
+
+def paragraph(cause, invoice):
+    """One polite request for each cause. It asks, and never accuses or promises payment."""
+    if cause["cause"] == "duplicate":
+        first = cause["first"]
+        return (f"This invoice appears to match your invoice {first['invoice_number']} dated {long_date(first['invoice_date'])} "
+                f"for ${first['invoice_amount']:,.2f}. Could you please confirm whether it is a separate charge? "
+                f"If it is a duplicate, please send a credit memo for ${invoice['invoice_amount']:,.2f}.")
+    if cause["cause"] == "price variance":
+        # Never mention our 2% limit: it would tell a vendor how much they can overcharge unnoticed
+        return (f"The invoice has a unit price of ${cause['price']:,.2f}, and our purchase order has ${cause['po_price']:,.2f}. "
+                f"On {invoice['invoice_quantity']:,} units that is ${cause['gap_usd']:,.2f} more than we ordered at. "
+                f"Could you please send a credit memo for ${cause['gap_usd']:,.2f}, or explain the difference?")
+    return (f"The purchase order has {cause['billed']:,} units billed to date, and our records show {cause['received']:,} received. "
+            f"Could you please send proof of delivery for the remaining {cause['billed'] - cause['received']:,} units, "
+            f"or a credit memo if they were not shipped?")
+
+
+def draft_email(invoice, vendor, causes):
+    requests = "\n\n".join(paragraph(cause, invoice) for cause in causes)
+    return (f"To: {vendor['vendor_name']} ({vendor['vendor_id']}) - no email address in the vendor data, clerk to add\n"
+            f"Subject: Question about invoice {invoice['invoice_number']} (PO {invoice['po_number']})\n\n"
+            f"Dear {vendor['vendor_name']} team,\n\n"
+            f"Thank you for your invoice {invoice['invoice_number']} dated {long_date(invoice['invoice_date'])} "
+            f"for ${invoice['invoice_amount']:,.2f}. We need your help with it before we can finish our review.\n\n"
+            f"{requests}\n\n"
+            f"Please quote the invoice and PO numbers in your reply. Thank you for your help.\n\n"
+            f"Kind regards,\nAccounts Payable\n")
+
+
+# ---------- Step 4: stop, ask, and only then send ----------
+def ask_person():
+    """Wait for a person at the keyboard. Text fed in by another program does not count as approval."""
+    if not sys.stdin.isatty():
+        return None
+    try:
+        return input("\nType APPROVE to send. Anything else cancels: ").strip()
+    except (EOFError, KeyboardInterrupt):
+        return None
+
+
+def run(invoice_id, folder, ask=ask_person):
+    """Handle one invoice from start to finish. Returns how it ended."""
+    run_id = uuid.uuid4().hex[:8]                # ties together the log lines of one run
+    note = lambda step, detail, actor="agent": log(run_id, invoice_id, step, detail, actor)
+    note("START", f"Data folder: {folder}")
+
+    try:
+        data = load(folder)
+        invoice, order, vendor, receipts = look_up(data, invoice_id)
+    except (CannotTell, FileNotFoundError) as problem:
+        print(f"\nI can't tell. {problem}.\nNothing drafted. A person needs to look.")
+        note("STOPPED", f"Not enough information: {problem}")
+        return "cannot tell"
+    found = (f"Invoice {invoice['invoice_number']} from {vendor['vendor_name']}, {invoice['invoice_quantity']:,} x "
+             f"${invoice['invoice_unit_price']:,.2f} = ${invoice['invoice_amount']:,.2f}; PO {order['po_number']}, "
+             f"{order['po_quantity']:,} x ${order['po_unit_price']:,.2f}; {len(receipts)} receipt(s)")
+    print(f"\n1. LOOKED UP\n   {found}")
+    note("LOOKED UP", found)
+
+    causes, notes = find_causes(data, invoice, order, receipts)
+    print("\n2. LIKELY CAUSE")
+    for cause in causes:
+        print(f"   {cause['cause'].upper()}: {cause['evidence']}")
+        note("CAUSE", f"{cause['cause']}: {cause['evidence']}")
+    for text in notes:
+        print(f"   Note: {text}")
+        note("NOTE", text)
+    if not causes:
+        print("   No cause to raise with the vendor. Nothing drafted. A person needs to look.")
+        note("STOPPED", "No cause to raise with the vendor, nothing drafted")
+        return "nothing to ask"
+
+    already = sorted(OUTBOX.glob(f"{invoice_id}_*.txt"))
+    if already:
+        print(f"\nAn email for this invoice is already in the outbox ({already[0].name}). Not drafting another.")
+        note("STOPPED", f"Already sent: {already[0].name}")
+        return "already sent"
+
+    email = draft_email(invoice, vendor, causes)
+    fingerprint = hashlib.sha256(email.encode()).hexdigest()[:16]     # proves WHICH text was approved
+    print(f"\n3. DRAFT, NOT SENT\n{'-' * 70}\n{email}{'-' * 70}")
+    note("DRAFTED", f"Draft fingerprint {fingerprint}")
+
+    answer = ask()
+    if answer != "APPROVE":
+        said = "no answer from a person" if answer is None else f"typed: {answer[:100]!r}"
+        print("\n4. NOT SENT. The draft was not approved.")
+        note("DECISION", f"NOT APPROVED ({said}), nothing sent", "agent" if answer is None else getpass.getuser())
+        return "not approved"
+
+    # The approval is logged BEFORE sending. If the log cannot be written, the run fails here and nothing is sent
+    note("DECISION", f"APPROVED draft {fingerprint}", getpass.getuser())
+    OUTBOX.mkdir(exist_ok=True)
+    sent = OUTBOX / f"{invoice_id}_{run_id}.txt"
+    with open(sent, "x", encoding="utf-8", newline="") as f:          # "x" = never overwrite an earlier email
+        f.write(email)
+    print(f"\n4. SENT (practice): {sent.relative_to(OUTBOX.parent)}")
+    note("SENT", f"{sent.name}, draft {fingerprint}")
+    return "sent"
+
+
+def main():
+    args = argparse.ArgumentParser(description="Draft a vendor email for one flagged invoice")
+    args.add_argument("invoice_id", help="for example I00374")
+    args.add_argument("--data", type=Path, default=ROOT / "data", help="folder with the invoice files")
+    chosen = args.parse_args()
+    try:
+        run(chosen.invoice_id.strip().upper(), chosen.data)
+    except PermissionError as problem:
+        raise SystemExit(f"\nSTOPPED: cannot write {problem.filename}. Is the audit log open in Excel? Close it and try again.")
+
+
+if __name__ == "__main__":
+    main()
