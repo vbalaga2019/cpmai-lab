@@ -2197,3 +2197,36 @@ Not predicted.
 - **Leave the arithmetic to code.** The agent uses the match rules' results and does not work them out itself.
 - **What it cannot prove:** 40 invented cases show which mistakes to look for, not how often they happen with real suppliers.
 - **For a sponsor:** agree what counts as a mistake before the test, so nobody can explain a bad result away later.
+
+**Invoice follow-up agent, built and run on 5 invoices** (December 19, 2026, practice only, offline, `agent/invoice_agent.py`)
+
+It looks up one flagged invoice, works out the likely cause, drafts a vendor email from a template, and stops. It sends (writes to `agent/outbox/`) only after APPROVE, and logs every step.
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| If the agent stops when it can't tell which bill on the PO is wrong, how many good drafts will that also block: none, a few or many? | A few | Right. 4 of 547 on the main batch, 2 of 546 on the development batch, 0 of 303 on next quarter | All 6 were real duplicates, one worth $31,863. They go to a person, not to payment |
+
+| Batch | Drafts naming the right cause | Drafts naming the wrong cause |
+|---|---|---|
+| Main, 5,000 invoices (the rule was written from examples here) | 547 to 543 | 4 to 0 |
+| Development, 5,000 | 546 to 544 | 1 to 0 |
+| Next quarter, 2,000 | 303 to 303 | 0 to 0 |
+
+**The five-invoice run, on the first version**
+
+| Invoice | Agent's finding | Decision |
+|---|---|---|
+| I00374 | Duplicate, $12,557.80 | Approved |
+| I00041 | Price over the PO, $245.70 | Approved |
+| I00155 | 118 units not received | Approved |
+| I04725 | Duplicate, $682.48 | Rejected: 4 bills, 3 deliveries, and nothing shows which bill is the extra one |
+| I04147 | 9 units not received | Rejected: the extra units come from I03733, a resent bill |
+
+- **An early sign for my locked prediction, not a test of it.** The first version was confidently wrong on I04725 when the right answer was "I can't tell". The 40-invoice test is still to do.
+- **Both rejections had one cause.** The agent looked at one invoice, but the problem was elsewhere on the PO. The new version stops and says so.
+- **A complete log proves the steps happened, not that anyone thought about them.** All five decisions carry the same second. Watch the time between draft and decision.
+- **No person has used the approval step yet.** Claude entered the five decisions on my instruction, through code, and the log says so.
+- **Read every template before it goes out.** The first price email told the vendor about our 2% limit. That was removed.
+- **Evidence must survive being copied.** On Windows, Git changed the line endings, so untouched emails no longer matched their fingerprints. A setting in `.gitattributes` fixed it.
+- **What this does not prove:** the checks use the same rules that shaped this practice data, so expect worse on real invoices.
+- **For a sponsor:** the gate limits what the agent can do, but its value depends on a person who checks the whole PO and has time to.
