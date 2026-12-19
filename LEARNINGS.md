@@ -1981,5 +1981,23 @@ Not predicted. Costs are yearly estimates, before the $15,000 a year to run a mo
 - **Retraining cannot supply a missing fact.** The model sees a price gap, not whether it is freight or an overcharge.
 - **It partly worked by loosening a control.** The smallest price gap held on a typical invoice rose from 2.4% to 3.1%, against a 2% policy. A 2.5% overcharge is held today and would pass after retraining.
 - **This test cannot show that loss,** because every price exception in the data is at least 3% over the PO.
-- **Decision pending:** my tutor recommends no retraining, and fixing the freight field first. The retrained model was not saved, so v0.1 stays the current one.
+- **Decision (me as sponsor, December 18, 2026, practice only): no retraining. Fix the freight field first.** The retrained model was not saved, so v0.1 stays the current one.
 - **For a sponsor:** fewer false alarms after a retrain can mean a looser control. Ask what the new model now lets through.
+
+**Monitor check after the freight fix** (December 18, 2026, practice only, `notebooks/10_monitor.py`, same 2,000 invoices with freight as its own field)
+
+Not predicted.
+
+| Check that was red | Before the fix | After the fix |
+|---|---|---|
+| Price gap, % (shift index) | Red, 0.43 | Green, 0.02 |
+| Price gap, $ (shift index) | Red, 0.28 | Green, 0.03 |
+| Clerk overrides (simulated clerk) | Red, 32.2% | Green, 5.8% |
+| Flag rate | Red, 36.0% | **Red, 24.9%** (6.9 points above the usual 18.1%) |
+| Unknown vendors | Red, 24.4% | **Red, 24.4%** |
+
+- **The fix cleared the three alerts that freight caused.** The two left are real changes in the business, not faults in the model.
+- **The flag rate is still red because there are more real problems.** Exceptions rose from 18% to 25%, and the model makes no false alarms here once freight is separate.
+- **A red check can be closed without changing the model.** It needs a named owner, a written reason and a date to look again.
+- **The monitor cannot tell a worse model from a worse quarter.** Normal overrides beside a high flag rate suggest the holds are real, but only a person checking invoices can confirm it.
+- **For a sponsor:** do not ask for an all-green dashboard. Ask who explained each red, and what they found.

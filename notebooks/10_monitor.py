@@ -12,7 +12,8 @@ GREY without one. An alert says "look here", not "retrain".
 "Override" = the clerk rejects the model's FLAG and pays the invoice ("approve" in the clerk app). In the app, the
 Reject button means "return the invoice to the supplier", which AGREES with the model, so it is not counted.
 
-    python notebooks/10_monitor.py                                  the test set and next quarter (demonstration)
+    python notebooks/10_monitor.py                                  demonstration: the test set, next quarter, and
+                                                                    next quarter with freight as its own field
     python notebooks/10_monitor.py batch.csv                        any prepared batch
     python notebooks/10_monitor.py batch.csv --decisions log.csv    with the clerk app's decision log
 """
@@ -140,8 +141,13 @@ def main():
         log = pd.read_csv(args.decisions) if args.decisions else None
         monitor(Path(args.batch).stem, pd.read_csv(args.batch), train, model, usual_override, log)
         return
-    for name, folder in {"TEST SET": "new_batch", "NEXT QUARTER": "next_quarter"}.items():
+    demo = {"TEST SET": "new_batch", "NEXT QUARTER": "next_quarter", "NEXT QUARTER, FREIGHT SEPARATE": "next_quarter"}
+    for name, folder in demo.items():
         batch = pd.read_csv(DATA / folder / "prepared.csv")
+        if "FREIGHT" in name:           # the same invoices, with the price gap on the goods price only
+            fix = importlib.import_module("35_freight_fix")
+            batch = fix.separate_freight(batch, pd.read_csv(DATA / folder / "invoices.csv", dtype={"invoice_number": str}),
+                                         pd.read_csv(DATA / folder / "purchase_orders.csv"))
         key = pd.read_csv(DATA / folder / "answer_key.csv")
         key["is_exception"] = (key["true_cause"] != "clean").astype(int)
         decisions = simulated_decisions(batch.loc[flags(model, batch), "invoice_id"], key)
