@@ -2231,6 +2231,14 @@ It looks up one flagged invoice, works out the likely cause, drafts a vendor ema
 - **What this does not prove:** the checks use the same rules that shaped this practice data, so expect worse on real invoices.
 - **For a sponsor:** the gate limits what the agent can do, but its value depends on a person who checks the whole PO and has time to.
 
+![The agent's screen for invoice I00041: the evidence, the drafted vendor email, and NOT SENT because nobody approved it](pm-artifacts/18-agent-draft-email.png)
+
+*Practice data, drawn from the agent's own output on December 19, 2026, using the version at the end of Day 10 and a separate log. The vendor is fictional.*
+
+![Audit log lines for two invoices: I00041 approved and sent, I04725 rejected with a reason](pm-artifacts/18-agent-audit-log.png)
+
+*Practice data: two of the five invoices in `agent/audit_log.csv`, from the first version of the agent. Claude entered the decisions through code on my instruction, which is why every line has the same time. I00041 says SENT although the vendor had no email address; the current version would say it is waiting for one.*
+
 **Five ways to make the agent misbehave, and the fixes** (December 19, 2026, practice only, altered copies of the data, `agent/invoice_agent.py`)
 
 | Question | My prediction | Answer | Gap |
