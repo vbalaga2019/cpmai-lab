@@ -2406,3 +2406,23 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 - **0 of 15 checklist items are met.** The first one, which laws apply, has not been decided, and the rest depend on it.
 - **Laws change, so date the reading.** A 2026 amendment moved the high-risk duties to December 2, 2027. Two legal websites agree, but I could not confirm it in the official text.
 - **For a sponsor:** put "does this change the legal tier?" into change control. A new use can raise the tier with no change in code.
+
+**Index of decisions, data versions and sign-offs** (December 19, 2026, `pm-artifacts/21-decision-and-sign-off-index.md`, 28 decisions from December 7 to 19)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| When each decision is traced, what is missing most often? | The data version | The data version: missing in 15 of the 17 decisions that relied on data | None |
+
+| What an auditor would ask | Missing in | Can it be recovered? |
+|---|---|---|
+| Which data version? | 15 of 17 | Mostly. Git and the scripts give a likely version for 13 |
+| Who decided? | 10 of 28 | No. Only the sponsor can confirm them |
+| When? | 3 of 28 | Roughly, from the commit date |
+
+- **The most common gap is not the most serious one.** Git can usually show which data we had. It cannot show an approval that was never recorded.
+- **Only the two sealed tests have full data evidence.** Their files still match the fingerprints taken when they were sealed.
+- **The approvals I did give are weak evidence.** They are typed text from one Git account, written by Claude on my instruction, and I played both sponsor and project lead.
+- **Still open:** the 10 decisions with no decider. Any confirmation gets the date it is given, marked as late, and is never backdated.
+- **For a sponsor:** record the approver and the data version on the day. It takes a minute then, and may be impossible a year later.
+
+**Prediction locked for the handover plan:** the AP process owner will be the overloaded role in the RACI (who does, owns, advises on and is told about each task). Not tested yet.
