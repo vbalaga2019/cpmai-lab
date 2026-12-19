@@ -2,7 +2,7 @@
 
 **Methodology:** CPMAI Phase I (Business Understanding) and Phase II (Data Understanding)
 **Date:** 2026-12-17
-**Status:** Approved by the sponsor on 2026-12-17 (practice role). Conditions 5 to 7 are done; 1 to 4 are still open. Phase V result for the report added 2026-12-18: no-go for weekly live use
+**Status:** Approved by the sponsor on 2026-12-17 (practice role). Conditions 5 to 7 are done; 1 to 4 and 8 are still open. Phase V result for the report added 2026-12-18: no-go for weekly live use
 **Supporting documents:** [Scope](07-track-3-scope-statement.md) | [Solution sketch](07-track-3-solution-sketch.md) | [Team plan](07-track-3-team-and-skills-plan.md) | [Data requirements](07-track-3-data-requirements.md)
 
 > **Practice case.** The company is fictional and the data is synthetic. These results test the method. They are not evidence for funding.
@@ -61,6 +61,7 @@ Setup is about 24 to 32 working days across the team **[Estimate]**. This value 
 | 2 | The PO price on the invoice date can be captured | Oracle Lead |
 | 3 | Unit of measure is added to the extract | Oracle Lead |
 | 4 | An AP analyst is named, with about 2 hours a week protected | AP Manager |
+| 8 | Freight is its own field, not part of the unit price (added 2026-12-18, after the drift test) | Oracle Lead |
 
 If condition 1 or 2 fails, the report waits. It would accuse honest suppliers.
 
@@ -93,7 +94,7 @@ The fixed Window 20 report was tested once on the sealed batch, after the rule, 
 
 All figures are **[Practice data]**. 11 of the 30 suppliers listed (37%) were honest.
 
-**Decision (sponsor, practice role, 2026-12-18): no-go for weekly live use.** One run on past invoices is allowed, as a review list for AP, once conditions 1 to 4 are met.
+**Decision (sponsor, practice role, 2026-12-18): no-go for weekly live use.** One run on past invoices is allowed, as a review list for AP, once conditions 1 to 4 are met. Condition 8 was added later the same day. The run is described in the [pilot design](15-pilot-design-window-20-report.md).
 
 - **Why no-go:** two of three targets were missed, and the targets do not change after the result is seen.
 - **Why one run is still worth doing:** the report found 19 of 20 suppliers on new data, and only real invoices can show how common steady overcharges are.
@@ -125,3 +126,4 @@ All three would be needed:
 | Phase II, report | Conditional go (conditions 1 to 4) | Approved as recommended | 2026-12-17 |
 | Phase II, model | Conditional go as practice (conditions 5 to 7) | Approved as recommended | 2026-12-17 |
 | Phase V, report | No-go for weekly live use; one run on past invoices once conditions 1 to 4 are met | Approved as recommended | 2026-12-18 |
+| Pilot decision rules, and condition 8 (freight as its own field) | Approve | Approved as recommended | 2026-12-18 |

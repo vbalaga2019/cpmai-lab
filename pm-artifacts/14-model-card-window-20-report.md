@@ -2,7 +2,7 @@
 
 **Methodology:** CPMAI Phase V, Model Evaluation
 **Date:** 2026-12-18
-**Status:** **Not approved for weekly live use.** One run on past invoices is allowed once four conditions are met
+**Status:** **Not approved for weekly live use.** One run on past invoices is allowed once five conditions are met
 **Owner:** AP Manager (owns the report and its cutoff)
 **Decision record:** [Track 3 gate memo](07-track-3-phase-1-2-gates.md)
 
@@ -14,13 +14,13 @@
 
 | Use | Status |
 |---|---|
-| One run on past invoices, as a review list for AP | **Allowed once conditions 1 to 4 are met** (below) |
+| One run on past invoices, as a review list for AP | **Allowed once conditions 1 to 4 and 8 are met** (below). See the [pilot design](15-pilot-design-window-20-report.md) |
 | Weekly live use | **Not approved** (sponsor, practice role, 2026-12-18) |
 | Contacting a supplier because of the list alone | **Prohibited.** An analyst checks the contract first; contact is the Procurement Manager's decision |
 | Holding, blocking or changing a payment | **Prohibited** |
 | Rating suppliers, or ending a contract | **Not designed or tested for this** |
 
-**Conditions still open:** (1) at least 48 of 50 sampled PO prices agree with the signed contract; (2) the PO price on the invoice date can be captured; (3) unit of measure is in the extract; (4) an AP analyst is named, with about 2 hours a week protected.
+**Conditions still open:** (1) at least 48 of 50 sampled PO prices agree with the signed contract; (2) the PO price on the invoice date can be captured; (3) unit of measure is in the extract; (4) an AP analyst is named, with about 2 hours a week protected; (8) freight is its own field, not part of the unit price. Numbers follow the gate memo.
 
 ## Known limits
 
