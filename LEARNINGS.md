@@ -2023,3 +2023,28 @@ Not predicted.
 - **Idea to test later:** count different orders instead of bills. It needs a new sealed batch, so the rule is unchanged.
 - **Synthetic data flatters this clue,** because each overcharger was given one fixed rate.
 - **For a sponsor:** every name on a list should come with a reason an analyst can say out loud. If it cannot be explained, do not act on it.
+
+## Day 10
+
+**The cost of drift, and how the monitor caught it** (December 18, 2026, practice only, `notebooks/09_drift.py`, `10_monitor.py` and `35_freight_fix.py`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| When the business changes, what moves first, the inputs or the results, and how soon? | Inputs first, within days; results take weeks | Right. The inputs and the flag rate moved as soon as the batch was checked | **A policy change is the exception: the invoices look the same, so the inputs never move** |
+
+| Yearly figures (estimates) | Test set | Next quarter | After the freight fix |
+|---|---|---|---|
+| Cost with the model (reviews and misses) | $81,422 | **$190,056** | $115,468 |
+| Net savings against the match rules | -$15,000 | -$3,231 | -$20,781 |
+
+- **I expected a drop in savings, but savings rose while the process got worse.** The match rules were hurt more by freight than the model was, so the model looked better by comparison.
+- **The real damage was the total cost, up about $108,600 a year.** About $74,600 came from needless holds on freight. The other $34,000 or so came mostly from having more real exceptions, which no fix to the model removes.
+- **The monitor does not measure dollars. It caught the cause.** Five checks went red: both price gaps, unknown vendors, the flag rate (18.1% to 36.0%) and clerk overrides (simulated clerk).
+- **The green checks helped too.** Quantities, dates and amounts had not moved, so the problem had to be about price. Looking at the invoices then showed freight inside the unit price.
+- **Four of the five alerts needed no clerk decisions and no answer key,** so they can fire before the cost builds up.
+- **The fix cleared three alerts.** Two stayed red for true reasons: more real exceptions and 20 new vendors.
+- **For a sponsor:** do not use savings against a baseline as the alarm, because the baseline can fail too. Watch total cost and the share of invoices held.
+
+![Monitor output for next quarter: overall red, five checks red and five green](pm-artifacts/10-monitor-red.png)
+
+*Practice data, rendered from the monitor's own output. Clerk overrides come from a simulated clerk. Invoices held doubled, from 18% to 36%, after suppliers began billing freight separately.*
