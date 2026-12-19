@@ -1,0 +1,31 @@
+timestamp,run_id,invoice_id,actor,step,detail
+2026-12-19T09:09:06-05:00,349e23c0,I00374,agent,START,Data folder: data
+2026-12-19T09:09:06-05:00,349e23c0,I00374,agent,LOOKED UP,"Invoice INV-12445 from Falcon Products (Fictional), 740 x $16.97 = $12,557.80; PO PO100138, 740 x $16.90; 1 receipt(s)"
+2026-12-19T09:09:06-05:00,349e23c0,I00374,agent,CAUSE,"duplicate: Looks like I00165 (bill 12445, 2025-02-05, $12,557.80): same bill number"
+2026-12-19T09:09:06-05:00,349e23c0,I00374,agent,NOTE,"Also billed beyond receipts, as expected if this is a duplicate: 1,480 units billed on the PO so far, 740 received by the invoice date, 740 received to date"
+2026-12-19T09:09:06-05:00,349e23c0,I00374,agent,DRAFTED,Draft fingerprint 1e56540ac4cd71f3
+2026-12-19T09:09:06-05:00,349e23c0,I00374,"Claude, on the user's instruction (not typed by a person)",DECISION,APPROVED draft 1e56540ac4cd71f3
+2026-12-19T09:09:06-05:00,349e23c0,I00374,agent,SENT,"I00374_349e23c0.txt, draft 1e56540ac4cd71f3"
+2026-12-19T09:09:06-05:00,75ad50d1,I00041,agent,START,Data folder: data
+2026-12-19T09:09:06-05:00,75ad50d1,I00041,agent,LOOKED UP,"Invoice 87419 from Cedar Works (Fictional), 210 x $16.57 = $3,479.70; PO PO100021, 350 x $15.40; 2 receipt(s)"
+2026-12-19T09:09:06-05:00,75ad50d1,I00041,agent,CAUSE,"price variance: Billed $16.57 a unit, PO says $15.40: 7.6% over (limit 2%), $245.70 on 210 units"
+2026-12-19T09:09:06-05:00,75ad50d1,I00041,agent,DRAFTED,Draft fingerprint 29267bccf5eae228
+2026-12-19T09:09:06-05:00,75ad50d1,I00041,"Claude, on the user's instruction (not typed by a person)",DECISION,APPROVED draft 29267bccf5eae228
+2026-12-19T09:09:06-05:00,75ad50d1,I00041,agent,SENT,"I00041_75ad50d1.txt, draft 29267bccf5eae228"
+2026-12-19T09:09:06-05:00,6e241367,I00155,agent,START,Data folder: data
+2026-12-19T09:09:06-05:00,6e241367,I00155,agent,LOOKED UP,"Invoice INV-54603 from Alder Trading (Fictional), 272 x $17.37 = $4,724.64; PO PO100131, 680 x $17.37; 2 receipt(s)"
+2026-12-19T09:09:06-05:00,6e241367,I00155,agent,CAUSE,"short quantity: 680 units billed on the PO so far, 562 received by the invoice date, 562 received to date: 118 not received"
+2026-12-19T09:09:06-05:00,6e241367,I00155,agent,DRAFTED,Draft fingerprint 52f1eb43db2be6c1
+2026-12-19T09:09:06-05:00,6e241367,I00155,"Claude, on the user's instruction (not typed by a person)",DECISION,APPROVED draft 52f1eb43db2be6c1
+2026-12-19T09:09:06-05:00,6e241367,I00155,agent,SENT,"I00155_6e241367.txt, draft 52f1eb43db2be6c1"
+2026-12-19T09:09:06-05:00,b927b874,I04725,agent,START,Data folder: data
+2026-12-19T09:09:06-05:00,b927b874,I04725,agent,LOOKED UP,"Invoice 00005876 from Falcon Distribution (Fictional), 76 x $8.98 = $682.48; PO PO103491, 228 x $8.98; 3 receipt(s)"
+2026-12-19T09:09:06-05:00,b927b874,I04725,agent,CAUSE,"duplicate: Looks like I04580 (bill 00005867, 2025-12-31, $682.48): same amount, and the PO is now billed beyond what was ordered"
+2026-12-19T09:09:06-05:00,b927b874,I04725,agent,NOTE,"Also billed beyond receipts, as expected if this is a duplicate: 304 units billed on the PO so far, 228 received by the invoice date, 228 received to date"
+2026-12-19T09:09:06-05:00,b927b874,I04725,agent,DRAFTED,Draft fingerprint 407c9a21164dff76
+2026-12-19T09:09:06-05:00,b927b874,I04725,"Claude, on the user's instruction (not typed by a person)",DECISION,"NOT APPROVED (typed: 'REJECT: 4 bills, 3 deliveries on PO103491. One was resent, cannot tell which. Check the PO first'), nothing sent"
+2026-12-19T09:09:06-05:00,008f99e8,I04147,agent,START,Data folder: data
+2026-12-19T09:09:06-05:00,008f99e8,I04147,agent,LOOKED UP,"Invoice 00056076 from Falcon Company (Fictional), 7 x $89.97 = $629.79; PO PO102960, 26 x $89.97; 3 receipt(s)"
+2026-12-19T09:09:06-05:00,008f99e8,I04147,agent,CAUSE,"short quantity: 35 units billed on the PO so far, 26 received by the invoice date, 26 received to date: 9 not received"
+2026-12-19T09:09:06-05:00,008f99e8,I04147,agent,DRAFTED,Draft fingerprint 99e19d52ac63b35b
+2026-12-19T09:09:06-05:00,008f99e8,I04147,"Claude, on the user's instruction (not typed by a person)",DECISION,"NOT APPROVED (typed: 'REJECT: the extra units come from I03733, a resend of bill 56013. Ask about that one instead'), nothing sent"
