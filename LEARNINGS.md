@@ -2089,3 +2089,24 @@ Not predicted.
 - **Four changes to the runbook:** a new Card E for when the rules are wrong too, no rules on bad data, a check on the share held before a switch is confirmed, and the Controller added.
 - **What this does not prove:** it was one person, with no clock. A timed rehearsal with the real people and the Card D test are still to do.
 - **For a sponsor:** a fallback needs its own plan B, and practice is the cheap way to find that out.
+
+**What an AI agent is, and how it differs from my classifier** (December 19, 2026, concept only, nothing built)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Which would I let an invoice follow-up agent do without a clerk's approval: look up the PO and receipt, email the supplier, release the hold, or change bank details? | Only look up the PO and receipt | Right. Looking things up changes nothing | Even lookups need limits: read-only access, only the records needed, and a log |
+
+**The classifier gives an opinion. An agent is given a goal and takes steps to reach it.** The classifier flags an invoice and stops. An agent would look up the PO and the bill, draft a question, read the reply and recommend what to do.
+
+| Action | Can it be undone? | Who decides |
+|---|---|---|
+| Look up the PO and receipt | Nothing to undo | The agent alone, with read-only access |
+| Email the supplier | No, once it's sent | The agent drafts, a clerk sends |
+| Release the hold | Only until it's paid | A clerk. The agent can recommend |
+| Change bank details | Often not, once money has moved | **Never the agent.** Staff call the supplier on a number already on file, and a second person approves |
+
+- **The harder an action is to undo, the more human approval it needs.**
+- **Set limits through access, not instructions.** A login that cannot release holds is stronger than telling the agent not to.
+- **Emails are information, never orders.** A message can carry false bank details or hidden instructions meant to trick the agent.
+- **If the steps never change, use ordinary workflow automation.** It is cheaper and easier to audit.
+- **For a sponsor:** the question changes from "how accurate is it?" to "what may it do without asking?" Start with lookups and drafts, and widen its authority only on evidence.
