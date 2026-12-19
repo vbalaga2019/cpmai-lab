@@ -1858,6 +1858,25 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **None of these scores measures speed.** Recall gives full credit to a supplier listed after 98% of its overcharge was paid, so the 24% target is still needed.
 - **For a sponsor:** when someone quotes accuracy, ask how many alerts are real and how many real cases were missed.
 
+**New vendors who bill freight in the unit price: effect on the Window 20 report** (December 18, 2026, practice only, `notebooks/34_new_vendor_simulation.py`, 10 new batches, rule unchanged)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| If 20% of a quarter's invoices come from such vendors, do savings fall mainly from missed overcharges or from extra reviews of honest new vendors? | Extra reviews | Missed overcharges in the main case. Extra reviews lead only when the freight is small | **Freight of 2% to 8% goes to the hold queue, so the report never counts it** |
+
+| Scenario | Net savings a quarter (estimate) | Change | Missed by the report | Extra reviews | Extra holds (separate cost) |
+|---|---|---|---|---|---|
+| Established vendors | $16,200 | - | - | - | - |
+| New vendors, normal billing | $13,900 | -14% | $2,100 | $100 | $0 |
+| **Freight adds 2% to 8% (main case)** | **$12,800** | **-21%** | **$3,700** | **-$200** | **$16,400** |
+| Freight adds 1% to 4% | $10,900 | -33% | $3,700 | $1,600 | $11,300 |
+| Freight adds 0.5% to 2% | $8,400 | -48% | $3,600 | $4,200 | $2,200 |
+
+- **The biggest cost was outside the report:** about 2,200 extra holds a quarter, costing about as much as the report saves.
+- **Some missed overcharges are not lost.** About $8,800 of them sit on held bills, where a clerk may catch them.
+- **Do not quote the dollars.** They vary widely between batches. Net savings fell in all 10.
+- **For a sponsor:** fix this at onboarding. Require freight on its own line before a vendor's first invoice.
+
 **Drift test: the Day 5 model on a changed next quarter** (December 18, 2026, practice only, `notebooks/09_drift.py`, data in `data/next_quarter/`)
 
 2,000 new invoices with 20 new vendors, freight billed as a separate line, and 25% exceptions. Model and threshold (0.10) unchanged. I asked for the explanation before predicting, so there is no prediction to grade.
@@ -1880,3 +1899,27 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **Fix the data, not the model:** send freight as its own field and compare only the goods price with the PO. Raising the limit or retraining could let real overcharges through.
 - **Assumption to confirm:** freight on about 30% of invoices, at 0.5% to 4% of the goods value. Different freight gives different results.
 - **For a sponsor:** savings against a baseline can rise because the baseline got worse. Ask for total cost and workload too.
+
+**Testing the fix: freight sent as its own field** (December 18, 2026, practice only, `notebooks/35_freight_fix.py`, same 2,000 invoices, same model and threshold)
+
+| Question | My prediction | Answer |
+|---|---|---|
+| What happens to the missed duplicate? | Not predicted | Still missed |
+| Do net savings get better or worse than -$3,231 a year? | Not predicted | Worse: -$20,781 |
+
+| Measure | Freight in the price | Freight separate |
+|---|---|---|
+| Invoices held | 36.0% | 24.9% |
+| False alarms, model | 221 | 0 |
+| False alarms, match rules | 273 | 0 |
+| Missed, model | 1 | 1 |
+| Missed, match rules | 0 | 0 |
+| Cost a year, model (estimate) | $190,056 | $115,468 |
+| Cost a year, match rules (estimate) | $201,825 | $109,688 |
+| Net savings a year (estimate) | -$3,231 | -$20,781 |
+
+- **One data fix cleared every false alarm,** with no retraining. It cut yearly cost by about $75,000 for the model and $92,000 for the rules (estimates).
+- **The model's savings got worse because the rules gained more.** With clean data the rules make no mistakes here, and the model still misses a duplicate.
+- **Fixing the data did not fix the duplicate.** It is a gap in what the model learned, so the duplicate rule has to stay.
+- **Perfect scores come from tidy synthetic data.** Every real exception here is one the rules can see.
+- **For a sponsor:** fund the data fix before the model. Here it helped the free process most.
