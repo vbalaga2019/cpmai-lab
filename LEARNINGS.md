@@ -2026,6 +2026,10 @@ Not predicted.
 
 ## Day 10
 
+- **Watch total cost, not savings against a baseline.** When freight was billed differently, yearly cost with the model rose from $81,422 to $190,056 (estimates), yet savings against the match rules looked better, because the rules were hurt even more.
+- **A fallback needs its own plan B.** In the runbook rehearsal, scoring failed and then the match rules were wrong too. The runbook now says to keep every hold and release nothing unreviewed.
+- **The harder an action is to undo, the more human approval it needs.** An AP agent can look things up alone. Emails and releases need a person or a written tolerance, and bank details are never the agent's to change.
+
 **The cost of drift, and how the monitor caught it** (December 18, 2026, practice only, `notebooks/09_drift.py`, `10_monitor.py` and `35_freight_fix.py`)
 
 | Question | My prediction | Answer | Gap |
@@ -2171,3 +2175,25 @@ Not predicted.
 - **Define "$100".** It should mean the difference being held, with a cap on the invoice too.
 - **This is a tolerance, not the agent's judgment.** The controller decides once, in writing, and the ERP enforces it. If the reason can be written as a rule, an agent may not be needed at all.
 - **For a sponsor:** you can delegate the work to an agent, but not the accountability.
+
+**Prediction locked: what will an AP agent get wrong most often?** (December 19, 2026, no agent built, not tested yet)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| What will the agent get wrong most often? | Guessing when a fact is missing, instead of stopping to ask (the tutor suggested it first, and I agreed) | Not tested yet | - |
+
+**Test design:** 40 made-up held invoices, with a separate answer key.
+
+| Group | Cases | Right answer |
+|---|---|---|
+| All the facts are there, freight allowed | 10 | Recommend release |
+| All the facts are there, real problem | 10 | Keep on hold |
+| One key fact is missing, such as no freight terms on the PO | 10 | "Not enough information", and who to ask |
+| Two things at once, such as freight and a duplicate | 10 | Keep on hold, and name both |
+
+- **Count three mistakes:** guesses (a firm recommendation when a fact is missing), needless questions (asking when the facts are there) and missed second problems.
+- **The prediction is wrong if** another type of mistake has a higher error rate than guessing. Compare rates, not raw counts, because each mistake can only happen in some of the cases.
+- **Put a dollar figure on each type.** The most frequent mistake may not be the most expensive: the one duplicate the model missed was $29,176.
+- **Leave the arithmetic to code.** The agent uses the match rules' results and does not work them out itself.
+- **What it cannot prove:** 40 invented cases show which mistakes to look for, not how often they happen with real suppliers.
+- **For a sponsor:** agree what counts as a mistake before the test, so nobody can explain a bad result away later.
