@@ -7,9 +7,11 @@ Give it ONE flagged invoice ID. It:
   3. drafts a vendor email from a template (no AI call),
   4. STOPS and shows the draft. Only a person typing APPROVE (exactly) puts it in agent/outbox/.
      With no vendor email address, an approved draft goes to agent/waiting_for_address/ and is NOT sent.
+     A credit request over $10,000 also needs a SECOND person, on a different computer login. Until then it
+     waits in agent/waiting_for_second/. The second person runs the same command and sees the evidence again.
 
 If a fact is missing it says so and drafts nothing. It never guesses.
-It only READS data/. It writes only to those two folders and to agent/audit_log.csv.
+It only READS data/. It writes only to those three folders and to agent/audit_log.csv.
 
 Run from the project folder:
     .venv/Scripts/python.exe agent/invoice_agent.py I00374
@@ -17,9 +19,9 @@ Run from the project folder:
 """
 import argparse
 import csv
-import getpass
 import hashlib
 import importlib
+import os
 import re
 import sys
 import uuid
@@ -35,7 +37,9 @@ DUPLICATE_WINDOW_DAYS = importlib.import_module("05_prepare").DUPLICATE_WINDOW_D
 
 OUTBOX = ROOT / "agent" / "outbox"
 WAITING = ROOT / "agent" / "waiting_for_address"      # approved, but there is nowhere to send it yet
+SECOND = ROOT / "agent" / "waiting_for_second"         # approved once, over the limit below
 AUDIT_LOG = ROOT / "agent" / "audit_log.csv"
+SECOND_APPROVER_OVER = 10_000      # dollars asked back from the vendor. Over this, two different people must approve
 LOG_COLUMNS = ["timestamp", "run_id", "invoice_id", "actor", "step", "detail"]
 
 
@@ -248,6 +252,13 @@ def address_of(vendor):
     return email if re.fullmatch(r"[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+", email) else None
 
 
+def credit_requested(invoice, causes):
+    """All the dollars the email could bring back, added up. For a short quantity: the missing units at the billed price."""
+    dollars = {"duplicate": lambda c: invoice["invoice_amount"], "price variance": lambda c: c["gap_usd"],
+               "short quantity": lambda c: (c["billed"] - c["received"]) * invoice["invoice_unit_price"]}
+    return round(float(sum(dollars[c["cause"]](c) for c in causes)), 2)
+
+
 def draft_email(invoice, vendor, causes):
     requests = "\n\n".join(paragraph(cause, invoice) for cause in causes)
     to = address_of(vendor) or "no email address in the vendor data, clerk to add"
@@ -270,6 +281,20 @@ def ask_person():
         return input("\nType APPROVE to send. Anything else cancels: ")       # exact: no extra spaces, no lower case
     except (EOFError, KeyboardInterrupt):
         return None
+
+
+def who():
+    """The Windows login of the person at the keyboard. Asked of Windows itself, not a setting they could change."""
+    return os.getlogin()
+
+
+def first_approver(pending, fingerprint):
+    """Who gave the first approval for exactly this draft, according to the audit log. None if there is no match."""
+    run_id = pending.stem.split("_")[1]
+    with open(AUDIT_LOG, newline="", encoding="utf-8") as f:
+        names = [row["actor"] for row in csv.DictReader(f) if row["run_id"] == run_id and row["step"] == "DECISION"
+                 and row["detail"] == f"APPROVED (1 of 2) draft {fingerprint}"]
+    return names[0] if names else None
 
 
 def run(invoice_id, folder, ask=ask_person):
@@ -333,20 +358,55 @@ def handle(invoice_id, folder, ask, run_id, note):
     print(f"\n3. DRAFT, NOT SENT\n{'-' * 70}\n{email}{'-' * 70}")
     note("DRAFTED", f"Draft fingerprint {fingerprint}")
 
+    # Over the limit, two different people must approve. Is this the first or the second?
+    dollars = credit_requested(invoice, causes)
+    needs_two = dollars > SECOND_APPROVER_OVER
+    pending = next(iter(sorted(SECOND.glob(f"{invoice_id}_*.txt"))), None)
+    first = None
+    if needs_two:
+        print(f"\nThis asks for ${dollars:,.2f}, over ${SECOND_APPROVER_OVER:,}: two different people must approve it.")
+        note("LIMIT", f"${dollars:,.2f} is over ${SECOND_APPROVER_OVER:,}, two approvers needed")
+    if pending:
+        same_text = hashlib.sha256(pending.read_bytes()).hexdigest()[:16] == fingerprint
+        first = first_approver(pending, fingerprint) if same_text and needs_two else None
+        if not first:
+            pending.rename(pending.with_suffix(".cancelled"))
+            print("\nThe draft no longer matches the first approval, so that approval is cancelled. Run this again to start over.")
+            note("STOPPED", f"First approval cancelled, draft or log does not match: {pending.name}")
+            return "first approval cancelled"
+        if first.lower() == who().lower():
+            print(f"\n4. NOT SENT. {first} already approved this. The second approver must be a different person.")
+            note("STOPPED", f"Same person cannot approve twice: {first}", who())
+            return "same person"
+        print(f"First approval: {first}. You are the second approver.")
+
     answer = ask()
     if answer != "APPROVE":
         said = "no answer from a person" if answer is None else f"typed: {answer[:100]!r}"
         print("\n4. NOT SENT. The draft was not approved.")
-        note("DECISION", f"NOT APPROVED ({said}), nothing sent", "agent" if answer is None else getpass.getuser())
+        note("DECISION", f"NOT APPROVED ({said}), nothing sent", "agent" if answer is None else who())
+        if pending and answer is not None:
+            pending.rename(pending.with_suffix(".rejected"))         # a refusal ends it: the first approval is used up
         return "not approved"
 
     # The approval is logged BEFORE sending. If the log cannot be written, the run fails here and nothing is sent
-    note("DECISION", f"APPROVED draft {fingerprint}", getpass.getuser())
+    if needs_two and not first:
+        note("DECISION", f"APPROVED (1 of 2) draft {fingerprint}", who())
+        SECOND.mkdir(exist_ok=True)
+        saved = SECOND / f"{invoice_id}_{run_id}.txt"
+        with open(saved, "x", encoding="utf-8", newline="") as f:
+            f.write(email)
+        print(f"\n4. NOT SENT YET. A second person must run the same command on their own login. Saved in {SECOND.name}/{saved.name}")
+        note("WAITING", f"Not sent, needs a second approver: {saved.name}, draft {fingerprint}")
+        return "waiting for second approver"
+    note("DECISION", f"APPROVED (2 of 2, first was {first}) draft {fingerprint}" if first else f"APPROVED draft {fingerprint}", who())
     folder_out = OUTBOX if address_of(vendor) else WAITING
     folder_out.mkdir(exist_ok=True)
     saved = folder_out / f"{invoice_id}_{run_id}.txt"
     with open(saved, "x", encoding="utf-8", newline="") as f:         # "x" = never overwrite an earlier email
         f.write(email)
+    if pending:
+        pending.rename(pending.with_suffix(".approved"))
     if folder_out == WAITING:
         print(f"\n4. APPROVED BUT NOT SENT: no email address for this vendor. Saved in {WAITING.name}/{saved.name}")
         note("WAITING", f"Not sent, no vendor email address: {saved.name}, draft {fingerprint}")

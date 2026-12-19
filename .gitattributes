@@ -1,3 +1,4 @@
 # Sent emails must stay byte for byte as approved, or their fingerprint in the audit log no longer matches
 agent/outbox/** -text
 agent/waiting_for_address/** -text
+agent/waiting_for_second/** -text

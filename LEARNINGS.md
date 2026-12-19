@@ -2272,3 +2272,26 @@ The agent now checks vendor names and bill numbers before drafting, because the 
 - **The better protection is outside the agent:** control who can create or rename a vendor, and have a second person approve the change.
 - All 28 attack and broken-data cases end as they should, and the number of good drafts did not change.
 - **For a sponsor:** a filter reduces this risk but does not remove it. Ask what still gets through, not only what was blocked.
+
+**Second approver for credit requests over $10,000** (December 19, 2026, practice only, `agent/invoice_agent.py`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How many requests will need a second approver, and how much of the money do they carry? | Not predicted | About 3% of requests, carrying 42% to 57% of the dollars asked about | - |
+
+The first APPROVE does not release the request. A second person, on a different computer login, runs the same command, sees the evidence again and must also type APPROVE.
+
+| Batch | Drafts | Need two approvers | Dollars covered |
+|---|---|---|---|
+| Main | 543 | 15 | $350,048 of $834,972 (42%) |
+| Development | 544 | 12 | $438,467 of $992,292 (44%) |
+| Next quarter | 303 | 10 | $405,369 of $707,199 (57%) |
+
+- **What counts:** every dollar the email asks about, added up. For a short quantity, that is the missing units at the billed price. These are not confirmed savings.
+- **The limit is "over":** $10,000.00 needs one approver, $10,000.01 needs two.
+- **The second approval is for the same draft.** If the text changed, the first approval is cancelled. If a credit arrives in between, the agent stops.
+- **The same person cannot approve twice.** A typed name would be easy to fake, so the agent uses the computer login.
+- **What this does not prove:** the two people were simulated, so two real logins are untested. Two logins also do not prove two people, if someone shares a password.
+- **Splitting still works.** Two $6,000 requests to one vendor need one approver each. A limit on each vendor's total over time would close that.
+- **One approval came before the rule.** I00374 ($12,557.80) was approved once earlier the same day, and the log is left as it was.
+- **For a sponsor:** put the second look where the money is. A few requests carry about half the dollars, so the control costs little.
