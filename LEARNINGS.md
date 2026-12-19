@@ -1857,3 +1857,26 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **The rarer the problem, the worse the list looks.** Precision was 86% with 50 overchargers in 400 and 63% with 20. With only 4, at the same error rates, it would be about 25% (illustration).
 - **None of these scores measures speed.** Recall gives full credit to a supplier listed after 98% of its overcharge was paid, so the 24% target is still needed.
 - **For a sponsor:** when someone quotes accuracy, ask how many alerts are real and how many real cases were missed.
+
+**Drift test: the Day 5 model on a changed next quarter** (December 18, 2026, practice only, `notebooks/09_drift.py`, data in `data/next_quarter/`)
+
+2,000 new invoices with 20 new vendors, freight billed as a separate line, and 25% exceptions. Model and threshold (0.10) unchanged. I asked for the explanation before predicting, so there is no prediction to grade.
+
+| Measure | Test set (5,000) | Next quarter (2,000) |
+|---|---|---|
+| Invoices held | 18.0% | **36.0%** |
+| Recall | 899 of 900 (99.9%) | 499 of 500 (99.8%) |
+| False alarms | 1 of 4,100 good | **221 of 1,500 good (14.7%)** |
+| Precision | 99.9% | 69.3% |
+| Cost a year, model (estimate) | $81,422 | $190,056 |
+| Cost a year, match rules (estimate) | $81,422 | $201,825 |
+| Net savings a year (estimate) | -$15,000 | -$3,231 |
+
+- **Freight caused all 221 false alarms.** The extract sends only the invoice total, so freight made the unit price look too high. The model holds anything more than about 2.3% over the PO.
+- **New vendors and the higher exception rate were not the cause.** Good invoices without freight had no false alarms, from new or known vendors.
+- **The one miss was a $29,176 duplicate (I01418).** Its duplicate warning was on, but the model never learned to use it. The match rules caught it.
+- **Savings improved while the process got worse.** The rules had 273 false alarms, so the model looked better only by comparison. Yearly cost more than doubled for both.
+- **Recall hid the problem; the share of invoices held showed it.** It doubled, which the flag-rate alert in the deployment plan is designed to catch.
+- **Fix the data, not the model:** send freight as its own field and compare only the goods price with the PO. Raising the limit or retraining could let real overcharges through.
+- **Assumption to confirm:** freight on about 30% of invoices, at 0.5% to 4% of the goods value. Different freight gives different results.
+- **For a sponsor:** savings against a baseline can rise because the baseline got worse. Ask for total cost and workload too.
