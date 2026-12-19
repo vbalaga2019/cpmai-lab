@@ -2,7 +2,7 @@
 
 **Methodology:** CPMAI Phase VI, Model Operationalization
 **Date:** 2026-12-18
-**Status:** Tests A, B and C, the quarterly review and nightly input checks approved by the sponsor on 2026-12-18 (practice role). Other limits are still to confirm. **No model is live.** Classifier v0.1 was a no-go at the [Phase V gate](08-phase-5-evaluation-gate.md). This plan applies only if a model passes a new gate
+**Status:** Tests A, B and C, the quarterly review and nightly input checks approved by the sponsor on 2026-12-18 (practice role). Other limits are still to confirm. Changed after an internal audit review (role play). The sponsor approved those changes as a design on 2026-12-18; they are not built, and **audit has not signed off**. **No model is live.** Classifier v0.1 was a no-go at the [Phase V gate](08-phase-5-evaluation-gate.md). This plan applies only if a model passes a new gate
 **Related:** [Deployment and support plan](13-deployment-and-support-plan.md) | [MLOps and change management](10-mlops-and-change-management.md) | [Human-in-the-loop design](09-hitl-design-invoice-triage.md)
 
 **Labels:** **[Approved]** was approved by the sponsor (practice role). **[Judgment]** is a placeholder to confirm. **[Practice data]** is counted from synthetic invoices. **[Estimate]** is an assumption to confirm.
@@ -14,9 +14,11 @@
 | Check | Question it answers | How often |
 |---|---|---|
 | **Job and data checks** | Did the extract arrive complete, and did scoring finish before the payment run? | Every night, before scoring |
+| **Completeness** [Approved, not built] | Does the number and value of invoices scored equal what Oracle sent? | Every night |
 | **Inputs** | Do the seven facts the model uses still look like the training data? | Every night, over the last 5 working days **[Approved]** |
 | **Unknown vendors** | What share of invoices comes from vendors the model never saw? | Every night, over the last 5 working days **[Approved]** |
 | **Flag rate** | Has the share of invoices held moved, up or down? | Weekly, over the last 5 working days |
+| **Match-rule flag rate** [Approved, not built] | Is the fallback still healthy? | Weekly, over the last 5 working days |
 | **Clerk overrides** | Are clerks releasing more of the model's flags? | Weekly |
 | **Seeded test invoices** | Are known bad invoices being stopped? | Weekly |
 | **Sample of unflagged invoices** | What is the model missing? | Monthly, 50 invoices |
@@ -31,9 +33,11 @@ The inputs, unknown vendors, flag rate and overrides are built and tested in `no
 | Check | Green | Amber | Red |
 |---|---|---|---|
 | **Job and data checks** | All pass, on time | Late, but done at least 2 hours before the payment-run cut-off | Any data check fails, or not done 2 hours before the cut-off |
+| **Completeness** | Count and value agree | - | Any difference not explained before the payment run |
 | **Inputs** (shift index, each fact) | 0.10 or less | Over 0.10 | Over 0.25 |
 | **Unknown vendors** | 5% or less | Over 5% | **Over 10%** (set by the program manager) |
 | **Flag rate** (points up or down) | 2.5 or less | Over 2.5 | **Over 5 [Approved]** |
+| **Match-rule flag rate** (points up or down) | 2.5 or less | Over 2.5 | Over 5 |
 | **Override rate** | Up by 3 points or less | Up by more than 3 points, or below 2% overall | Up by more than 10 points, or above 30% overall |
 | **Seeded test invoices** | All stopped | - | Any released |
 | **Unflagged sample** | No misses | 1 miss | 2 or more with the same cause **[Approved]** as a rollback review |
@@ -49,9 +53,9 @@ Limits without another label are **[Judgment]**. Confirm them during the 4 weeks
 
 | Check | Amber: email | Red: service desk ticket and a call or message |
 |---|---|---|
-| Job and data checks | IT support | IT on-call; AP process owner told at once; data owner if a data check failed |
+| Job, data and completeness checks | IT support | IT on-call; AP process owner told at once; data owner if a data check failed |
 | Inputs, unknown vendors | Model owner | Model owner and data owner; AP process owner told |
-| Flag rate | Model owner | Model owner and IT support; AP process owner told |
+| Flag rate, model or match rules | Model owner | Model owner and IT support; AP process owner told |
 | Clerk overrides | Model owner, AP lead | Model owner and AP process owner |
 | Seeded invoices, unflagged sample | AP lead, model owner | AP process owner and model owner |
 | Cost and workload | AP process owner | Sponsor and Finance Controller |
@@ -75,6 +79,8 @@ Red alerts are **P2**. They become **P1** if a wrong payment could go out in the
 4. **If the flag rate dropped,** sample that week's unflagged invoices, starting with those not yet paid.
 5. **Fix the cause.** Section 5 says when that means retraining.
 6. **Close it in writing:** cause, invoices affected, action, owner and a date to look again.
+
+**Overdue alerts [Approved].** An amber past its deadline becomes red. A red past its deadline goes to the sponsor the next working day.
 
 **A red check can be closed without changing the model.** If more invoices really are wrong, a higher flag rate is correct.
 
@@ -162,7 +168,43 @@ Red alerts are **P2**. They become **P1** if a wrong payment could go out in the
 
 **Decision (sponsor, practice role, 2026-12-18): no retraining. Fix the freight field first.** After the fix, two checks stayed red for good reasons: more real exceptions, and 20 new vendors.
 
-## 8. What this plan cannot do
+## 8. Evidence, and control over this plan
+
+Added after the internal audit review (role play, 2026-12-18). Approved by the sponsor as a design on 2026-12-18 (practice role). Not yet built.
+
+**What is kept for every run**
+
+| Record | Must show |
+|---|---|
+| **Run record** | Date and time, batch, number of invoices, model version, threshold, the limits in force, and the result of every check, **green ones included** |
+| **Alert record** | When it was raised, who was told, who responded, cause, action, who closed it and when |
+| **Sample record** | How the 50 invoices were drawn, who checked each one, the result and the supporting documents |
+| **Retrain record** | Request, approval, criteria locked before the test, results, independent confirmation and the model versions before and after |
+| **Change record** | Any change to a limit, a check or the monitor itself: old value, new value, reason and approver |
+
+- **Records cannot be edited or deleted** by the model owner, the AP process owner or the clerks. Corrections are added, not overwritten.
+- **Kept for the audit retention period.** The data owner must confirm how long that is.
+
+**Who may change what**
+
+| Change | Asks | Approves |
+|---|---|---|
+| A limit marked **[Approved]** | Model owner or AP process owner | Sponsor |
+| Any other limit | Model owner | AP process owner |
+| The monitor's code | Model owner | Someone independent, after its self-tests pass |
+
+**No limit changes while an alert on that check is open.** Otherwise a red can be turned green by moving the line.
+
+**Who checks the checkers**
+
+| Control | Who | How often |
+|---|---|---|
+| Review 10 closed ambers, or all if fewer, for a real cause | AP lead | Monthly |
+| Force one alert of each kind to fire, and trace it to closure | Someone independent of the model owner | Quarterly |
+| Re-perform one week's checks from the saved data | Internal audit | Yearly |
+| Report open, overdue and reopened alerts to the sponsor | AP process owner | Monthly |
+
+## 9. What this plan cannot do
 
 - **It cannot tell a worse model from a worse quarter.** Only a person checking invoices can.
 - **It sees misses only through samples.** In the worked example, one $29,176 duplicate was never flagged, and no automatic check pointed to it.
@@ -173,5 +215,32 @@ Red alerts are **P2**. They become **P1** if a wrong payment could go out in the
 1. **Sponsor:** approve tests A, B and C, and a quarterly review in place of monthly retraining. **Approved 2026-12-18.**
 2. **AP process owner:** confirm the amber and red limits marked **[Judgment]**, and the deadlines in section 4.
 3. **Finance Controller:** confirm the cost limits, and the dollar value of each mistake.
-4. **Sponsor:** who independently confirms test results?
+4. **Sponsor:** who independently confirms test results, approves changes to the monitor and runs the quarterly alert test?
 5. **Model owner:** should the flag rate be compared with recent weeks, the training data, or both? (Question 10 in the deployment plan.)
+6. **Sponsor:** approve the changes made after the audit review. **Approved 2026-12-18.**
+7. **Data owner:** how long are the records in section 8 kept?
+
+## 10. Internal audit review (role play, 2026-12-18)
+
+**Opinion: not ready for sign-off.** The design is sound now that the changes below are approved (2026-12-18). Whether it works in practice cannot be tested, because nothing is live.
+
+| # | Finding | Why it matters | Rating | Changed in this plan | Still needed |
+|---|---|---|---|---|---|
+| 1 | **The monitor leaves no evidence.** `10_monitor.py` prints to the screen and saves nothing | Nobody can prove a check ran, or what it showed | **High** | Section 8: run record | Build it. Owner: model owner |
+| 2 | **Nothing proves every invoice was scored** | An invoice left out is never flagged and never sampled | **High** | Section 1: completeness check | Build it. Owner: IT support |
+| 3 | **The fallback was not monitored.** In the freight test the match rules had 273 false alarms against the model's 221 | We could switch to rules that are failing too | **High** | Section 1: match-rule flag rate | Build it. Owner: model owner |
+| 4 | **The model owner could close their own ambers,** with no review | Self-review | Medium | Section 8: monthly review by the AP lead | Approved. Show it working |
+| 5 | **No control over changing a limit** | An alert could be silenced by moving its limit | **High** | Section 8: approvals, and no change while an alert is open | Approved. Show one change traced to its approval |
+| 6 | **No consequence for a late response** | Deadlines without escalation are not a control | Medium | Section 4: overdue alerts | Approved. Show it working |
+| 7 | **Most limits are judgments,** and the override result came from a simulated clerk | Limits may be too loose or too tight | Medium | Already labelled | Confirm during shadow running. Owner: AP process owner |
+| 8 | **The independent reviewer is not named** | Three controls depend on this person | **High** | - | Name them. Owner: sponsor |
+
+**What I need before signing off**
+
+1. Findings 1, 2, 3, 5 and 8 closed.
+2. Four weeks of saved run records from shadow running, with no missing days.
+3. One alert traced from the trigger to closure, with evidence at each step.
+4. One limit change traced to its approval.
+5. A check of 10 unflagged sample invoices back to the PO, the receipt and the bill.
+
+**What already works well:** limits and criteria are set before results are seen, sealed batches are used once, and each "no" is recorded with its reason.
