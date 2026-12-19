@@ -1945,3 +1945,41 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **Fewer wrong names also saves analyst time.** Three in four names are real with a number per size, against about half today.
 - **The report is not changed.** The pilot uses the approved rule and reports wrong listings by size. Any new rule needs a newly sealed batch and a gate.
 - **For a sponsor:** this is a business choice, not a technical setting: faster recovery, or fewer wrongly suspected suppliers, many of them the largest.
+
+**Model monitor: green, amber or red for any new batch** (December 18, 2026, practice only, `notebooks/10_monitor.py`)
+
+Compares a batch with the 5,000 invoices the model learned from. I did not make a prediction before the run.
+
+| Check | Test set | Next quarter | Red when |
+|---|---|---|---|
+| Price gap, % and $ (shift index) | Green (0.00, 0.01) | **Red (0.43, 0.28)** | Over 0.25 |
+| The other five inputs | Green | Green | Over 0.25 |
+| Unknown vendors | Green, 0% | **Red, 24.4%** | Over 10% |
+| Flag rate | Green, 18.1% to 18.0% | **Red, 18.1% to 36.0%** | Moves over 5 points |
+| Clerk overrides (simulated clerk) | Green, 6.1% to 5.8% | **Red, 6.1% to 32.2%** | Rises over 10 points |
+
+- **A useful alarm stays quiet on a normal batch and goes off on a bad one.** This did both, on one batch of each kind. The change was large, so it does not show how small a shift would be caught.
+- **Red means "look here", not "retrain".** Unknown vendors was a true alert but not the cause. The price gap was the clue that led to freight.
+- **Define the words before building the alert.** In the clerk app, Reject agrees with the model. The warning sign is clerks rejecting the flag, which the app records as Approve.
+- **It cannot see misses.** The $29,176 duplicate was never flagged, so the monthly sample of unflagged invoices is still needed.
+- **Limits:** 10% and 5 points are mine. The shift, override and amber limits are judgments to confirm. The check on overrides needs at least 30 real decisions.
+
+**Retraining on half of next quarter** (December 18, 2026, practice only, `notebooks/37_retrain.py`, tested on the later 1,011 invoices the new model never saw)
+
+Not predicted. Costs are yearly estimates, before the $15,000 a year to run a model.
+
+| Version | Real problems caught | False alarms | Invoices held | Cost a year |
+|---|---|---|---|---|
+| Today's model | 245 of 245 | 114 of 766 | 35.5% | $182,437 |
+| **Retrained model** | 245 of 245 | 68 of 766 | 31.0% | $151,725 |
+| Match rules | 245 of 245 | 145 of 766 | 38.6% | $203,134 |
+| **Today's model with freight separate** | 245 of 245 | 0 of 766 | 24.2% | $106,324 |
+| Match rules with freight separate | 245 of 245 | 0 of 766 | 24.2% | $106,324 |
+
+- **Retraining recovered about 40% of the loss; the data fix recovered all of it.** Across 20 random halves, retraining removed 40% to 50% of the false alarms.
+- **It did not forget the old conditions.** Results on the original test set did not change.
+- **Retraining cannot supply a missing fact.** The model sees a price gap, not whether it is freight or an overcharge.
+- **It partly worked by loosening a control.** The smallest price gap held on a typical invoice rose from 2.4% to 3.1%, against a 2% policy. A 2.5% overcharge is held today and would pass after retraining.
+- **This test cannot show that loss,** because every price exception in the data is at least 3% over the PO.
+- **Decision pending:** my tutor recommends no retraining, and fixing the freight field first. The retrained model was not saved, so v0.1 stays the current one.
+- **For a sponsor:** fewer false alarms after a retrain can mean a looser control. Ask what the new model now lets through.
