@@ -2317,4 +2317,22 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 - **Small requests get caught too.** Once a vendor is over the limit, even a $27.00 request needs two people for up to 30 days.
 - **The log now matters more.** The total is read from the audit log, so deleting a line could hide an earlier request. In real use it must be stored where AP cannot edit it.
 - **Still open:** waiting 31 days, or a second vendor record for the same company, gets around the limit. Vendor master checks are the control for the second one.
-- **For a sponsor:** 22 more second reviews per 5,000 invoices buy a limit that is hard to dodge. The extra dollars covered are modest.
+- **For a sponsor:** 22 more second reviews per 5,000 invoices buy a limit that is harder to dodge, as long as nobody can edit the log (see the next entry). The extra dollars covered are modest.
+
+**Risk officer review of the agent rules: the three weakest points** (December 19, 2026, role play, practice only, `pm-artifacts/18-agent-rules.md`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Which would be hardest to fix in a real company: the log, the approvers or the vendor address? | The approvers | A judgment, not a test result. The tutor agrees: the log and the address need system changes and clear owners, but approvers need a change in behavior | **The approver list is the easy half.** Getting busy people to read before they approve is the hard half |
+
+| Weak point | What the test showed (on a separate copy) | Fix, approved as a design |
+|---|---|---|
+| **People can edit the evidence that controls them** | Deleting one request from the log let a split request through with one approver. Changing one name let the same person approve twice | Store the log where AP can add lines but not change or delete them |
+| **The rules check that someone approved, not that they were allowed to or that they looked** | A made-up login, `summer.intern`, approved a request | An approver list with dollar limits, the whole PO on screen, a required reason, and a monthly test with wrong drafts |
+| **The vendor's address is added after approval** | Changing it in an approved draft left no trace in the log | Take it only from the vendor master, before approval. A second person confirms changes by phone |
+
+- **Opinion: not ready for real vendors.** Each weak point gets around several rules at once, so adding more rules first would not help.
+- **Most of the fixes are partly or fully outside the agent,** with IT, the Controller and the data owner.
+- **Approving a design is not approving its use.** None of the fixes is built, and real use needs its own go/no-go.
+- **Only the test with wrong drafts measures people.** The other controls prove that a step happened.
+- **For a sponsor:** ask who can change the evidence before asking how many rules there are.
