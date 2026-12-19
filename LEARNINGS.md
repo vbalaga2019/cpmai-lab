@@ -1923,3 +1923,25 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **Fixing the data did not fix the duplicate.** It is a gap in what the model learned, so the duplicate rule has to stay.
 - **Perfect scores come from tidy synthetic data.** Every real exception here is one the rules can see.
 - **For a sponsor:** fund the data fix before the model. Here it helped the free process most.
+
+**Fairness: what a 3% limit in every size group would cost** (December 18, 2026, practice only, `notebooks/36_fairness_limit.py`, 10 new batches: 5 to choose the setting, 5 to check it)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| To wrongly list 3% or fewer honest suppliers in every size group, what do we give up: suppliers found, speed of listing, or both? | Both, but mostly speed | Right. With a number per size, 8 fewer of 100 are found, and 15 points more of the overcharge is paid before listing | **The cost falls on one group: 9 of 42 large overchargers go unlisted, up from 2** |
+
+| Checking batches | Today's report | One number for all | A number per size |
+|---|---|---|---|
+| Suspicious bills needed (small / medium / large) | 5 / 5 / 5 | 7 / 7 / 7 | 5 / 6 / 7 |
+| Overchargers found | 98 of 100 | 83 of 100 | 90 of 100 |
+| Overcharge paid before listing | 28.9% | 47.0% | 43.9% |
+| Honest small suppliers wrongly listed | 1.5% | 0.0% | 1.5% |
+| Honest medium suppliers wrongly listed | 5.9% | 0.5% | 1.9% |
+| Honest large suppliers wrongly listed | 15.0% | 0.8% | 0.8% |
+| Names on the list that are real | 48% | 93% | 76% |
+
+- **An overall rate can hide an unfair one.** Today's report lists honest large suppliers ten times as often as small ones here.
+- **Fairness has a price, and the price is speed.** Every version that meets the limit moves further from the 24% speed target.
+- **Fewer wrong names also saves analyst time.** Three in four names are real with a number per size, against about half today.
+- **The report is not changed.** The pilot uses the approved rule and reports wrong listings by size. Any new rule needs a newly sealed batch and a gate.
+- **For a sponsor:** this is a business choice, not a technical setting: faster recovery, or fewer wrongly suspected suppliers, many of them the largest.
