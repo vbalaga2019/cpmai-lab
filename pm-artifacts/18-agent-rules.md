@@ -61,8 +61,9 @@ Each was tested on a separate copy of the log and folders. The practice evidence
 
 **2c is the one that measures people.** The other changes prove a step happened. Only this one shows whether approvers notice a bad draft.
 
-### Other risks noted, lower priority
+### Other risks noted
 
+- **Code bypass, open.** Anyone who can run or change the script can pass an approval in through code and skip the keyboard check. Claude entered the five practice decisions this way, on the user's instruction, and the log says so. Proposed control, not yet approved: AP staff can use the agent but not change it or call its code, and IT support releases every change. Owner: IT support.
 - Waiting 31 days, or using a second vendor record for the same company, gets around the 30-day total.
 - The agent does not check that an invoice was flagged before it starts.
 - Credits cannot be checked, because the data has none. The screen says so.
