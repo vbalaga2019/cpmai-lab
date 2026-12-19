@@ -1785,3 +1785,17 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 - **The override rate works only if clerks apply the new policy and record a reason.** Clerks who accept every flag keep it flat and hide the problem.
 - **Two controls, added to the deployment plan the same day (`pm-artifacts/13-deployment-and-support-plan.md`):** tell the model owner before any AP policy change, and regularly sample invoices the model did not flag.
 - **For a sponsor:** a quiet dashboard does not prove the model is right. It can be enforcing last year's policy while every input chart looks normal.
+
+**Why models decay after go-live, and the warning signs** (December 18, 2026, discussion only, no code)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| The share of invoices flagged falls from 8% to 3% in one week and overrides stay normal. Is that good news, and what do I check first? | Not good news; check the data feed first | Right on both. Vendors rarely improve that much in a week, and the feed is the quickest cause to confirm or rule out | **Normal overrides are no comfort: they cover only the invoices that were flagged** |
+
+- **A model decays because it is frozen on the day it was trained, while the business keeps moving.** Causes: the invoices change, the right answer changes, the data feed breaks, or people react to the model.
+- **There is no reliable standard speed.** A broken feed does damage overnight, a policy change on its effective date, and price or vendor mix over months. Use a regular review for slow change and event triggers for sudden change.
+- **Warning signs, roughly earliest first:** job and data checks, inputs, share flagged, clerk behavior, then outcomes. Outcomes are the strongest evidence but arrive last.
+- **Check in order:** data feed, releases and settings, policy and invoice mix, then real improvement. Comparing with the match rules helps show whether the model or the source data moved.
+- **A believable wrong value is worse than a blank.** If missing received quantities are filled with the billed quantity, shortages disappear and the blank-field check still passes.
+- **Added to the deployment plan (`pm-artifacts/13-deployment-and-support-plan.md`):** an alert when the share flagged moves more than a third from its recent average. The limit is a judgment to confirm during shadow running.
+- **For a sponsor:** fewer alerts can look like success on a dashboard. Ask what changed before anyone reports a saving.
