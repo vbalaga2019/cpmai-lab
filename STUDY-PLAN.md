@@ -81,13 +81,13 @@ Status: **Done** = practiced with a deliverable; **Partial** = touched, but a ke
 
 | Task | Where practiced | Status | Planned |
 |---|---|---|---|
-| 1 Create deployment plan | Not reached | Gap | Day 10 |
-| 2 Manage deployment | Not reached | Gap | Day 10 |
-| 3 Oversee model governance | Not reached | Gap | Day 10 |
-| 4 Oversee AI solution metrics | Not reached | Gap | Day 10 |
+| 1 Create deployment plan | Day 10: deployment and support plan, go-live checklist | Done | |
+| 2 Manage deployment | Day 10: go-live checklist only | Partial: nothing deployed, and 0 of 25 go-live items closed | |
+| 3 Oversee model governance | Days 9 and 10: monitoring and retraining plan, change management, agent rules | Done | |
+| 4 Oversee AI solution metrics | Day 10: drift test and monitor with alert limits, on practice data | Done | |
 | 5 Prepare final report and lessons learned | `LEARNINGS.md` | Partial: no final report for stakeholders | Day 11 |
 | 6 Manage transition plan | Not reached | Gap | Day 11 |
-| 7 Oversee contingency plan | Kill switch back to the rules discussed | Gap | Day 10 |
+| 7 Oversee contingency plan | Day 10: incident runbook, rehearsed once by one person, not timed | Done | |
 
 ### Guide topics not yet practiced
 
@@ -107,6 +107,11 @@ Status: **Done** = practiced with a deliverable; **Partial** = touched, but a ke
 | 4 | Phase III and start of IV: features, leakage, pipeline, readiness gate | Real project back to Phase II; practice modeling allowed |
 | 5 | Phase IV: classifier, LLM prompts, build/buy/prompt | Rules only |
 | 5 extension (Fri Dec 11) | New Phase I: AI assistant for working exceptions | No-go; fund the free tools and fixes |
+| 6 | Week 1 gate and Proof #1 | Gate passed with corrections; README draft and LinkedIn post written |
+| 7 | Track 3, Phases I and II | Supplier report: go / conditional go; model: practice only, no funding |
+| 8 | Track 3, Phases III and IV | Practice model stopped; only the Window 20 supplier report went to the sealed test |
+| 9 | Track 3, Phase V | No-go for weekly live use; one run on past invoices allowed once conditions are met |
+| 10 | Track 3, Phase VI | Go-live checklist (0 of 25 closed), monitoring plan and draft runbook; nothing approved for live use |
 
 ## Next
 

@@ -2358,7 +2358,7 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 | Editing the log | Hid a request, and let one person approve twice | Store it where lines cannot be changed | **Design only** |
 | A made-up login approving | Accepted | Approver list with dollar limits | **Design only** |
 | Changing the address after approval | Left no trace | Address from the vendor master, before approval | **Design only** |
-| Passing the approval in through code | Goes around the keyboard check. This is how Claude entered the five practice decisions | None yet. Anyone who can run or change the code can do it | **Open** |
+| Passing the approval in through code | Goes around the keyboard check. This is how Claude entered the five practice decisions | AP staff can use the agent but not change it or call its code, and IT support releases every change. Not built, so anyone who can run or change the code can still do it | **Design only** |
 
 **What held:** an invoice with no PO, "approve " in lower case, an APPROVE piped in by another program, the same person approving twice, a draft edited between two approvals, and a planted file with no logged approval.
 
