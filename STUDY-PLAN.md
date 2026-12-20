@@ -112,6 +112,7 @@ Status: **Done** = practiced with a deliverable; **Partial** = touched, but a ke
 | 8 | Track 3, Phases III and IV | Practice model stopped; only the Window 20 supplier report went to the sealed test |
 | 9 | Track 3, Phase V | No-go for weekly live use; one run on past invoices allowed once conditions are met |
 | 10 | Track 3, Phase VI | Go-live checklist (0 of 25 closed), monitoring plan and draft runbook; nothing approved for live use |
+| 11 | Responsible AI, governance and handover, all tracks | NIST audit, risk register (eight risks block go-live), draft handover plan and sponsor deck; AP clerk adoption and training plan not written, carried forward |
 
 ## Next
 
