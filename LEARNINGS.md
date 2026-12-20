@@ -2448,7 +2448,7 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 
 | Question | My prediction | Answer | Gap |
 |---|---|---|---|
-| Which question will be hardest to answer? | Not predicted | The wrong email: 9 out of 15 | The tutor predicted hours and data (10 out of 15), and was wrong |
+| Which question will be hardest to answer? | Not predicted | A tie at 10 out of 15: made-up data, the fake login, and hours and data | The tutor predicted hours and data. **Corrected the same day:** see the wrong email row below |
 
 | The CIO asked | Score out of 15 | What was missing |
 |---|---|---|
@@ -2456,7 +2456,7 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 | Then why believe the no-go? | 13 | What the model would have to catch |
 | Why is an agent that accepted a fake login in the deck? | 10 | Specific conditions: company login, a named person to stop it, a security test |
 | Whose hours, and where does the data sit? | 10 | The data question. Procurement shares the hours with AP |
-| Who is called about a wrong email, and how fast can it be stopped? | 9 | I said the AP manager; the runbook says the AP process owner. There is no stop switch, and the 30-minute target has never been timed |
+| Who is called about a wrong email, and how fast can it be stopped? | 11 | Who can stop it, and how fast. There is no stop switch, and the 30-minute target has never been timed. **First scored 9:** the tutor marked "AP manager" wrong, but the handover plan says the AP process owner is the AP Manager |
 | Are you closing this or keeping it alive? | 14 | The $50,000 build |
 
 - **I admit weak points quickly, and that works.** "I'm closing it" was my best opening.
@@ -2464,3 +2464,14 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 - **A stop rule must cover the build, not only the running cost.** My $15,000 rule would let through a model that clears it by $1,000 a year and takes 50 years to repay $50,000. Over three years (an assumption), the bar is about $32,000 a year.
 - **The practice changed the deck.** Slide 9 now shows four locks, not a roadmap. Slide 10 now says IT time is extra and when we drop the model for good.
 - **For a sponsor:** ask "what result would make you stop?" before approving any test.
+
+**Adoption plan for AP clerks: ignore the flags or rubber-stamp them?** (December 20, 2026, `pm-artifacts/26-ap-clerk-adoption-plan.md`, a draft, not approved)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| What will clerks do first when the tool goes live? | Rubber-stamp, because they're busy | **Not proven.** No real clerk has been tested. My own two sessions fit the reason (0.3 and 9 seconds a decision), but only the first was rubber-stamping | In the second I released 13 of 20 flagged invoices, and 7 were wrong. **Being busy has two shortcuts: accept every flag, or release to clear the queue** |
+
+- **Releasing is the costlier shortcut.** Accepting a wrong flag delays a good invoice. Releasing a right one lets a wrong payment go out.
+- **A healthy disagreement rate can hide bad checking.** Read it with the seeded invoices caught and the time per decision.
+- **The jobs question comes first.** Our own business case says savings become cash through less overtime, fewer temporary staff or less hiring, so "nothing will change" would not be honest.
+- **For a sponsor:** don't count time savings during the pilot. Taking the time away removes the check you are paying for.
