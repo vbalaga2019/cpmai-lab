@@ -102,7 +102,7 @@ This counts tasks, not hours. Nobody has estimated the hours, and that is needed
 | 1 | **Stopping the agent, above all after hours.** The agent rules ask who may stop it. [Card F](16-incident-runbook.md) was added to the runbook on 2026-12-20, but nobody is named yet | A faulty agent could keep working until morning | Anyone in AP or IT may stop it. IT on-call is accountable at night, and the AP process owner by day. Only the sponsor restarts it |
 | 2 | **Confirming test results independently of the model owner** | The person who builds a model would be marking their own work | Internal audit, or a Finance analyst outside the project |
 | 3 | **A back-up for the AP lead** | The AP lead handles first-line support and several alerts | A second AP lead. It cannot be the person already backing up the AP process owner, because no one may hold two roles |
-| 4 | **Keeping the decision index after the project manager leaves** | 10 of the 32 decisions in the index already have no recorded decider | The sponsor's office |
+| 4 | **Keeping the decision index after the project manager leaves** | 10 of the 33 decisions in the index already have no recorded decider | The sponsor's office |
 | 5 | **Checking that fixes agreed at handover are finished** | Open items tend to be forgotten once the project team leaves | The IT operations manager, reporting to the sponsor monthly |
 
 **Today's risk from gap 1 is low.** A person starts the agent by hand for one invoice at a time, so nothing runs overnight. The gap becomes serious the day someone puts it on a schedule.

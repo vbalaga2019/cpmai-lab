@@ -2,21 +2,21 @@
 
 **For:** the sponsor, Internal Audit, and whoever takes over the project
 **Methodology:** CPMAI, all phases, governance and handover
-**Date:** 2026-12-19, covering December 7 to 19, up to commit `1cec83d`. Decisions 29 to 32 added 2026-12-20
+**Date:** 2026-12-19, covering December 7 to 19, up to commit `1cec83d`. Decisions 29 to 33 added 2026-12-20
 **Status:** **Draft.** This index records what exists. It approves nothing, and missing sign-offs were left blank
 **Related:** [Compliance checklist](20-compliance-checklist-track-3.md) | [Go-live checklist](17-go-live-checklist.md) | [Monitoring plan](09-monitoring-and-retraining-plan.md)
 
 > **Practice case.** The company is fictional and the data is synthetic. "Sponsor" means one person playing that role. There are no real signatures.
 
-**In one sentence:** 15 of the 17 decisions that relied on data do not say exactly which version, and 10 of all 32 do not say who decided.
+**In one sentence:** 15 of the 17 decisions that relied on data do not say exactly which version, and 10 of all 33 do not say who decided.
 
 ## 1. What is missing
 
 | What an auditor would ask | Missing in | Can it be recovered? |
 |---|---|---|
 | **Which data version?** | **15 of 17** decisions that relied on data | Mostly. Git and the scripts give a likely version for 13. Decisions 5 and 9 stay unclear |
-| **Who decided?** | **10 of 32** | **No.** Only the sponsor can confirm or reject them now |
-| **When?** | 3 of 32 | Roughly, from the commit date |
+| **Who decided?** | **10 of 33** | **No.** Only the sponsor can confirm or reject them now |
+| **When?** | 3 of 33 | Roughly, from the commit date |
 
 **The data version is missing most often. The missing sign-off matters more,** because nothing in the repo can replace it.
 
@@ -79,6 +79,7 @@
 | 30 | Fill the five ownership gaps before any live use | 2026-12-20 | Sponsor | Not needed | - | [Handover plan](22-handover-plan.md) | Same commit as this row |
 | 31 | Until someone is named to stop it, the agent runs only in working hours, started by a person, never on a schedule | 2026-12-20 | Sponsor | Not needed | - | [Handover plan](22-handover-plan.md) | Same commit as this row |
 | 32 | The sponsor and the Controller are two people | 2026-12-20 | Sponsor | Not needed | - | [Handover plan](22-handover-plan.md) | Same commit as this row |
+| 33 | A risk scoring 15 or more blocks go-live | 2026-12-20 | Sponsor | Not needed | - | [Risk register](11-risk-register.md) | `7771d0a` |
 
 ## 6. How far this evidence can be trusted
 
