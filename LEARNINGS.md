@@ -2441,5 +2441,5 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 - **The risk is low today,** because a person starts the agent by hand, one invoice at a time. It becomes serious the day someone puts it on a schedule.
 - **Four more gaps:** someone independent to confirm test results, a back-up for the AP lead, someone to keep the decision index, and someone to check that open fixes get finished.
 - **Having an owner is not the same as being ready.** The Controller owns the approver list, but no list exists.
-- **Our documents disagree on whether the sponsor and the Controller are one person.** If they are, the same person funds the project and confirms its savings.
+- **Our documents disagree on whether the sponsor and the Controller are one person.** If they are, the same person funds the project and confirms its savings. **Settled on December 20:** as sponsor (practice role), I decided they are two people, and the two older documents were corrected.
 - **For a sponsor:** a name on a chart is not a handover. The owner must accept the task, have time for it, and have done it once without help.

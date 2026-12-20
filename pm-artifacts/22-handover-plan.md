@@ -3,7 +3,7 @@
 **For:** the sponsor, the AP process owner and the IT operations manager
 **Methodology:** CPMAI Phase VI, Model Operationalization (transition plan)
 **Date:** 2026-12-20
-**Status:** **Draft.** Nothing here is approved, and nothing is approved for live use
+**Status:** **Draft.** The sponsor approved the four decisions below on 2026-12-20 (practice role). The RACI and the proposed owners are not yet accepted, and nothing is approved for live use
 **Related:** [Deployment and support plan](13-deployment-and-support-plan.md) | [Incident runbook](16-incident-runbook.md) | [Go-live checklist](17-go-live-checklist.md) | [Agent rules](18-agent-rules.md) | [Decision index](21-decision-and-sign-off-index.md)
 
 > **Practice case.** The company is fictional and the data is synthetic. Owners are roles, not real people.
@@ -12,13 +12,19 @@
 
 **In one sentence:** there is no live service to hand over yet, so this plan passes on the records now and sets out who must own what before anything goes live.
 
-## Decision requested
+## Decisions made
 
-**Sponsor:** approve three things.
+| # | Decision | Answer |
+|---|---|---|
+| 1 | Hand over the project records now, and a service only after its own go decision | **Approved** |
+| 2 | Fill the five ownership gaps in section 3 before any live use | **Approved** |
+| 3 | Until someone is named to stop the agent, it runs only in working hours, started by a person, and never on a schedule | **Approved.** A rule for people; the agent does not enforce it |
+| 4 | The sponsor and the Controller are two people | **Decided** |
 
-1. Hand over the project records now. Hand over a service only after its own go decision.
-2. Fill the five ownership gaps in section 3 before any live use.
-3. Until someone is named to stop the agent, it runs only in working hours, started by a person, and never on a schedule **[Proposed]**.
+- **Date:** 2026-12-20
+- **Who decided:** the sponsor (practice role). Typed approval, recorded by Claude on the sponsor's instruction
+- **Data version:** not needed. These are policy decisions
+- **Evidence:** this plan, as drafted in commit `1c57265`
 
 ## 1. What is handed over, and when
 
@@ -96,13 +102,13 @@ This counts tasks, not hours. Nobody has estimated the hours, and that is needed
 | 1 | **Stopping the agent, above all after hours.** The agent rules ask who may stop it, and the runbook has no card for it | A faulty agent could keep working until morning | Anyone in AP or IT may stop it. IT on-call is accountable at night, and the AP process owner by day. Only the sponsor restarts it |
 | 2 | **Confirming test results independently of the model owner** | The person who builds a model would be marking their own work | Internal audit, or a Finance analyst outside the project |
 | 3 | **A back-up for the AP lead** | The AP lead handles first-line support and several alerts | A second AP lead. It cannot be the person already backing up the AP process owner, because no one may hold two roles |
-| 4 | **Keeping the decision index after the project manager leaves** | 10 of 28 past decisions already have no recorded decider | The sponsor's office |
+| 4 | **Keeping the decision index after the project manager leaves** | 10 of the 32 decisions in the index already have no recorded decider | The sponsor's office |
 | 5 | **Checking that fixes agreed at handover are finished** | Open items tend to be forgotten once the project team leaves | The IT operations manager, reporting to the sponsor monthly |
 
 **Today's risk from gap 1 is low.** A person starts the agent by hand for one invoice at a time, so nothing runs overnight. The gap becomes serious the day someone puts it on a schedule.
 
-**Two more points to settle**
-- **Are the sponsor and the Controller the same person?** The deployment plan treats them as one, and later documents treat them as two. If they are one, the same person funds the project and confirms its savings.
+**Two more points**
+- **The sponsor and the Controller are two people** (decided 2026-12-20), so whoever funds the project does not also confirm its savings. Two older documents treated them as one and were corrected the same day. Neither person is named yet.
 - **An owner is not the same as being ready.** The Controller owns the approver list, for example, but no list exists.
 
 ## 4. How the handover works
@@ -149,11 +155,11 @@ All must be true. If not, hypercare is extended by two weeks at a time, with the
 
 ## Decisions needed
 
-1. **Sponsor:** approve the three requests at the top.
+1. **Sponsor:** approve the three requests at the top. **Approved 2026-12-20.**
 2. **AP process owner:** how many hours a week would the 13 tasks take, and which would you move?
 3. **IT operations manager:** will IT on-call accept stopping the agent at night? This adds a card to the runbook.
 4. **Sponsor:** who confirms test results independently?
-5. **Sponsor:** are you and the Controller the same person?
+5. **Sponsor:** are the sponsor and the Controller the same person? **Decided 2026-12-20: two people.**
 
 ## Sign-off
 

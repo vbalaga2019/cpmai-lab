@@ -27,7 +27,7 @@ The more money or risk an action carries, the closer the person sits to the deci
 | AP lead | Releases the clerk proposes above the value limit, and every duplicate flag | Second approval: any release over $10,000 **[Judgment]** and every duplicate flag | Approve their own releases |
 | AP manager (process owner) | Daily dashboard: queue aging, override rate, and a 5% sample of Low-band releases **[Judgment]** | Duplicate flags over $25,000 **[Judgment]** before the payment run; approves threshold changes | Edit the model |
 | Model owner (analytics) | Monthly override rates, drift, and misses found later | Proposes retraining or threshold changes | Act on individual invoices or payments |
-| Controller (sponsor) | Monthly results: hours saved, overpayments caught, overrides | Policy: what the model may do, the value limits and the stop rules | — |
+| Sponsor | Monthly results: hours saved, overpayments caught, overrides | Policy: what the model may do, the value limits and the stop rules | — |
 | Internal audit | The full decision log: model suggestion, person, decision, reason code and time | Whether the controls work | — |
 
 ## Controls

@@ -56,7 +56,7 @@ The full design is in [artifact 09](09-hitl-design-invoice-triage.md). In short:
 
 ## RACI
 
-**R** = does the work, **A** = accountable (one per row), **C** = consulted, **I** = informed. The Controller (sponsor) sets policy and makes the stage go decisions above.
+**R** = does the work, **A** = accountable (one per row), **C** = consulted, **I** = informed. The sponsor sets policy and makes the stage go decisions above. The sponsor and the Controller are two people (decided 2026-12-20).
 
 | Activity | Model owner | AP process owner | IT support | Data owner |
 |---|---|---|---|---|
@@ -175,7 +175,7 @@ This is separate from the 5% sample of Low-band releases in [artifact 09](09-hit
 | A data change the model was not trained on (new invoice format, new ERP field) | Model owner recommends; AP process owner decides | Before the change goes live |
 | An AP policy change takes effect before the model has been checked against it | AP process owner | Before the effective date, or the same day if found late |
 | Two or more misses with the same cause in one monthly sample of unflagged invoices | AP process owner, after the model owner reviews | 1 week |
-| The sponsor withdraws approval | Controller | As directed |
+| The sponsor withdraws approval | Sponsor | As directed |
 
 **Steps:**
 1. The AP process owner instructs IT support to switch the queue setting to "rules only". IT support raises an **emergency change** record and makes the switch. Only IT support can change the setting, and the switch is logged.
