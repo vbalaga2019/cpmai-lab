@@ -3,6 +3,7 @@
 **For:** an executive sponsor and a CFO, in a decision meeting of about 20 minutes
 **Methodology:** CPMAI, all phases, final report
 **Date:** 2026-12-20
+**Deck:** [Should AI triage invoice holds?](https://claude.ai/artifact/THmQmvwp1nqgidKAdbHWR4) (private to the program manager)
 **Status:** **Draft.** The order was agreed by the program manager on 2026-12-20. The ask has not been decided
 **Related:** [Baseline](02-baseline.md) | [Phase V gate](08-phase-5-evaluation-gate.md) | [Risk register](11-risk-register.md) | [Go-live checklist](17-go-live-checklist.md)
 
@@ -19,7 +20,7 @@
 | 3 | We set a gate at every phase, and used them to say no | Six CPMAI phases, with each track's decision | Phase by track grid | [Decision index](21-decision-and-sign-off-index.md) |
 | 4 | We built three things and approved none for live use | Classifier, supplier report (no AI), follow-up agent. The AI assistant was stopped on paper | Three columns | [Register](24-system-and-owner-register.md) |
 | 5 | The AI model costs $15,000 a year more than free rules | Rules $81,422 a year, model $96,422 | Two bars | [LEARNINGS, Day 7](../LEARNINGS.md) |
-| 6 | No threshold setting rescues the model | -$15,000 at all 17 settings from 0.10 to 0.90 | Savings line | [Phase V gate](08-phase-5-evaluation-gate.md) |
+| 6 | No threshold setting rescues the model | -$15,000 at all 17 settings from 0.10 to 0.90 | [Day 7 savings chart](08-savings-by-threshold.png), redrawn in the deck's colors | [Phase V gate](08-phase-5-evaluation-gate.md) |
 | 7 | A person decides every time, but that check is unproven | Approval step and its weak points | Process flow | [Agent rules](18-agent-rules.md), [deployment plan](13-deployment-and-support-plan.md) |
 | 8 | Eight risks block go-live today | The approved limit is 15. Top four shown | Short table | [Risk register](11-risk-register.md) |
 | 9 | Four sponsor decisions stand between here and production | 0 of 25 items closed | Roadmap | [Go-live checklist](17-go-live-checklist.md) |
