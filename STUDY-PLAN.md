@@ -21,21 +21,21 @@ Each day follows the same loop: plan in business terms, predict, run, score the 
 | IV. Manage AI Model Development and Evaluation | 16% | III, IV, V |
 | V. Operationalize AI Solution | 17% | VI |
 
-**Domains II and III are over half the exam,** and they are where Days 1 to 5 are strongest. Domains IV (evaluation) and V are where the lab has done least.
+**Domains II and III are over half the exam.** After Day 11, Domain II is fully practiced. Domain III has the most tasks still open (3 of 9).
 
 ## Coverage of the exam tasks so far
 
-Status: **Done** = practiced with a deliverable; **Partial** = touched, but a key part is missing; **Gap** = not yet practiced.
+Status: **Done** = practiced with a deliverable; **Partial** = touched, but a key part is missing; **Gap** = not yet practiced. Last rated on December 20, 2026, after Day 11. Done means practiced, not approved: several documents are still drafts.
 
 ### Domain I: Support Responsible and Trustworthy AI Efforts (15%)
 
 | Task | Where practiced | Status | Planned |
 |---|---|---|---|
-| 1 Oversee privacy and security plan | Day 4 PII review; Day 5 extension: data sent to an AI provider | Partial: no privacy impact assessment, access controls or encryption plan | Day 11 |
-| 2 Manage AI/ML transparency | Days 4 and 5: model drivers, checklist vs scorecard, vendor demo questions | Partial: no model documentation (model card) or audit trail of model decisions | Days 9, 11 |
-| 3 Conduct bias checks | Day 4 supplier size bias and small-numbers effect | Partial: no fairness metric on model outputs, no bias monitoring | Days 9, 10 |
-| 4 Monitor regulatory and policy compliance | Mentioned only (GDPR, Data Protection Officer) | Gap | Day 11 |
-| 5 Manage accountability documentation and audit trail | Go/no-go memos with sign-off tables; git history | Partial: no versioning of data and models together, no chain of custody for test data | Days 8, 11 |
+| 1 Oversee privacy and security plan | Day 4 PII review; Day 11: draft privacy impact assessment, clerk rule | Partial: no encryption plan, and access and retention not set | Day 12 review |
+| 2 Manage AI/ML transparency | Days 4 and 5: model drivers; Days 9 to 11: two model cards, plain-English reasons, decision log | Done | |
+| 3 Conduct bias checks | Day 4 supplier size bias; Days 7 and 9: wrong holds and wrong listings by supplier size | Partial: no fairness limit set, and the monitor does not check bias | Day 12 review |
+| 4 Monitor regulatory and policy compliance | Day 11: compliance checklist (GDPR, CCPA, EU AI Act tiers), not reviewed by counsel | Done | |
+| 5 Manage accountability documentation and audit trail | Day 11: index of 33 decisions, owner register; sealed tests with fingerprints | Done | |
 
 ### Domain II: Identify Business Needs and Solutions (26%)
 
@@ -44,24 +44,24 @@ Status: **Done** = practiced with a deliverable; **Partial** = touched, but a ke
 | 1 Identify problem to be solved | Day 1 hold triage; Day 5 extension: working exceptions | Done | |
 | 2 Evaluate initial AI feasibility | Days 1, 2 and 6: AI against rules and free alternatives | Done | |
 | 3 Conduct risk assessments | Day 5 extension: risk register | Done | |
-| 4 Develop AI project scope statement | Scope narrowed in memos | Partial: no formal statement of in and out of scope, assumptions and constraints | Day 7 |
+| 4 Develop AI project scope statement | Day 7: track 3 scope statement, approved | Done | |
 | 5 Determine ROI | Days 2, 3 and 6 business cases | Done | |
-| 6 Manage adoption and integration risks | Day 4 AP manager challenge; Day 5 extension: "capacity, not cash" | Partial: no change, training or adoption plan | Day 11 |
-| 7 Draft AI solution | Not done | Gap: no architecture, data flow or integration points | Day 7 |
+| 6 Manage adoption and integration risks | Day 11: draft adoption and training plan for AP clerks; risk register | Done | |
+| 7 Draft AI solution | Day 7: solution sketch with data flow and integration points | Done | |
 | 8 Define success criteria | Day 4 success and kill criteria | Done | |
 | 9 Support business case creation | Go/no-go memos; procurement challenge | Done | |
-| 10 Identify project resources | Not done | Gap: no team roles, skills or infrastructure plan | Day 7 |
+| 10 Identify project resources | Day 7: team and skills plan | Done | |
 
 ### Domain III: Identify Data Needs (26%)
 
 | Task | Where practiced | Status | Planned |
 |---|---|---|---|
-| 1 Define required data | Day 3 data inventory | Partial: no volume, sampling or granularity requirement written | Day 7 |
+| 1 Define required data | Day 3 inventory; Day 7: data requirements using the four V's | Done | |
 | 2 Identify data SMEs | Day 3 data owner review | Done | |
 | 3 Identify data sources and locations | Day 3 inventory with Oracle tables and owners | Done | |
-| 4 Coordinate AI workspace and infrastructure | Local Python environment and git only | Gap: no secure environment or storage plan | Day 7 |
-| 5 Gather required data | Synthetic data generators | Partial: no real extraction or refresh process | Day 7 |
-| 6 Check data privacy, compliance and access | Day 4 PII; Day 3 privacy approval for email checks | Partial: no data lineage or usage rights | Day 11 |
+| 4 Coordinate AI workspace and infrastructure | Local Python environment and git; Day 7: storage and access needs, in one table | Partial: no secure environment or infrastructure plan | Day 12 review |
+| 5 Gather required data | Synthetic data generators; Day 7: weekly extract designed | Partial: no real extraction or refresh run | Day 12 review |
+| 6 Check data privacy, compliance and access | Day 4 PII; Day 11: privacy assessment and compliance checklist | Partial: no data lineage or usage rights | Day 12 review |
 | 7 Oversee data evaluation | Day 3 quality scorecard, dirty data tests | Done | |
 | 8 Determine if data meets solution needs | Day 3 feasibility gate | Done | |
 | 9 Convey data understanding to leadership | Memos and charts | Done | |
@@ -71,11 +71,11 @@ Status: **Done** = practiced with a deliverable; **Partial** = touched, but a ke
 | Task | Where practiced | Status | Planned |
 |---|---|---|---|
 | 1 Oversee AI/ML model techniques | Day 5 tree vs logistic regression; build, buy or prompt | Done | |
-| 2 Oversee model QA/QC | Saved model v0.1; leakage demo | Partial: no model versioning, testing protocol or peer review | Day 8 |
-| 3 Manage model training | Date split, validation set | Partial: no hyperparameter tuning, cross-validation or experiment tracking | Day 8 |
+| 2 Oversee model QA/QC | Days 6 and 9: sealed tests with locked rules; frozen model fingerprints | Partial: no peer or independent review | Day 12 review |
+| 3 Manage model training | Date split; Day 8: cross-validation grouped by supplier, cutoff search | Partial: no hyperparameter tuning or experiment log | Day 12 review |
 | 4 Manage data transformation | Day 4 repeatable pipeline | Done | |
 | 5 Verify data quality for go/no-go | Day 4 readiness gate | Done | |
-| 6 Verify model ready for operationalization | Not reached | Gap | Day 9 |
+| 6 Verify model ready for operationalization | Days 7 and 9: Phase V gates, both no-go | Done | |
 
 ### Domain V: Operationalize AI Solution (17%)
 
@@ -85,17 +85,14 @@ Status: **Done** = practiced with a deliverable; **Partial** = touched, but a ke
 | 2 Manage deployment | Day 10: go-live checklist only | Partial: nothing deployed, and 0 of 25 go-live items closed | |
 | 3 Oversee model governance | Days 9 and 10: monitoring and retraining plan, change management, agent rules | Done | |
 | 4 Oversee AI solution metrics | Day 10: drift test and monitor with alert limits, on practice data | Done | |
-| 5 Prepare final report and lessons learned | `LEARNINGS.md` | Partial: no final report for stakeholders | Day 11 |
-| 6 Manage transition plan | Not reached | Gap | Day 11 |
+| 5 Prepare final report and lessons learned | `LEARNINGS.md`; Day 11: sponsor deck and PDF covering all three tracks | Done | |
+| 6 Manage transition plan | Day 11: draft handover plan with a 27-task RACI | Done | |
 | 7 Oversee contingency plan | Day 10: incident runbook, rehearsed once by one person, not timed | Done | |
 
 ### Guide topics not yet practiced
 
 - **Seven patterns of AI** (pages 8 to 12): only predictive analytics and conversational have been used. Day 12 drills all seven.
-- **The four V's of data** (pages 15 to 16): volume, variety, velocity, veracity. Day 7.
-- **Off-the-shelf, pretrained models and transfer learning** (pages 21 to 22). Day 8.
-- **Trustworthy AI principles in every phase** (pages 28 to 29). Day 11.
-- **Roles: data engineer, data scientist, MLOps engineer, sponsor** (pages 29 to 31). Day 7.
+- **Off-the-shelf, pretrained models and transfer learning** (pages 21 to 22). Partly covered: Day 5 compared build, buy and prompting a pretrained model. Transfer learning is not covered. Day 12.
 
 ## Done
 
