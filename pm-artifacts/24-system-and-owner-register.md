@@ -38,7 +38,7 @@
 | **IT support** | [07-track-3-solution-sketch](07-track-3-solution-sketch.md), [13-deployment-and-support-plan](13-deployment-and-support-plan.md) |
 | **Data Protection Officer** | [06-ai-assistant-risks-and-controls](06-ai-assistant-risks-and-controls.md), [19-privacy-impact-assessment-track-3](19-privacy-impact-assessment-track-3.md), [20-compliance-checklist-track-3](20-compliance-checklist-track-3.md) (with legal counsel) |
 | **Internal Audit** | [11-nist-audit](11-nist-audit.md) |
-| **Project manager,** until handover | [07-track-3-team-and-skills-plan](07-track-3-team-and-skills-plan.md), [22-handover-plan](22-handover-plan.md), [24-system-and-owner-register](24-system-and-owner-register.md), [linkedin-post-1](linkedin-post-1.md) |
+| **Project manager,** until handover | [07-track-3-team-and-skills-plan](07-track-3-team-and-skills-plan.md), [11-risk-register](11-risk-register.md), [22-handover-plan](22-handover-plan.md), [24-system-and-owner-register](24-system-and-owner-register.md), [linkedin-post-1](linkedin-post-1.md) |
 
 Images belong to the owner of the document that shows them.
 
