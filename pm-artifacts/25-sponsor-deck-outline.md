@@ -3,7 +3,7 @@
 **For:** an executive sponsor and a CFO, in a decision meeting of about 20 minutes
 **Methodology:** CPMAI, all phases, final report
 **Date:** 2026-12-20
-**Deck:** [Should AI triage invoice holds?](https://claude.ai/artifact/THmQmvwp1nqgidKAdbHWR4) (private to the program manager)
+**Deck:** [Should AI triage invoice holds?](https://claude.ai/artifact/THmQmvwp1nqgidKAdbHWR4) (private to the program manager) | [PDF copy, 2026-12-20](25-sponsor-deck.pdf), without speaker notes
 **Status:** **Draft.** The order was agreed by the program manager on 2026-12-20. The ask has not been decided
 **Related:** [Baseline](02-baseline.md) | [Phase V gate](08-phase-5-evaluation-gate.md) | [Risk register](11-risk-register.md) | [Go-live checklist](17-go-live-checklist.md)
 
