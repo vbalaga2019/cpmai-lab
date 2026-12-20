@@ -2367,6 +2367,10 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 
 ## Day 11
 
+- **Measuring a risk is not managing it.** NIST's AI framework has four parts: Govern (who is accountable), Map (who could be hurt), Measure (how do we know) and Manage (what we do about it). A red alert that nobody owns has been measured, not managed.
+- **A certificate covers how AI is managed, not whether a model is right.** ISO/IEC 42001 can be certified; NIST's framework is voluntary guidance and cannot. When a vendor says "certified", ask whether the product I'm buying is in scope.
+- **An AI rollout has to teach people when to disagree with the system.** ERP training teaches a new process. In AP, clerks who accept every flag are as big a risk as clerks who ignore them, so make disagreeing safe and answer the job question early.
+
 **Which trustworthy AI principle has the lab covered least?** (December 19, 2026, a reading of the repo, not a score)
 
 | Question | My prediction | Answer | Gap |
@@ -2425,4 +2429,17 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 - **Still open:** the 10 decisions with no decider. Any confirmation gets the date it is given, marked as late, and is never backdated.
 - **For a sponsor:** record the approver and the data version on the day. It takes a minute then, and may be impossible a year later.
 
-**Prediction locked for the handover plan:** the AP process owner will be the overloaded role in the RACI (who does, owns, advises on and is told about each task). Not tested yet.
+**Prediction locked for the handover plan:** the AP process owner will be the overloaded role in the RACI (who does, owns, advises on and is told about each task). Tested on December 20, in the next entry.
+
+**Handover plan: who is overloaded, and what has no owner?** (December 20, 2026, `pm-artifacts/22-handover-plan.md`, a draft, not approved)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Which role in the RACI will be overloaded? | The AP process owner | Right. Accountable for 13 of 27 tasks; the next highest, the Controller and the data owner, have 3 each | **This counts tasks, not hours.** Nobody has estimated the hours. The tutor drew up the task list, so the 13 is partly a judgment |
+| Which handover task is most likely to have no clear owner: monitoring alerts, vendor address changes, the approver list, or stopping the agent after hours? | Stopping the agent after hours | Right. The other three have a named role | **It has no owner in working hours either,** and the runbook has no card for it |
+
+- **The risk is low today,** because a person starts the agent by hand, one invoice at a time. It becomes serious the day someone puts it on a schedule.
+- **Four more gaps:** someone independent to confirm test results, a back-up for the AP lead, someone to keep the decision index, and someone to check that open fixes get finished.
+- **Having an owner is not the same as being ready.** The Controller owns the approver list, but no list exists.
+- **Our documents disagree on whether the sponsor and the Controller are one person.** If they are, the same person funds the project and confirms its savings.
+- **For a sponsor:** a name on a chart is not a handover. The owner must accept the task, have time for it, and have done it once without help.
