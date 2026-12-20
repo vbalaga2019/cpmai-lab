@@ -23,8 +23,8 @@
 | 6 | No threshold setting rescues the model | -$15,000 at all 17 settings from 0.10 to 0.90 | [Day 7 savings chart](08-savings-by-threshold.png), redrawn in the deck's colors | [Phase V gate](08-phase-5-evaluation-gate.md) |
 | 7 | A person decides every time, but that check is unproven | Approval step and its weak points | Process flow | [Agent rules](18-agent-rules.md), [deployment plan](13-deployment-and-support-plan.md) |
 | 8 | Eight risks block go-live today | The approved limit is 15. Top four shown | Short table | [Risk register](11-risk-register.md) |
-| 9 | Four sponsor decisions stand between here and production | 0 of 25 items closed | Roadmap | [Go-live checklist](17-go-live-checklist.md) |
-| 10 | The ask: $5,400 to test real invoices, and no AI spending | Up to 120 hours, named owners, counsel first | Three decisions | [LEARNINGS, Day 7](../LEARNINGS.md), CFO challenge |
+| 9 | Four locks before production, and none is open | 0 of 25 items closed. Each lock opens only with a sponsor decision | Four columns | [Go-live checklist](17-go-live-checklist.md) |
+| 10 | The ask: $5,400 plus IT time, and no AI spending | Up to 120 hours, IT time to be estimated, named owners, counsel first, and when we stop | Three decisions | [LEARNINGS, Day 7](../LEARNINGS.md), CFO challenge |
 
 **With only five minutes:** show slides 2, 5, 8 and 10.
 
@@ -32,6 +32,9 @@
 
 - **Slides 2 and 5 use different totals.** $79,238 is review time only. $81,422 adds missed problems and false alarms, on a second batch of invoices.
 - **The ask needs stop rules.** Offered on Day 7: savings under $5,400 a year, reviewer agreement (kappa) below 0.6 after one retry, or more than a quarter of invoices marked "can't tell".
+- **The model has its own stop rule** (program manager, CIO practice, 2026-12-20): if the rules miss $15,000 a year or less, stop for good. That covers only the running cost. Repaying the $50,000 build in three years needs about $32,000 a year **[Estimate]**. The three years is an assumption for the CFO to confirm.
+- **$5,400 is not the full cost.** It leaves out IT's time to extract the data, which nobody has estimated.
+- **The data question needs an answer ready.** Extracts stay in an approved location, without bank details or tax IDs ([data inventory](03-data-inventory-and-labeling-plan.md)). The access list and deletion date are not set.
 - **The CFO's four conditions still apply** (role play, 2026-12-17): use the real overcharge on each invoice, also test a 1.0% limit on a sample, use the PO price from the invoice date or stop, and agree names and dates first. Avoid year-end close.
 
 ## Likely challenge

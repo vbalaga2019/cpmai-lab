@@ -2443,3 +2443,24 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 - **Having an owner is not the same as being ready.** The Controller owns the approver list, but no list exists.
 - **Our documents disagree on whether the sponsor and the Controller are one person.** If they are, the same person funds the project and confirms its savings. **Settled on December 20:** as sponsor (practice role), I decided they are two people, and the two older documents were corrected.
 - **For a sponsor:** a name on a chart is not a handover. The owner must accept the task, have time for it, and have done it once without help.
+
+**Practice round: a skeptical CIO on the sponsor deck** (December 20, 2026, role play; the tutor asked the questions and scored the answers, so the scores are a judgment)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Which question will be hardest to answer? | Not predicted | The wrong email: 9 out of 15 | The tutor predicted hours and data (10 out of 15), and was wrong |
+
+| The CIO asked | Score out of 15 | What was missing |
+|---|---|---|
+| What does 899 of 900 prove, on data we made up? | 10 | What the rules might miss on real invoices |
+| Then why believe the no-go? | 13 | What the model would have to catch |
+| Why is an agent that accepted a fake login in the deck? | 10 | Specific conditions: company login, a named person to stop it, a security test |
+| Whose hours, and where does the data sit? | 10 | The data question. Procurement shares the hours with AP |
+| Who is called about a wrong email, and how fast can it be stopped? | 9 | I said the AP manager; the runbook says the AP process owner. There is no stop switch, and the 30-minute target has never been timed |
+| Are you closing this or keeping it alive? | 14 | The $50,000 build |
+
+- **I admit weak points quickly, and that works.** "I'm closing it" was my best opening.
+- **I often answer one part of a two-part question.** Count the parts before speaking.
+- **A stop rule must cover the build, not only the running cost.** My $15,000 rule would let through a model that clears it by $1,000 a year and takes 50 years to repay $50,000. Over three years (an assumption), the bar is about $32,000 a year.
+- **The practice changed the deck.** Slide 9 now shows four locks, not a roadmap. Slide 10 now says IT time is extra and when we drop the model for good.
+- **For a sponsor:** ask "what result would make you stop?" before approving any test.
