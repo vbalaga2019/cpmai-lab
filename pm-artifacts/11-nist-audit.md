@@ -53,6 +53,19 @@
 
 **Gaps 1 to 6 should block any live use.**
 
+### Progress since the audit (2026-12-20)
+
+The scores in section 1 are the baseline and have not been changed.
+
+| Gap | Status | What was done | What is still needed |
+|---|---|---|---|
+| 1 to 3: approval bypass, human check, real invoices | **Open** | Nothing. Documents cannot close them | Code and IT controls, trained clerks, real invoices |
+| 4: no real owners | **Partly closed** | Every system and artifact has an owning role in the [register](24-system-and-owner-register.md) | Named people who accept |
+| 6: untested safety net | **Partly closed** | Card F in the [runbook](16-incident-runbook.md) covers stopping the agent | A named person, a stop switch, and timed rehearsals |
+| 15: no list of AI systems | **Closed** | The [register](24-system-and-owner-register.md) lists status, owner and likely legal tier. The README now lists the agent and the app | Keep it current |
+
+**Also found and fixed:** classifier v0.1 had no model card. It now has [one](23-model-card-classifier-v0.1.md).
+
 ## 3. Govern
 
 **Evidence that exists**

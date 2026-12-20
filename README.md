@@ -60,5 +60,8 @@ A small model scored 99.7%. I then added, on purpose, a column AP only knows aft
 
 - `notebooks/`: numbered scripts, run in order; `ap_match.py` holds the match rules
 - `pm-artifacts/`: go/no-go memos, data inventory, risks and controls
+- [System and owner register](pm-artifacts/24-system-and-owner-register.md): every system and document, with its status and owner
+- `app/`: practice clerk review screen
+- `agent/`: practice invoice follow-up agent; nothing is sent without a person's approval
 - `LEARNINGS.md`: every step, with my prediction, the answer and the gap
 - `data/sealed/`: the sealed final test and its rules

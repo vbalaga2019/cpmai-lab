@@ -99,7 +99,7 @@ This counts tasks, not hours. Nobody has estimated the hours, and that is needed
 
 | # | Gap | Why it matters | Proposed owner **[Proposed]** |
 |---|---|---|---|
-| 1 | **Stopping the agent, above all after hours.** The agent rules ask who may stop it, and the runbook has no card for it | A faulty agent could keep working until morning | Anyone in AP or IT may stop it. IT on-call is accountable at night, and the AP process owner by day. Only the sponsor restarts it |
+| 1 | **Stopping the agent, above all after hours.** The agent rules ask who may stop it. [Card F](16-incident-runbook.md) was added to the runbook on 2026-12-20, but nobody is named yet | A faulty agent could keep working until morning | Anyone in AP or IT may stop it. IT on-call is accountable at night, and the AP process owner by day. Only the sponsor restarts it |
 | 2 | **Confirming test results independently of the model owner** | The person who builds a model would be marking their own work | Internal audit, or a Finance analyst outside the project |
 | 3 | **A back-up for the AP lead** | The AP lead handles first-line support and several alerts | A second AP lead. It cannot be the person already backing up the AP process owner, because no one may hold two roles |
 | 4 | **Keeping the decision index after the project manager leaves** | 10 of the 32 decisions in the index already have no recorded decider | The sponsor's office |
@@ -157,7 +157,7 @@ All must be true. If not, hypercare is extended by two weeks at a time, with the
 
 1. **Sponsor:** approve the three requests at the top. **Approved 2026-12-20.**
 2. **AP process owner:** how many hours a week would the 13 tasks take, and which would you move?
-3. **IT operations manager:** will IT on-call accept stopping the agent at night? This adds a card to the runbook.
+3. **IT operations manager:** will IT on-call accept stopping the agent at night? Card F in the runbook assumes yes.
 4. **Sponsor:** who confirms test results independently?
 5. **Sponsor:** are the sponsor and the Controller the same person? **Decided 2026-12-20: two people.**
 

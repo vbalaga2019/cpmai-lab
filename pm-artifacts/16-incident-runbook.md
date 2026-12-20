@@ -1,9 +1,9 @@
-# Incident Runbook: Invoice Exception Model
+# Incident Runbook: Invoice Exception Model and Invoice Agent
 
 **For:** whoever is on call, the AP lead, the AP process owner and the model owner
 **Methodology:** CPMAI Phase VI, Model Operationalization
 **Date:** 2026-12-18
-**Status:** Draft. One tabletop walk-through by one person on 2026-12-19 (role play, not timed) led to Card E and changes to Cards A and D. Not yet rehearsed with the real people. **No model is live.** Deadlines are **[Judgment]** until the sponsor confirms them
+**Status:** Draft. One tabletop walk-through by one person on 2026-12-19 (role play, not timed) led to Card E and changes to Cards A and D. Card F, for the invoice agent, was added 2026-12-20. Not yet rehearsed with the real people. **No model is live.** Deadlines are **[Judgment]** until the sponsor confirms them
 **Related:** [Monitoring and retraining plan](09-monitoring-and-retraining-plan.md) | [Deployment and support plan](13-deployment-and-support-plan.md)
 
 ## Start here
@@ -24,6 +24,7 @@
 | Clerks releasing many flags (overrides red) | Card B |
 | A bad invoice was released, or a duplicate was paid | Card C |
 | Switched to the match rules, and they are holding far more or fewer than normal | Card E |
+| The invoice agent drafted, approved or sent something wrong, or someone used it who should not have | Card F |
 
 **3. Three rules**
 
@@ -98,6 +99,30 @@ Use this when the model is down or not trusted, and the rules are holding far mo
 
 **Time check:** clerks x minutes left / minutes per invoice. Two clerks with 2 hours, at 10 minutes each, review 24.
 
+## Card F: stop the invoice agent
+
+Use this for a wrong or suspicious draft, an approval nobody recognises, a changed log, or a vendor asking about an email we did not mean to send. **Anyone in AP or IT may stop it [Proposed]. If in doubt, stop it.**
+
+| Step | Who | Action |
+|---|---|---|
+| 1 | Whoever sees it | **Do not type `APPROVE`.** Press Ctrl+C or close the window. Nothing is sent without an approval |
+| 2 | Whoever sees it | Call the AP process owner by day, or IT on-call at night **[Proposed]**. Treat it as **P1** if an email has gone out or a payment could be affected |
+| 3 | IT support | Remove everyone's access to run the agent. **There is no stop switch in the agent yet,** so access is the only control |
+| 4 | IT support | Copy `agent/audit_log.csv` and the `agent/` email folders somewhere safe. **Do not edit, delete or tidy anything** |
+| 5 | AP lead | Hold every approved email not yet sent: `waiting_for_second` and `waiting_for_address` |
+| 6 | AP lead | List every approval since the last known good one: invoice, vendor, dollars, approver. Check each against the PO and the actual bill |
+| 7 | Procurement Manager | For each wrong email that went out, contact the vendor using details already on file. Withdraw the request in writing |
+| 8 | AP process owner | Tell the sponsor, and the Controller if money is affected. Tell internal audit if the log or an approval looks altered |
+| 9 | Data Protection Officer | Decide whether personal data was exposed, and whether anyone must be told. Legal deadlines can be short, so ask the same day |
+
+**If a vendor replies with new bank details,** do not act on it. Use the normal supplier change procedure, and call a number already on file.
+
+**Meanwhile,** clerks write to vendors themselves, as they do today. No payment depends on the agent.
+
+**Turning it back on** needs a sponsor decision, with the cause found, the fix tested, and the log checked against the copy.
+
+**Until someone is named to stop it,** the agent runs only in working hours, started by a person, and never on a schedule (approved by the sponsor 2026-12-20, practice role).
+
 ## Message to send
 
 > **Invoice queue: [what happened], found at [time].**
@@ -147,4 +172,6 @@ Before any pilot, run this practice case with the real people and time it. Then 
 
 1. **Controller:** if scoring fails, does the payment run go ahead on the match rules? Cards A and E assume yes, without the held invoices. It must be confirmed in writing, with who decides on a delay or an extra run.
 2. **AP process owner:** who can be reached at night before a payment run?
-3. **Model owner:** should the input checks run every night instead of weekly? **Answered 2026-12-18 by the sponsor (practice role):** yes, every night, over the last 5 working days.
+3. **Sponsor:** confirm who may stop the agent, by day and at night (Card F).
+4. **IT support:** should the agent have a stop switch that blocks every user at once? It is not built.
+5. **Model owner:** should the input checks run every night instead of weekly? **Answered 2026-12-18 by the sponsor (practice role):** yes, every night, over the last 5 working days.
