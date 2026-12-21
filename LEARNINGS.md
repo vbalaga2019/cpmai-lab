@@ -2595,3 +2595,33 @@ Small overcharges were not in this run. On Day 7 the rules missed all 100 of the
 - **Rule or anomaly:** if the limit can be written down in advance, start with a rule.
 - **For a sponsor:** the pattern shapes the data, risks and controls a project needs, so naming the wrong one can mean budgeting for the wrong project.
 - **Still open:** round 2, the scenario questions, the timed set of 30 and the list of weak tasks.
+
+**Can I match use cases to the seven patterns by name?** (December 21, 2026, round 2 of the Day 12 drill, 12 new use cases written and scored by the tutor)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How many of the 12 will I get right? | 6 | 5 or 6, **with help** | **Close, but it doesn't show I'd get 6 unaided** |
+| Which pattern will trip me up most? | Predictive analytics | Right on one of its two use cases. Both goal-driven use cases were missed | **Partly right: goal-driven systems was worse** |
+
+| Use case | My answer | Right answer |
+|---|---|---|
+| **Read handwritten quantities on delivery notes** | Recognition | **Recognition (right)** |
+| **Estimate how many days late a delivery will be** | Predictive analytics | **Predictive analytics (right)** |
+| **Block posting to a closed accounting period** | No AI | **No AI (right)** |
+| **Bring up payments that look unusual, with no set rule** | Patterns and anomalies | **Patterns and anomalies (right)** |
+| Drone counts stock with no pilot | 1 | Autonomous systems |
+| Learn a bidding strategy from simulated negotiations | 1 | Goal-driven systems |
+| Adjust training to each clerk's mistakes | 4 | Hyperpersonalization |
+| Ask about a contract in plain English | 3 | Conversation |
+| Estimate the chance an invoice is paid in 30 days | 4 | Predictive analytics |
+| **Find items often bought together** | 4 | **Patterns and anomalies (right)** |
+| Send every invoice over $10,000 to a manager | 3 | No AI (right on one reading) |
+| Learn the fastest picking route in a simulator | 2 | Goal-driven systems |
+
+- **How it ran:** my first try used only the numbers 1 and 2, so it was not scored. It would be 1 of 12 if they followed the order of the pattern list. I then saw a table with a question for each pattern, and answered four by name and eight by number.
+- **Why 5 or 6:** the last eight numbers fit two different lists. Only the $10,000 rule changes between them.
+- **By name I got 4 of 4. By number I got 1 or 2 of 8.** The four by name came straight after the table, so this doesn't prove that numbers were the cause.
+- **Four patterns I have not yet matched correctly in either round:** conversation, hyperpersonalization, autonomous systems and goal-driven systems.
+- **Predictive or anomaly:** "estimate" and "chance that" point to the future, so think predictive. "Unusual" and "often together" describe what is already in the data.
+- **For a sponsor:** a score nobody can interpret is not evidence. Agree how answers will be recorded before the test, not after.
+- **Still open:** four follow-up questions on the missing patterns, an unaided retest, the scenario questions, the timed set of 30 and the list of weak tasks.
