@@ -2566,3 +2566,32 @@ Small overcharges were not in this run. On Day 7 the rules missed all 100 of the
 - **The host kept its own copies.** After the clean history was pushed, GitHub still served the old commits, and its activity log listed their IDs. Publishing from a new repo solved it.
 - **The first check missed something.** It looked for secrets and names, not for data about a person. My 20 clerk decisions and their times were already on my Day 11 list. I decided to publish them, because 8 right out of 20 supports the lesson that evidence on a screen is not a control.
 - **For a sponsor:** publishing cannot be undone, so check just before it, then check again from outside. When a supplier says data is deleted, ask how they confirmed it.
+
+**Can I match ERP and AP use cases to the seven patterns of AI?** (December 20, 2026, round 1 of the Day 12 drill, 12 use cases written and scored by the tutor, answered from memory)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| How many of the 12 will I get right? | 4 | 2 of 12 | **Two fewer than a cautious guess** |
+| Which patterns will I mix up most? | Recognition | The 10 misses covered all seven patterns | **The gap is the whole list, not one pattern** |
+
+| Use case | My answer | Right answer |
+|---|---|---|
+| Read supplier, PO number and total from scanned invoices | Hyperpersonalization | Recognition |
+| Estimate which invoices will be paid late next month | Recognition | Predictive analytics |
+| Answer "Where is my payment?" in plain language | No AI | Conversation |
+| Flag a journal entry unlike the user's earlier ones | No AI | Patterns and anomalies |
+| **Hold an invoice over 2% above the PO price** | No AI | **No AI (right)** |
+| Driverless forklift moves pallets | Predictive analytics | Autonomous systems |
+| Home screen that adapts to each buyer | Goal-driven systems | Hyperpersonalization |
+| Learn the cheapest reorder policy by simulation | Autonomous systems | Goal-driven systems |
+| Forecast spare parts demand | Patterns and anomalies | Predictive analytics |
+| Group suppliers with no categories set in advance | 9, not a pattern number | Patterns and anomalies |
+| **Find damaged boxes in photos** | Recognition | **Recognition (right)** |
+| Handle an invoice from receipt to payment with nobody involved | Hyperpersonalization | Autonomous systems |
+
+- **I answered by number, so some misses may be a mixed-up list.** Round 2 uses the pattern names.
+- **Predictive or anomaly:** "what will happen?" against "what looks odd, or belongs together?"
+- **Goal-driven or autonomous:** learns the best strategy by trial and error, against does the job without a person.
+- **Rule or anomaly:** if the limit can be written down in advance, start with a rule.
+- **For a sponsor:** the pattern shapes the data, risks and controls a project needs, so naming the wrong one can mean budgeting for the wrong project.
+- **Still open:** round 2, the scenario questions, the timed set of 30 and the list of weak tasks.
