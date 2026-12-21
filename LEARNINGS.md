@@ -1081,7 +1081,7 @@ The 2% price tolerance was typed into five scripts, and two of them (the Day 2 b
 
 **Fixing weakness #2: a sealed final test batch** (`notebooks/21_seal_final_batch.py`, `notebooks/22_open_sealed_batch.py`, `data/sealed/`, synthetic data)
 
-The new batch was meant to be scored once, but the rules were fixed against it (the no-PO rule) and scripts 13, 14, 19 and 20 reused it, so it is now a development batch. I sealed a third batch: 5,000 invoices, seed 3141, Week 1 conditions, questions and answers in separate files. Its fingerprints cover the batch, the rules file and the saved model, and `data/sealed/RULES.md` holds the rules for opening, including the decision rule: the model replaces the rules only if it misses fewer real exceptions and holds no more clean bills. The seal was committed (`661c9bf`) before the batch was opened once.
+The new batch was meant to be scored once, but the rules were fixed against it (the no-PO rule) and scripts 13, 14, 19 and 20 reused it, so it is now a development batch. I sealed a third batch: 5,000 invoices, seed 3141, Week 1 conditions, questions and answers in separate files. Its fingerprints cover the batch, the rules file and the saved model, and `data/sealed/RULES.md` holds the rules for opening, including the decision rule: the model replaces the rules only if it misses fewer real exceptions and holds no more clean bills. The seal was committed (`a3861c4`) before the batch was opened once.
 
 | | Missed | False alarms |
 |---|---|---|
@@ -1812,7 +1812,7 @@ Second run, after a recorded change approved by the sponsor: cutoffs 0.96 to 0.9
 
 - **The rule and the targets do not change after the result is seen.** If a target is missed, continuing is a separate sponsor decision, recorded with a reason.
 
-**Result: one target met, two missed** (December 18, 2026, batch opened once; prediction committed first in 62b98dc)
+**Result: one target met, two missed** (December 18, 2026, batch opened once; prediction committed first in 8be6eab)
 
 | Measure | My prediction | Sealed result | Target | Gap |
 |---|---|---|---|---|

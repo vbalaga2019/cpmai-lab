@@ -2,7 +2,7 @@
 
 Written on 2026-12-12, before the batch was opened. Synthetic data only.
 
-**Why this batch exists.** The batch in `data/new_batch/` was meant to give one final score. After it did, the rules were fixed against it (the no-PO rule, commit `a17c4c0`), and scripts 13, 14, 19 and 20 reused it. It is now a development batch. This batch is the final test.
+**Why this batch exists.** The batch in `data/new_batch/` was meant to give one final score. After it did, the rules were fixed against it (the no-PO rule, commit `b8c37a2`), and scripts 13, 14, 19 and 20 reused it. It is now a development batch. This batch is the final test.
 
 **The claim being tested.** On Week 1 conditions (realism dial at 0), classifier v0.1 adds nothing over the match rules, so the decision is "rules only".
 

@@ -2,7 +2,7 @@
 
 **For:** the sponsor and Internal Audit
 **Methodology:** NIST AI RMF 1.0, all 72 items (subcategories) in its four functions
-**Date:** 2026-12-20, covering the repository at commit `3e6840b`
+**Date:** 2026-12-20, covering the repository at commit `2685a5f`
 **Status:** **Draft self-assessment.** Claude rated the items, after helping to build much of the work. Someone independent should repeat it
 **Related:** [Go-live checklist](17-go-live-checklist.md) | [Compliance checklist](20-compliance-checklist-track-3.md) | [Handover plan](22-handover-plan.md)
 

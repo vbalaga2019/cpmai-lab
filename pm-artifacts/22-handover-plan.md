@@ -24,7 +24,7 @@
 - **Date:** 2026-12-20
 - **Who decided:** the sponsor (practice role). Typed approval, recorded by Claude on the sponsor's instruction
 - **Data version:** not needed. These are policy decisions
-- **Evidence:** this plan, as drafted in commit `1c57265`
+- **Evidence:** this plan, as drafted in commit `0ee2207`
 
 ## 1. What is handed over, and when
 
