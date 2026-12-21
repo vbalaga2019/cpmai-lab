@@ -1,6 +1,6 @@
 # LinkedIn post #2: the case study
 
-**Status:** Draft, not posted. Attach the narrated demo video, 2 minutes 44 seconds (`cpmai-lab-demo-narrated.mp4`, kept outside the repo); the text refers to it. Synthetic data.
+**Status:** Posted on LinkedIn, December 20, 2026, with the narrated demo video, 2 minutes 44 seconds (`cpmai-lab-demo-narrated.mp4`, kept outside the repo). Synthetic data.
 
 ---
 
