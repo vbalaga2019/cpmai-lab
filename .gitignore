@@ -1,3 +1,9 @@
 # Python cache files, created when a script imports another
 __pycache__/
 *.pyc
+
+# Full output of run_all.py, replaced on every run
+run_all.log
+
+# The Day 8 practice model: stopped, never used by a later step, rebuilt by 30_practice_model.py
+models/supplier_model_day8.joblib

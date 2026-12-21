@@ -27,4 +27,4 @@ for vendor_id, name in planted.items():
 vendors.to_csv(folder / "vendors.csv", index=False)
 
 print(flush=True)
-subprocess.run([sys.executable, str(ROOT / "notebooks" / "04_data_quality.py"), str(folder)])
+subprocess.run([sys.executable, str(ROOT / "notebooks" / "04_data_quality.py"), str(folder)], check=True)

@@ -186,6 +186,8 @@ def main():
           f"start partway: {suppliers['starts_partway'].sum()} of {len(suppliers)}")
     print("   other problems:", df["true_cause"].value_counts().drop(["clean", "steady_overcharge"]).to_dict())
 
+    if "--train-only" in sys.argv:       # a rebuild: the sealed batch already exists and must never be made again
+        return
     make("sealed")
     print("\nSealed batch saved to data/day8_sealed/. No results printed. Commit it before any model is trained.")
 

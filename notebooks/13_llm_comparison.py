@@ -135,6 +135,8 @@ def main():
     jobs = [(i, p, describe(by_id.loc[i], invoices, receipts))
             for i in sample["invoice_id"] for p in PROMPTS if (i, p) not in finished]
     print(f"{len(jobs)} invoices to send, {len(finished)} already answered")
+    if jobs and "--saved-only" in sys.argv:            # a rebuild must never call Claude: it costs money and may differ
+        sys.exit("STOP: some saved answers are missing. Run without --saved-only to ask Claude again")
     if jobs:
         run_jobs(jobs, OUT)
 
