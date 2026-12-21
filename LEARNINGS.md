@@ -2543,3 +2543,26 @@ Small overcharges were not in this run. On Day 7 the rules missed all 100 of the
 - **Late receipts cost about $17,000 a year** in needless reviews at 60,000 invoices (estimate, at $11.25 a review).
 - **A receipt dated after the invoice has two causes.** Late posting is ours to fix. An invoice that beat the goods is a correct hold. On Day 3, same-day posting could remove at most 52% of quantity-received holds.
 - **For a sponsor:** ask for hours wasted on good invoices and dollars paid on bad ones, as two separate numbers. The loudest problem may not be the most expensive.
+
+**Can someone else rebuild the whole lab from a clean copy?** (December 20, 2026, `run_all.py`, tested in a fresh clone with only the packages in `requirements.txt`)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| What breaks first: a missing package, a wrong order, a safety lock, or nothing except some files that differ? | Not predicted | None of these. A test script stopped because it needed a scratch folder nobody had given it | **The missing input was written in the script's own notes, but no one had run the steps as a chain** |
+
+- **The numbers can be rebuilt.** All 48 steps passed in about 9 minutes, and git found no difference between the rebuilt files and the committed ones.
+- **A safety lock and a rebuild can conflict.** The script that makes the Day 8 training batch also makes the sealed batch, so it would have refused to run. It now has a training-only option, and the lock stays.
+- **Some files are evidence, not output.** My labels, my clerk decisions, Claude's saved answers and the sealed tests cannot be made again. The script never deletes them, and checks at the end that none changed.
+- **The packages were already complete.** `requirements.txt` kept the same 18 versions. It now shows which 5 the scripts use directly.
+- **For a sponsor:** ask for a rebuild by someone else, on a clean machine, before relying on a number. This test used a clean copy on the same computer, so a second machine is still untested.
+
+**Is the repo safe to make public?** (December 20, 2026, a search of the files, images and git history, then a check as a signed-out visitor)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Is there anything personal, secret or from a real company in the repo? | Not predicted | No passwords, keys or real client names were found. The files held one private link. The history held my personal email on almost every commit | **The files were nearly clean. The history was not** |
+
+- **Deleting is not the same as removing.** Replacing the email changed every commit ID, so 59 references in our records had to be updated. Files, dates and descriptions stayed the same.
+- **The host kept its own copies.** After the clean history was pushed, GitHub still served the old commits, and its activity log listed their IDs. Publishing from a new repo solved it.
+- **The first check missed something.** It looked for secrets and names, not for data about a person. My 20 clerk decisions and their times were already on my Day 11 list. I decided to publish them, because 8 right out of 20 supports the lesson that evidence on a screen is not a control.
+- **For a sponsor:** publishing cannot be undone, so check just before it, then check again from outside. When a supplier says data is deleted, ask how they confirmed it.
