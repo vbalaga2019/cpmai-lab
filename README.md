@@ -119,6 +119,7 @@ Most are drafts. Each document states its own status.
 | Artifact | What it covers |
 |---|---|
 | [Sponsor deck (PDF)](pm-artifacts/25-sponsor-deck.pdf) and [outline](pm-artifacts/25-sponsor-deck-outline.md) | The final recommendation, in 10 slides |
+| [Retrospective and iteration 2 plan](pm-artifacts/12-retro-and-iteration-2.md) | What went well, what didn't, and the next three improvements |
 | [Decision and sign-off index](pm-artifacts/21-decision-and-sign-off-index.md) | 33 decisions, the data behind them, and missing sign-offs |
 | [System and owner register](pm-artifacts/24-system-and-owner-register.md) | Every system and document, with status and owner |
 | [Risk register](pm-artifacts/11-risk-register.md) | Scored risks and the go-live limit |
