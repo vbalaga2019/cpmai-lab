@@ -2475,3 +2475,71 @@ The agent adds up what people approved asking a vendor for in the last 30 days. 
 - **A healthy disagreement rate can hide bad checking.** Read it with the seeded invoices caught and the time per decision.
 - **The jobs question comes first.** Our own business case says savings become cash through less overtime, fewer temporary staff or less hiring, so "nothing will change" would not be honest.
 - **For a sponsor:** don't count time savings during the pilot. Taking the time away removes the check you are paying for.
+
+## Day 12
+
+- **My go/no-go judgment was stronger than my sense of size.** None of my wrong predictions was a fund, stop or keep-the-rules decision. Most were about amounts, counts and test results.
+- **The next step is real evidence, not a better model.** Iteration 2 tests the match rules on one month of real invoices.
+- **"Hurts most" needs a unit.** Late receipts waste clerk time. Missing POs and small overcharges let money out.
+
+**Did my predictions improve from Day 1 to Day 11?** (December 20, 2026, a re-read of this file; the tutor sorted the answers by hand, so borderline cases are a judgment)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Were my predictions mostly right, half right or mostly wrong, and did they improve? | Not predicted | 70 of 149 fully right (47%), 50 close or half right, 29 wrong. No clear improvement: 47% fully right in both weeks | **The gains were in my reasoning, not my hit rate** |
+
+| Days | Scored | Right | Close or half right | Wrong |
+|---|---|---|---|---|
+| 2 to 6 | 83 | 39 (47%) | 31 (37%) | 13 (16%) |
+| 7 to 11 | 66 | 31 (47%) | 19 (29%) | 16 (24%) |
+| *Day 8 only* | *40* | *14* | *12* | *14* |
+| *Days 10 and 11 only* | *13* | *9* | *4* | *0* |
+
+Left out: questions I did not predict, could not test, or that had only an opinion as the answer.
+
+- **Do not claim the strong finish as improvement.** Days 10 and 11 had only 13 questions, and many were about controls and ownership, which I know from ERP.
+- **What got better:** my answers became consistent with each other, and I learned to question good news, such as 99% clerk agreement or a sudden drop in flags.
+- **What did not: sizing.** I guessed $40,000 at risk and it was $1,009,863; under $100,000 on duplicates and it was $144,334; 200 shared-PO invoices and it was 299.
+- **What did not: optimism about targets.** On Day 8 I expected a pass three times, and all three missed. On Day 9 I expected about 24% paid before listing, and it was 32.1%.
+- **For a sponsor:** trust my go/no-go reasoning, but ask for a data sample before accepting my estimate of size.
+
+**Iteration 2: test the match rules on real invoices, with no new model** (December 20, 2026, a proposal, not approved)
+
+The question: do the rules miss enough real money to justify anything more? The bar is about $32,000 a year that a model would catch (estimate). In CPMAI terms, confirm the Phase I question, then go back to Phase II.
+
+| Work | What it decides |
+|---|---|
+| Run the rules on one month of real invoices, at price limits of 2%, 1.5% and 1.0% | Keep the rules, change the limit, or look at a model again |
+| Pull the Oracle payment terms report | Reopen the hold model only at $27,000 or more a year of recoverable discounts |
+| Time 30 real exceptions | Whether the $79,000 a year review cost is right |
+| Compare the dock date with the posting date on 30 late receipts | Whether late receipts are our posting or invoices that beat the goods |
+
+- **Needed first:** privacy approval, agreement on what one row is, totals that match Oracle, the PO price as it was on the invoice date, and named owners with dates that avoid year-end close.
+- **Stop if** savings from a changed limit are under $5,400 a year, kappa is still below 0.6 after one retry, or more than a quarter of the invoices are "can't tell".
+- **Left out on purpose:** retraining, more agent features and more synthetic data. None of them shows how common these problems are in real life.
+- **The catch:** this lab uses synthetic data only, so iteration 2 needs a company, a data owner and approval. Only the test plan, extract request and scoring script can be prepared here.
+- **For a sponsor:** the review time was capped at 120 hours ($5,400) in the CFO role play. A "no" would still be a useful result.
+
+**What would hurt the match rules most on real invoices?** (December 20, 2026, practice data, the `notebooks/14_messy_invoices.py` settings with one problem added at a time; one-off check, no script saved)
+
+| Question | My prediction | Answer | Gap |
+|---|---|---|---|
+| Small overcharges under 2%, freight and unit errors, missing POs, or late receipts? | Late receipts, because goods often get posted after the invoice | Not tested on real invoices. In the lab, late receipts caused many needless holds but let nothing extra through | **"Hurt" has two meanings: clerk time wasted, or money let out** |
+
+On 5,000 invoices with 900 real exceptions, average of five random draws. Every share is a guess:
+
+| Problem | Share affected | Good invoices wrongly held | Real problems missed |
+|---|---|---|---|
+| None | - | 1 | 1 |
+| **Late receipts** | 5% of receipts | **126** | **1** |
+| Freight in the price | 4% of invoices | 162 | 1 |
+| Billed per box | 2% of invoices | 38 | 2 |
+| Missing PO, let through | 5% of invoices | 1 | 50 |
+| Missing PO, sent to a person | 5% of invoices | 209 | 4 |
+
+Small overcharges were not in this run. On Day 7 the rules missed all 100 of them, by design, because they sit inside the 2% tolerance.
+
+- **"Often" is the word to test.** At 10% late instead of 5%, needless holds rise to 249, more than freight causes at 4%. The ranking depends on a rate nobody has measured.
+- **Late receipts cost about $17,000 a year** in needless reviews at 60,000 invoices (estimate, at $11.25 a review).
+- **A receipt dated after the invoice has two causes.** Late posting is ours to fix. An invoice that beat the goods is a correct hold. On Day 3, same-day posting could remove at most 52% of quantity-received holds.
+- **For a sponsor:** ask for hours wasted on good invoices and dollars paid on bad ones, as two separate numbers. The loudest problem may not be the most expensive.
