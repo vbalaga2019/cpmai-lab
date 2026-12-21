@@ -54,8 +54,26 @@ def now():
     return datetime.now().astimezone()
 
 
+def folder_label(folder):
+    """How the log names a data folder, without the personal part of its path. Inside the project: "data".
+    Outside: its name plus an ID made from the full path, so two folders with the same name are never mixed up."""
+    full = Path(folder).resolve()
+    if full.is_relative_to(ROOT):
+        return full.relative_to(ROOT).as_posix()
+    return f"{full.name} (outside the project, ID {hashlib.sha256(os.path.normcase(full).encode()).hexdigest()[:8]})"
+
+
+def hide_paths(text):
+    """Take the project folder and the user's home folder out of a log line. Error messages often include them."""
+    for place, name in [(ROOT, "<project>"), (Path.home(), "<home>")]:
+        for written in {str(place), str(place).replace("\\", "\\\\"), place.as_posix()}:    # the ways Python may write it
+            text = re.sub(re.escape(written), lambda _: name, text, flags=re.IGNORECASE)
+    return text
+
+
 def log(run_id, invoice_id, step, detail, actor="agent"):
     """Add one line to the audit log. Lines are only ever added, never changed."""
+    detail = hide_paths(detail)
     is_new = not AUDIT_LOG.exists()
     with open(AUDIT_LOG, "a", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
@@ -284,7 +302,7 @@ def asked_recently(data, folder, vendor_id, this_invoice):
             continue
         if line["run_id"] in amounts:
             vendor, dollars = amounts[line["run_id"]]
-        elif Path(folders[line["run_id"]]).resolve() == Path(folder).resolve():
+        elif folders[line["run_id"]] == folder_label(folder):
             # Approved before amounts were logged: work it out from the same invoice data
             invoice, order, seller, receipts = look_up(data, invoice_id)
             vendor, dollars = seller["vendor_id"], credit_requested(invoice, find_causes(data, invoice, order, receipts)[0])
@@ -347,7 +365,7 @@ def run(invoice_id, folder, ask=ask_person):
 
 def handle(invoice_id, folder, ask, run_id, note):
     """The four steps for one invoice."""
-    note("START", f"Data folder: {folder}")
+    note("START", f"Data folder: {folder_label(folder)}")
 
     try:
         data = load(folder)
